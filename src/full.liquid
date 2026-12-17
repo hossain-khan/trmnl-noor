@@ -18,8 +18,8 @@
 
   {% comment %} Center Reflection Block — never clamps scripture with `...` {% endcomment %}
   <div class="content flex flex--col flex--center {% if total_chars > 500 %}gap--xsmall lg:gap--small{% elsif total_chars > 260 %}gap--small lg:gap--medium{% else %}gap--medium lg:gap--large{% endif %} stretch text--center w--full w--max-full w--min-0 px--2 lg:px--4" data-content-limiter="true">
-    {% if use_calligraphy and calligraphy_url != "" %}
-    <img class="image image--adaptive noor-calligraphy noor-cal--full" src="{{ calligraphy_url }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+    {% if use_calligraphy and calligraphy_url_full != "" %}
+    <img class="image image--adaptive noor-calligraphy noor-cal--full" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
     {% elsif arabic_text != "" %}
     <span dir="rtl" lang="ar" class="noor-arabic {{ arabic_font_mod }} {% if is_frame %}{% if total_chars > 650 %}title title--large{% elsif total_chars > 300 %}title title--xlarge{% else %}title title--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}title title--small lg:title--large{% elsif total_chars > 380 %}title title--base lg:title--xlarge{% elsif total_chars > 200 %}title title--large md:title--large lg:title--xlarge{% else %}title title--large md:title--xlarge lg:title--xxlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
       {{ arabic_text }}

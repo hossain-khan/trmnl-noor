@@ -58,6 +58,47 @@
 {% assign entry_type = type | default: "quran" | downcase %}
 {% assign arabic_text = arabic | default: "" | strip %}
 {% assign calligraphy_url = arabic_image_url | default: "" | strip %}
+{% if calligraphy_url contains "width=" %}
+  {% assign cal_parts = calligraphy_url | split: "width=" %}
+  {% assign cal_prefix = cal_parts[0] %}
+  {% assign cal_after_parts = cal_parts[1] | split: "&" %}
+  {% assign cal_suffix = "" %}
+  {% for part in cal_after_parts offset: 1 %}
+    {% unless part contains "size=" %}
+      {% assign cal_suffix = cal_suffix | append: "&" | append: part %}
+    {% endunless %}
+  {% endfor %}
+  {% if trmnl.device.orientation == "portrait" %}
+    {% assign cal_full_w = 460 %}
+    {% assign cal_hv_w = 320 %}
+    {% assign cal_hh_w = 460 %}
+    {% assign cal_quad_w = 360 %}
+  {% else %}
+    {% assign cal_full_w = 720 %}
+    {% assign cal_hv_w = 440 %}
+    {% assign cal_hh_w = 540 %}
+    {% assign cal_quad_w = 560 %}
+  {% endif %}
+  {% if trmnl.device.width >= 1400 %}
+    {% assign cal_full_w = cal_full_w | times: 2 %}
+    {% assign cal_hv_w = cal_hv_w | times: 2 %}
+    {% assign cal_hh_w = cal_hh_w | times: 2 %}
+    {% assign cal_quad_w = cal_quad_w | times: 2 %}
+  {% endif %}
+  {% if trmnl.device.orientation == "portrait" %}
+    {% assign calligraphy_url_full = cal_prefix | append: "width=" | append: cal_full_w | append: "&size=md" | append: cal_suffix %}
+  {% else %}
+    {% assign calligraphy_url_full = calligraphy_url %}
+  {% endif %}
+  {% assign calligraphy_url_hv = cal_prefix | append: "width=" | append: cal_hv_w | append: "&size=md" | append: cal_suffix %}
+  {% assign calligraphy_url_hh = cal_prefix | append: "width=" | append: cal_hh_w | append: "&size=sm" | append: cal_suffix %}
+  {% assign calligraphy_url_quad = cal_prefix | append: "width=" | append: cal_quad_w | append: "&size=sm" | append: cal_suffix %}
+{% else %}
+  {% assign calligraphy_url_full = calligraphy_url %}
+  {% assign calligraphy_url_hv = calligraphy_url %}
+  {% assign calligraphy_url_hh = calligraphy_url %}
+  {% assign calligraphy_url_quad = calligraphy_url %}
+{% endif %}
 {% assign translation_text = translation | default: "" | strip %}
 {% if translation_setting == "none" %}
   {% assign translation_text = "" %}
