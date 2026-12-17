@@ -15,7 +15,7 @@
 | `hadith` | Long Sahih Hadith with Mihrab Arch (40 Hadith Nawawi 33) | 32 | 0 | 32 | PASS |
 | `long_text` | Very Long Ayah + Transliteration ON (An-Noor 24:35) | 32 | 0 | 32 | PASS |
 | `toggled` | Arabic-only mode with QR disabled (Al-Baqarah 2:152) | 32 | 0 | 32 | PASS |
-| `calligraphy` | Calligraphy SVG path with IndoPak script (Al-Baqarah 2:286) | 32 | 0 | 32 | PASS |
+| `calligraphy` | Calligraphy SVG with IndoPak script (Al-Baqarah 2:286) | 32 | 0 | 32 | PASS |
 | `bangla` | Bangla translation (Al-Baqarah 2:286, bn.bengali) | 32 | 0 | 32 | PASS |
 | `urdu` | Urdu RTL translation (Al-Baqarah 2:286, ur.jalandhry) | 32 | 0 | 32 | PASS |
 
@@ -325,7 +325,7 @@ No layout or text-clipping failures detected across any scenario, device, orient
 |---|---|---|---|
 | ![toggled frame portrait full](images/toggled-frame-portrait-full.png)<br>PASS (1440×2560) | ![toggled frame portrait half_horizontal](images/toggled-frame-portrait-half_horizontal.png)<br>PASS (1440×2560) | ![toggled frame portrait half_vertical](images/toggled-frame-portrait-half_vertical.png)<br>PASS (1440×2560) | ![toggled frame portrait quadrant](images/toggled-frame-portrait-quadrant.png)<br>PASS (1440×2560) |
 
-### `calligraphy` — Calligraphy SVG path with IndoPak script (Al-Baqarah 2:286)
+### `calligraphy` — Calligraphy SVG with IndoPak script (Al-Baqarah 2:286)
 
 #### TRMNL OG (`og_png`) — Landscape (800×480)
 
