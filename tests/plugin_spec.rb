@@ -128,6 +128,8 @@ RSpec.describe 'Noor: Quran & Hadith' do
   end
 
   # Stress-test realistic data edge cases across devices, orientations, and all 4 views.
+  # Every non-empty scenario renders the production HTTPS calligraphy SVG via arabic_image_url
+  # (the API-shaped image path), not the plain Arabic text fallback.
   # Output is parsed by `scripts/generate-layout-tests-md.js` to build `tests/LAYOUT_TESTS.md`.
   context 'data variation scenarios' do
     scenarios = [
@@ -145,6 +147,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'has_data' => true,
           'type' => 'quran',
           'arabic' => 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=94%3A6&script=uthmani&width=720&size=lg&format=svg',
           'translation' => 'Indeed, with hardship comes ease.',
           'transliteration' => 'Inna ma\'al usri yusra',
           'reference' => 'Ash-Sharh • 94:6',
@@ -164,6 +167,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'has_data' => true,
           'type' => 'quran',
           'arabic' => 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg',
           'translation' => 'Allah does not charge a soul except with that within its capacity.',
           'transliteration' => 'La yukallifullahu nafsan illa wus\'aha',
           'reference' => 'Al-Baqarah • 2:286',
@@ -183,6 +187,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
         payload: {
           'has_data' => true,
           'type' => 'hadith',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=lg&format=svg',
           'arabic' => 'عَنِ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: لَوْ يُعْطَى النَّاسُ بِدَعْوَاهُمْ لَادَّعَى رِجَالٌ أَمْوَالَ قَوْمٍ وَدِمَاءَهُمْ، لَكِنَّ الْبَيِّنَةَ عَلَى الْمُدَّعِي، وَالْيَمِينَ عَلَى مَنْ أَنْكَرَ.',
           'translation' => 'On the authority of Ibn Abbas (may Allah be pleased with him), that the Messenger of Allah (peace and blessings of Allah be upon him) said: Were people to be given everything that they claimed, men would unjustly claim the wealth and lives of other people. But, the onus of proof is upon the claimant, and the taking of an oath is upon him who denies.',
           'transliteration' => nil,
@@ -202,6 +207,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
         payload: {
           'has_data' => true,
           'type' => 'quran',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=24%3A35&script=uthmani&width=720&size=lg&format=svg',
           'arabic' => 'اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ الْمِصْبَاحُ فِي زُجَاجَةٍ الزُّجَاجَةُ كَأَنَّهَا كَوْكَبٌ دُرِّيٌّ يُوقَدُ مِن شَجَرَةٍ مُّبَارَكَةٍ زَيْتُونَةٍ لَّا شَرْقِيَّةٍ وَلَا غَرْبِيَّةٍ يَكَادُ زَيْتُهَا يُضِيءُ وَلَوْ لَمْ تَمْسَسْهُ نَارٌ نُّورٌ عَلَى نُورٍ يَهْدِي اللَّهُ لِنُورِهِ مَن يَشَاءُ وَيَضْرِبُ اللَّهُ الْأَمْثَالَ لِلنَّاسِ وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ',
           'translation' => 'Allah is the Light of the heavens and the earth. The example of His light is like a niche within which is a lamp, the lamp is within glass, the glass as if it were a pearly white star lit from the oil of a blessed olive tree, neither of the east nor of the west, whose oil would almost glow even if untouched by fire. Light upon light. Allah guides to His light whom He wills. And Allah presents examples for the people, and Allah is Knowing of all things.',
           'transliteration' => 'Allaahu noorus samaawaati wal ard; masalu noorihee kamishkaatin feehaa misbaah; almisbaahu fee zujaajatin azzujaajatu ka annahaa kawkabun durriyyuny yooqadu min shajaratim mubaarakatin zaitoonatil laa sharqiyyatinw wa laa gharbiyyatiny yakaadu zaituhaa yudeee-u wa law lam tamsashu naar; noorun \'alaa noor; yahdil laahu linoorihee mai yashaaa\'; wa yadribul laahul amsaala linnaas; wallaahu bikulli shai-in \'Aleem',
@@ -221,6 +227,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
         payload: {
           'has_data' => true,
           'type' => 'quran',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A152&script=uthmani&width=720&size=lg&format=svg',
           'arabic' => 'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',
           'translation' => 'So remember Me; I will remember you. And be grateful to Me and do not deny Me.',
           'transliteration' => 'Fadhkuruni adhkurkum washkuru li wa la takfurun',
@@ -232,6 +239,66 @@ RSpec.describe 'Noor: Quran & Hadith' do
         },
         fields: { 'translation' => 'none', 'show_qr' => 'false', 'frame_style' => 'andalusian' },
         expected_text: 'Al-Baqarah'
+      },
+      {
+        id: 'calligraphy',
+        label: 'Calligraphy SVG with IndoPak script (Al-Baqarah 2:286)',
+        payload: {
+          'has_data' => true,
+          'type' => 'quran',
+          'arabic' => 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=indopak&width=720&size=lg&format=svg',
+          'translation' => 'Allah does not charge a soul except with that within its capacity.',
+          'transliteration' => 'La yukallifullahu nafsan illa wus\'aha',
+          'reference' => 'Al-Baqarah • 2:286',
+          'arabic_reference' => 'سورة البقرة • ٢٨٦',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/2/286',
+          'date' => '2026-12-17'
+        },
+        fields: { 'frame_style' => 'andalusian', 'script' => 'indopak' },
+        expected_text: 'Al-Baqarah',
+        tail_text: 'within its capacity.'
+      },
+      {
+        id: 'bangla',
+        label: 'Bangla translation (Al-Baqarah 2:286, bn.bengali)',
+        payload: {
+          'has_data' => true,
+          'type' => 'quran',
+          'arabic' => 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg',
+          'translation' => 'আল্লাহ কারও ওপর তার সামর্থ্যের বাইরে বোঝা চাপান না।',
+          'transliteration' => nil,
+          'reference' => 'Al-Baqarah • 2:286',
+          'arabic_reference' => 'سورة البقرة • ٢٨٦',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/2/286',
+          'date' => '2026-12-17'
+        },
+        fields: { 'translation' => 'bn.bengali', 'frame_style' => 'arch' },
+        expected_text: 'Al-Baqarah',
+        tail_text: 'চাপান না।'
+      },
+      {
+        id: 'urdu',
+        label: 'Urdu RTL translation (Al-Baqarah 2:286, ur.jalandhry)',
+        payload: {
+          'has_data' => true,
+          'type' => 'quran',
+          'arabic' => 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg',
+          'translation' => 'اللہ کسی جان پر اس کی طاقت سے زیادہ بوجھ نہیں ڈالتا، اسی کے لیے ہے جو اس نے کمایا اور اسی پر ہے جو اس نے کمایا۔',
+          'transliteration' => nil,
+          'reference' => 'Al-Baqarah • 2:286',
+          'arabic_reference' => 'سورة البقرة • ٢٨٦',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/2/286',
+          'date' => '2026-12-17'
+        },
+        fields: { 'translation' => 'ur.jalandhry', 'frame_style' => 'geometric_band' },
+        expected_text: 'Al-Baqarah',
+        tail_text: 'جو اس نے کمایا۔'
       }
     ]
 
@@ -248,7 +315,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
                   device:,
                   orientation:,
                   mocks:,
-                  variables: sample_data.merge('arabic_image_url' => nil).merge(scenario[:payload]),
+                  variables: sample_data.merge(scenario[:payload]),
                   custom_fields: custom_fields.merge(scenario[:fields])
                 }
                 render_opts[:palette] = 'color-6a' if device == 'frame'
