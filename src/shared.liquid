@@ -31,20 +31,6 @@
   {% assign show_qr = true %}
 {% endif %}
 
-{% assign raw_use_calligraphy = trmnl.plugin_settings.custom_fields_values.use_calligraphy %}
-{% if raw_use_calligraphy == true or raw_use_calligraphy == "true" or raw_use_calligraphy == "yes" %}
-  {% assign use_calligraphy = true %}
-{% else %}
-  {% assign use_calligraphy = false %}
-{% endif %}
-
-{% assign script_style = trmnl.plugin_settings.custom_fields_values.script | default: "uthmani" | downcase %}
-{% if script_style == "indopak" %}
-  {% assign arabic_font_mod = "noor-arabic--indopak" %}
-{% else %}
-  {% assign arabic_font_mod = "" %}
-{% endif %}
-
 {% assign translation_setting = trmnl.plugin_settings.custom_fields_values.translation | default: "en.sahih" | downcase %}
 
 {% comment %} Device detection for TRMNL Frame (2560x1440) {% endcomment %}
@@ -145,53 +131,6 @@
 {% else %}
   {% assign resolved_instance = "" %}
 {% endif %}
-
-{% comment %}
-  ============================================================================
-  ARABIC CALLIGRAPHIC TYPOGRAPHY (Google Fonts: Amiri + Noto Naskh Arabic)
-  ============================================================================
-  TRMNL's built-in bitmap fonts have no Arabic glyphs. Loading Amiri (700) and
-  Noto Naskh Arabic (600/700) with generous line-height keeps strokes solid on
-  1-bit e-ink and prevents diacritic (tashkeel) collisions across lines.
-{% endcomment %}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap">
-<style>
-  .noor-arabic {
-    font-family: 'Amiri', 'Noto Naskh Arabic', serif;
-    font-weight: 700;
-    line-height: 1.85;
-    letter-spacing: 0;
-  }
-  .noor-arabic--indopak {
-    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-  }
-  .noor-arabic--compact {
-    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-    font-weight: 700;
-    line-height: 1.65;
-    letter-spacing: 0;
-  }
-  .noor-arabic--ref {
-    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-  .noor-calligraphy {
-    display: block;
-    max-width: 100%;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .noor-cal--full { max-height: 44cqh; }
-  .noor-cal--hv { max-height: 36cqh; }
-  .noor-cal--hh { max-height: 58cqh; }
-  .noor-cal--quad { max-height: 40cqh; }
-</style>
 
 {% comment %}
   ============================================================================

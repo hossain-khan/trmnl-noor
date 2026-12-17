@@ -32,7 +32,6 @@ RSpec.describe 'Noor: Quran & Hadith' do
       'translation' => 'en.sahih',
       'show_transliteration' => 'false',
       'script' => 'uthmani',
-      'use_calligraphy' => 'false',
       'frame_style' => 'andalusian',
       'selection_mode' => 'curated',
       'verse_length' => 'auto',
@@ -68,10 +67,9 @@ RSpec.describe 'Noor: Quran & Hadith' do
       expect(screen).to have_no_problems
     end
 
-    it 'renders server-shaped SVG calligraphy when use_calligraphy is enabled' do
-      fields = custom_fields.merge('use_calligraphy' => 'true', 'script' => 'uthmani')
+    it 'falls back cleanly to text when arabic_image_url is absent' do
       %w[full half_horizontal half_vertical quadrant].each do |view|
-        screen = trmnl.render(view:, mocks:, custom_fields: fields)
+        screen = trmnl.render(view:, variables: sample_data.merge('arabic_image_url' => nil), custom_fields:)
         expect(screen).to have_text('Al-Baqarah')
         expect(screen).to have_no_overflow
         expect(screen).to have_no_problems
@@ -249,7 +247,8 @@ RSpec.describe 'Noor: Quran & Hadith' do
                   view:,
                   device:,
                   orientation:,
-                  variables: sample_data.merge(scenario[:payload]),
+                  mocks:,
+                  variables: sample_data.merge('arabic_image_url' => nil).merge(scenario[:payload]),
                   custom_fields: custom_fields.merge(scenario[:fields])
                 }
                 render_opts[:palette] = 'color-6a' if device == 'frame'

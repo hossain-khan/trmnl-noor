@@ -55,17 +55,11 @@ custom_fields:
 - keyname: script
   field_type: select
   name: Arabic Script Style
-  description: Choose classical Uthmani (Amiri) or South Asian IndoPak (Noto Naskh) script
+  description: Choose classical Uthmani (Amiri) or South Asian IndoPak (Noto Naskh) calligraphy
   options:
   - Uthmani (Amiri): uthmani
   - IndoPak (Noto Naskh): indopak
   default: uthmani
-  optional: true
-- keyname: use_calligraphy
-  field_type: boolean
-  name: Use Vector Calligraphy (SVG)
-  description: Render Arabic as server-shaped HarfBuzz 1-bit SVG calligraphy instead of web fonts
-  default: false
   optional: true
 - keyname: frame_style
   field_type: select
