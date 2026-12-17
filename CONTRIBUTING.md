@@ -1,13 +1,13 @@
 # Contributing
 
-Thank you for your interest in contributing to this TRMNL plugin template!
+Thank you for your interest in contributing to **Noor: Quran & Hadith** for TRMNL!
 
 ## Development Guidelines
 
 ### Code Style & TRMNL Framework 3.4 Rules
 
 - **Liquid templates (`src/*.liquid`)**: 2-space indentation
-- **YAML configs (`src/settings.yml`, `.trmnlp.yml`, `custom-fields.yml`)**: 2-space indentation; follow the official [TRMNL Form Builder](https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder), [Import/Export](https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins), and [Recipe Best Practices](https://help.trmnl.com/en/articles/11395668-recipe-best-practices) guidelines (`keyname`, `field_type`, `name`, `optional`, unquoted `- Label: value` select mappings)
+- **YAML configs (`src/settings.yml`, `.trmnlp.yml`)**: 2-space indentation; follow the official [TRMNL Form Builder](https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder), [Import/Export](https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins), and [Recipe Best Practices](https://help.trmnl.com/en/articles/11395668-recipe-best-practices) guidelines (`keyname`, `field_type`, `name`, `optional`, unquoted `- Label: value` select mappings)
 - **Framework 3.4 first**: Always use [TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4) utilities and valid [Element Sizes](https://trmnl.com/framework/docs/3.4/element_sizes) over custom CSS
 - **No `<style>` blocks or inline styles (`style="..."`)**: Use framework classes (`stretch`, `grid`, `col--span-*`, `flex`, `gap--*`). The only standard exception is `style="width: X%"` on `.fill` inside `.progress-bar`
 - **No emojis in markup**: ePaper displays lack emoji fonts and render empty boxes (`□`). Use text labels, semantic badges (`label--success`, `label--warning`, `label--error`), or inline SVGs with `image--adaptive`
@@ -42,5 +42,5 @@ All changes must pass:
 
 ## Questions?
 
-- Review [`GETTING_STARTED.md`](GETTING_STARTED.md) and [`AGENTS.md`](AGENTS.md)
-- Check [`README.md`](README.md) and [`.claude/skills/trmnl/SKILL.md`](.claude/skills/trmnl/SKILL.md)
+- Review [`README.md`](README.md) and [`AGENTS.md`](AGENTS.md)
+- Check [`.claude/skills/trmnl/SKILL.md`](.claude/skills/trmnl/SKILL.md)
