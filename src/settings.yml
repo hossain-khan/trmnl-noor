@@ -66,10 +66,11 @@ custom_fields:
 - keyname: selection_mode
   field_type: select
   name: Selection Mode
-  description: Choose a curated uplifting collection or a sequential day-by-day journey
+  description: Daily curated collection, sequential journey, or a fresh random passage on every refresh
   options:
-  - Curated Collection: curated
-  - Sequential Journey: sequential
+  - Curated Collection (Daily): curated
+  - Sequential Journey (Daily): sequential
+  - Random on Every Refresh: random
   default: curated
   optional: true
 - keyname: verse_length
