@@ -19,7 +19,7 @@
   {% comment %} Center Reflection Block — never clamps scripture with `...` {% endcomment %}
   <div class="content flex flex--col flex--center {% if total_chars > 500 %}gap--xsmall lg:gap--small{% elsif total_chars > 260 %}gap--small lg:gap--medium{% else %}gap--medium lg:gap--large{% endif %} stretch text--center w--full w--max-full w--min-0 px--2 lg:px--4" data-content-limiter="true">
     {% if arabic_text != "" %}
-    <span dir="rtl" lang="ar" class="{% if is_frame %}{% if total_chars > 650 %}title title--large{% elsif total_chars > 300 %}title title--xlarge{% else %}title title--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}label label--base lg:label--xlarge{% elsif total_chars > 420 %}title title--small lg:title--large{% elsif total_chars > 200 %}title title--base md:title--large lg:title--xlarge{% else %}title title--large md:title--xlarge lg:title--xxlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
+    <span dir="rtl" lang="ar" class="noor-arabic {% if is_frame %}{% if total_chars > 650 %}title title--large{% elsif total_chars > 300 %}title title--xlarge{% else %}title title--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}title title--small lg:title--large{% elsif total_chars > 380 %}title title--base lg:title--xlarge{% elsif total_chars > 200 %}title title--large md:title--large lg:title--xlarge{% else %}title title--large md:title--xlarge lg:title--xxlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
       {{ arabic_text }}
     </span>
     {% endif %}
@@ -40,7 +40,7 @@
   {% render "noor_divider", style: frame_style, is_frame: is_frame %}
 
   {% comment %} Footer: Source Reference + Optional Built-in QR Code {% endcomment %}
-  <div class="flex flex--row flex--center-y gap--medium w--full w--max-full w--min-0">
+  <div class="flex flex--row flex--center-y gap--medium w--full w--max-full w--min-0 pb--1 lg:pb--2">
     <div class="flex flex--col flex--left gap--xsmall stretch w--min-0 text--left">
       {% if ref_text != "" %}
       <span class="title {% if is_frame %}title--xlarge{% else %}title--small lg:title--base{% endif %} w--full w--min-0">
@@ -48,7 +48,7 @@
       </span>
       {% endif %}
       {% if ar_ref_text != "" %}
-      <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--base lg:label--large{% endif %} label--gray 1bit:text--black">
+      <span dir="rtl" lang="ar" class="noor-arabic--ref label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black">
         {{ ar_ref_text }}
       </span>
       {% endif %}

@@ -40,14 +40,14 @@
     </div>
 
     <div class="flex flex--col flex--center-y flex--right text--right portrait:text--center w--full w--max-full w--min-0">
-      <span dir="rtl" lang="ar" class="{% if is_frame %}{% if arabic_len > 220 %}title title--base{% else %}title title--xlarge{% endif %}{% else %}{% if arabic_len > 220 %}label label--small lg:label--base{% elsif arabic_len > 120 %}label label--base lg:label--large{% else %}title title--base lg:title--large{% endif %}{% endif %} w--full w--max-full w--min-0">
+      <span dir="rtl" lang="ar" class="noor-arabic--compact {% if is_frame %}{% if arabic_len > 220 %}title title--base{% else %}title title--xlarge{% endif %}{% else %}{% if arabic_len > 220 %}label label--small lg:label--base{% elsif arabic_len > 120 %}label label--base lg:label--large{% else %}title title--base lg:title--large{% endif %}{% endif %} w--full w--max-full w--min-0">
         {{ arabic_text }}
       </span>
     </div>
   </div>
   {% elsif arabic_text != "" %}
   <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0" data-content-limiter="true">
-    <span dir="rtl" lang="ar" class="{% if is_frame %}title title--xxlarge{% elsif arabic_len > 220 %}label label--base lg:label--xlarge{% else %}title title--large lg:title--xlarge{% endif %} text--center w--max-full w--min-0">
+    <span dir="rtl" lang="ar" class="noor-arabic {% if is_frame %}title title--xxlarge{% elsif arabic_len > 220 %}title title--base lg:title--xlarge{% else %}title title--large lg:title--xlarge{% endif %} text--center w--max-full w--min-0">
       {{ arabic_text }}
     </span>
   </div>

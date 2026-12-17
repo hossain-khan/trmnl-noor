@@ -19,7 +19,7 @@
 
   <div class="content flex flex--col flex--center {% if total_chars > 450 %}gap--xsmall{% else %}gap--xsmall lg:gap--small{% endif %} stretch text--center w--full w--max-full w--min-0" data-content-limiter="true">
     {% if arabic_text != "" %}
-    <span dir="rtl" lang="ar" class="{% if is_frame %}{% if total_chars > 650 %}title title--base{% elsif total_chars > 320 %}title title--large{% else %}title title--xlarge{% endif %}{% else %}{% if total_chars > 650 %}label label--small lg:label--base{% elsif total_chars > 320 %}label label--base lg:label--large{% else %}title title--base lg:title--large{% endif %}{% endif %} text--center w--max-full w--min-0">
+    <span dir="rtl" lang="ar" class="{% if total_chars > 450 %}noor-arabic--compact{% else %}noor-arabic{% endif %} {% if is_frame %}{% if total_chars > 650 %}title title--base{% elsif total_chars > 320 %}title title--large{% else %}title title--xlarge{% endif %}{% else %}{% if total_chars > 650 %}label label--base lg:label--large{% elsif total_chars > 320 %}title title--small lg:title--large{% else %}title title--base lg:title--large{% endif %}{% endif %} text--center w--max-full w--min-0">
       {{ arabic_text }}
     </span>
     {% endif %}
@@ -47,7 +47,7 @@
     <span class="label {% if is_frame %}label--xlarge{% else %}label--small lg:label--base{% endif %} text--center">{{ ref_text }}</span>
     {% endif %}
     {% if ar_ref_text != "" %}
-    <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center portrait:hidden">{{ ar_ref_text }}</span>
+    <span dir="rtl" lang="ar" class="noor-arabic--ref label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center portrait:hidden">{{ ar_ref_text }}</span>
     {% endif %}
   </div>
   {% endif %}

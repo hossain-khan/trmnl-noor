@@ -92,6 +92,37 @@
 
 {% comment %}
   ============================================================================
+  ARABIC CALLIGRAPHIC TYPOGRAPHY (Google Fonts: Amiri + Noto Naskh Arabic)
+  ============================================================================
+  TRMNL's built-in bitmap fonts have no Arabic glyphs. Loading Amiri (700) and
+  Noto Naskh Arabic (600/700) with generous line-height keeps strokes solid on
+  1-bit e-ink and prevents diacritic (tashkeel) collisions across lines.
+{% endcomment %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap">
+<style>
+  .noor-arabic {
+    font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+    font-weight: 700;
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+  .noor-arabic--compact {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-weight: 700;
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+  .noor-arabic--ref {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+</style>
+
+{% comment %}
+  ============================================================================
   INLINE 24x24 SVG TITLE BAR ICON (8-Point Rub el Hizb Star)
   ============================================================================
 {% endcomment %}
