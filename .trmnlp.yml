@@ -9,6 +9,8 @@ custom_fields:
   content_type: "quran"
   translation: "en.sahih"
   show_transliteration: "false"
+  script: "uthmani"
+  use_calligraphy: "false"
   frame_style: "andalusian"
   selection_mode: "curated"
   verse_length: "auto"

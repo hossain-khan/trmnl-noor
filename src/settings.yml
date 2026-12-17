@@ -7,7 +7,7 @@ polling_verb: get
 framework_version: latest
 serverless_language: ''
 refresh_interval_floor: ''
-polling_url: https://api.trmnl.us/noor/v1/daily?content_type={{ content_type }}&translation={{ translation }}&show_transliteration={{ show_transliteration }}&selection_mode={{ selection_mode }}&verse_length={{ verse_length }}&width={{ trmnl.device.width }}&tz={{ trmnl.user.utc_offset }}
+polling_url: https://api.trmnl.us/noor/v1/daily?content_type={{ content_type }}&translation={{ translation }}&show_transliteration={{ show_transliteration }}&script={{ script }}&selection_mode={{ selection_mode }}&verse_length={{ verse_length }}&width={{ trmnl.device.width }}&tz={{ trmnl.user.utc_offset }}
 polling_headers:
 polling_body:
 id: 573675
@@ -50,6 +50,21 @@ custom_fields:
   field_type: boolean
   name: Show Transliteration
   description: Display Latin transliteration beneath the Arabic verse (Quran mode)
+  default: false
+  optional: true
+- keyname: script
+  field_type: select
+  name: Arabic Script Style
+  description: Choose classical Uthmani (Amiri) or South Asian IndoPak (Noto Naskh) script
+  options:
+  - Uthmani (Amiri): uthmani
+  - IndoPak (Noto Naskh): indopak
+  default: uthmani
+  optional: true
+- keyname: use_calligraphy
+  field_type: boolean
+  name: Use Vector Calligraphy (SVG)
+  description: Render Arabic as server-shaped HarfBuzz 1-bit SVG calligraphy instead of web fonts
   default: false
   optional: true
 - keyname: frame_style

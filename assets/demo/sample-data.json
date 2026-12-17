@@ -2,6 +2,7 @@
   "has_data": true,
   "type": "quran",
   "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+  "arabic_image_url": "https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg",
   "translation": "Allah does not charge a soul except with that within its capacity.",
   "transliteration": "La yukallifullahu nafsan illa wus'aha",
   "reference": "Al-Baqarah • 2:286",

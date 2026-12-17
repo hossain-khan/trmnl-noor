@@ -9,11 +9,19 @@ RSpec.describe 'Noor: Quran & Hadith' do
     JSON.parse(File.read(File.expand_path('../assets/demo/sample-data.json', __dir__)))
   end
 
-  # Match all query parameter combinations for the polling URL
+  let(:calligraphy_svg) do
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" width="400" height="80"><rect x="20" y="20" width="360" height="40" fill="#000000"/></svg>'
+  end
+
+  # Match all query parameter combinations for the polling URL & calligraphy SVG
   let(:mocks) do
     {
       %r{\Ahttps://api\.trmnl\.us/noor/v1/daily} => {
         json: sample_data
+      },
+      %r{\Ahttps://api\.trmnl\.us/noor/v1/calligraphy} => {
+        body: calligraphy_svg,
+        headers: { 'content-type' => 'image/svg+xml' }
       }
     }
   end
@@ -23,6 +31,8 @@ RSpec.describe 'Noor: Quran & Hadith' do
       'content_type' => 'quran',
       'translation' => 'en.sahih',
       'show_transliteration' => 'false',
+      'script' => 'uthmani',
+      'use_calligraphy' => 'false',
       'frame_style' => 'andalusian',
       'selection_mode' => 'curated',
       'verse_length' => 'auto',
@@ -56,6 +66,16 @@ RSpec.describe 'Noor: Quran & Hadith' do
       expect(screen).not_to have_text('Listen & Tafsir')
       expect(screen).to have_no_overflow
       expect(screen).to have_no_problems
+    end
+
+    it 'renders server-shaped SVG calligraphy when use_calligraphy is enabled' do
+      fields = custom_fields.merge('use_calligraphy' => 'true', 'script' => 'uthmani')
+      %w[full half_horizontal half_vertical quadrant].each do |view|
+        screen = trmnl.render(view:, mocks:, custom_fields: fields)
+        expect(screen).to have_text('Al-Baqarah')
+        expect(screen).to have_no_overflow
+        expect(screen).to have_no_problems
+      end
     end
 
     it 'renders Arabic-only mode cleanly when translation is none' do
