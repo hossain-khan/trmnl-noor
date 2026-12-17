@@ -1,12 +1,13 @@
 {
   "has_data": true,
-  "title": "Example Value",
-  "value": 42,
-  "status": "success",
-  "status_label": "Online",
-  "status_description": "All systems operational and reporting on schedule.",
-  "metadata": "Updated 2m ago",
-  "detail_1": "100",
-  "detail_2": "50",
-  "detail_3": "75"
+  "type": "quran",
+  "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+  "translation": "Allah does not charge a soul except with that within its capacity.",
+  "transliteration": "La yukallifullahu nafsan illa wus'aha",
+  "reference": "Al-Baqarah • 2:286",
+  "arabic_reference": "سورة البقرة • ٢٨٦",
+  "grade": null,
+  "source_url": "https://quran.com/2/286",
+  "provider_used": "alquran.cloud",
+  "date": "2026-12-17"
 }

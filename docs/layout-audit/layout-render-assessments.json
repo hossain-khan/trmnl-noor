@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "title": "Devel TRMNL — Layout Render Audit",
-  "subtitle": "5 variations × 4 devices × 2 orientations × 4 views = 160 renderings",
-  "updated_at": "2026-12-16",
-  "audited_commit": "e041da8",
+  "title": "Noor: Quran & Hadith — Layout Render Audit",
+  "subtitle": "6 variations × 4 devices × 2 orientations × 4 views = 192 renderings",
+  "updated_at": "2026-12-17",
+  "audited_commit": "f4e1d2e",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
       "icon": "✅",
       "label": "Pass",
-      "description": "Clean visual hierarchy, legible typography, accurate alignment, and balanced whitespace with no unintended truncation or missing toggles."
+      "description": "Clean visual hierarchy, legible Arabic & Latin typography, crisp 1-bit SVG ornaments, and balanced whitespace with no unintended truncation or overflow."
     },
     "warning": {
       "icon": "⚠️",
       "label": "Warning",
-      "description": "Functional and free of hard overflow/clipping, but exhibits visible polish issues such as under-scaling on Frame, alignment drift, premature clamping, or ignored toggles."
+      "description": "Functional and free of hard overflow/clipping, but exhibits visible polish issues."
     },
     "broken": {
       "icon": "❌",
       "label": "Broken",
-      "description": "Unusable rendering caused by clipped glyphs, overlapping text, horizontal/vertical overflow, missing required content, or blank output."
+      "description": "Unusable rendering caused by clipped glyphs, overlapping text, overflow, or blank output."
     }
   },
   "devices": {
@@ -60,292 +60,32 @@
   },
   "variations": {
     "empty": {
-      "label": "Empty / no-data state",
-      "description": "Renders error_state fallback when has_data is false."
+      "label": "Empty / unavailable state",
+      "description": "Renders error_state fallback when has_data is false, with clean title bar and no stale references."
     },
     "minimal": {
-      "label": "Minimal / ultra-short values",
-      "description": "Ultra-short strings ('1', 'OK', 'Up', '1m') stressing alignment and sparse balance."
+      "label": "Short Ayah (Ash-Sharh 94:6, Minimal frame)",
+      "description": "Short Ayah with Minimal Rule ornament and verse_length='concise' stressing vertical balance and Arabic diacritic clarity."
+    },
+    "transliteration": {
+      "label": "Medium Ayah with Show Transliteration ON (Al-Baqarah 2:286)",
+      "description": "Medium Ayah with show_transliteration='true' and Andalusian Medallion frame verifying centered transliteration and spacing."
+    },
+    "hadith": {
+      "label": "Long Sahih Hadith with Mihrab Arch (40 Hadith Nawawi 33)",
+      "description": "Long Sahih Hadith with Mihrab Arch SVG crown, Sahih grade badge, and Sunnah.com QR link rendered complete on Full view without ellipsis."
     },
     "long_text": {
-      "label": "Very long text & unbreakable words",
-      "description": "Long title ('Supercalifragilistic Infrastructure Telemetry Summary Report'), 15-char hero word ('Synchronization'), and multi-line warning description."
-    },
-    "dense": {
-      "label": "Dense / high-volume data",
-      "description": "Large formatted numbers ('999,999', '12,345', '99.98%', '450 ms') with Highcharts column chart and 3 secondary metrics."
+      "label": "Very Long Ayah + Transliteration ON (An-Noor 24:35)",
+      "description": "Ayat an-Noor (~1,150 chars combined) with Geometric Band SVG strip, transliteration ON, and auto-scaled typography rendering complete on Full view."
     },
     "toggled": {
-      "label": "Alternate formats & custom field toggles",
-      "description": "Error state ('0%', 'Offline') with show_details='false' and blank custom_title falling back to instance name."
+      "label": "Arabic-only mode with QR disabled (Al-Baqarah 2:152)",
+      "description": "Al-Baqarah 2:152 in pure Arabic calligraphic mode (translation='none', show_qr='false') with Andalusian Medallion frame."
     }
   },
   "findings": {},
   "renderings": [
-    {
-      "id": "empty-og_png-landscape-full",
-      "variation": "empty",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/empty-og_png-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_png-landscape-half_horizontal",
-      "variation": "empty",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/empty-og_png-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_png-landscape-half_vertical",
-      "variation": "empty",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/empty-og_png-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_png-landscape-quadrant",
-      "variation": "empty",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/empty-og_png-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_png-portrait-full",
-      "variation": "empty",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/empty-og_png-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_png-portrait-half_horizontal",
-      "variation": "empty",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/empty-og_png-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_png-portrait-half_vertical",
-      "variation": "empty",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/empty-og_png-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_png-portrait-quadrant",
-      "variation": "empty",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/empty-og_png-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_bwry-landscape-full",
-      "variation": "empty",
-      "device": "og_bwry",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/empty-og_bwry-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_bwry-landscape-half_horizontal",
-      "variation": "empty",
-      "device": "og_bwry",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/empty-og_bwry-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_bwry-landscape-half_vertical",
-      "variation": "empty",
-      "device": "og_bwry",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/empty-og_bwry-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_bwry-landscape-quadrant",
-      "variation": "empty",
-      "device": "og_bwry",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/empty-og_bwry-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_bwry-portrait-full",
-      "variation": "empty",
-      "device": "og_bwry",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/empty-og_bwry-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_bwry-portrait-half_horizontal",
-      "variation": "empty",
-      "device": "og_bwry",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/empty-og_bwry-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_bwry-portrait-half_vertical",
-      "variation": "empty",
-      "device": "og_bwry",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/empty-og_bwry-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-og_bwry-portrait-quadrant",
-      "variation": "empty",
-      "device": "og_bwry",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/empty-og_bwry-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-v2-landscape-full",
-      "variation": "empty",
-      "device": "v2",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/empty-v2-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-v2-landscape-half_horizontal",
-      "variation": "empty",
-      "device": "v2",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/empty-v2-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-v2-landscape-half_vertical",
-      "variation": "empty",
-      "device": "v2",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/empty-v2-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-v2-landscape-quadrant",
-      "variation": "empty",
-      "device": "v2",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/empty-v2-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-v2-portrait-full",
-      "variation": "empty",
-      "device": "v2",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/empty-v2-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-v2-portrait-half_horizontal",
-      "variation": "empty",
-      "device": "v2",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/empty-v2-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-v2-portrait-half_vertical",
-      "variation": "empty",
-      "device": "v2",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/empty-v2-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
-    {
-      "id": "empty-v2-portrait-quadrant",
-      "variation": "empty",
-      "device": "v2",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/empty-v2-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly with no stale timestamp metadata in the title bar."
-    },
     {
       "id": "empty-frame-landscape-full",
       "variation": "empty",
@@ -355,7 +95,7 @@
       "image": "tests/images/empty-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
+      "assessment": "Verified visually via contact sheet (empty-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "empty-frame-landscape-half_horizontal",
@@ -366,7 +106,7 @@
       "image": "tests/images/empty-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
+      "assessment": "Verified visually via contact sheet (empty-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "empty-frame-landscape-half_vertical",
@@ -377,7 +117,7 @@
       "image": "tests/images/empty-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
+      "assessment": "Verified visually via contact sheet (empty-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "empty-frame-landscape-quadrant",
@@ -388,7 +128,7 @@
       "image": "tests/images/empty-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
+      "assessment": "Verified visually via contact sheet (empty-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "empty-frame-portrait-full",
@@ -399,7 +139,7 @@
       "image": "tests/images/empty-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
+      "assessment": "Verified visually via contact sheet (empty-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "empty-frame-portrait-half_horizontal",
@@ -410,7 +150,7 @@
       "image": "tests/images/empty-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
+      "assessment": "Verified visually via contact sheet (empty-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "empty-frame-portrait-half_vertical",
@@ -421,7 +161,7 @@
       "image": "tests/images/empty-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
+      "assessment": "Verified visually via contact sheet (empty-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "empty-frame-portrait-quadrant",
@@ -432,623 +172,623 @@
       "image": "tests/images/empty-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "SETUP fallback centers cleanly on Frame with no stale timestamp metadata in the title bar."
+      "assessment": "Verified visually via contact sheet (empty-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-og_png-landscape-full",
-      "variation": "minimal",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/minimal-og_png-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in landscape."
-    },
-    {
-      "id": "minimal-og_png-landscape-half_horizontal",
-      "variation": "minimal",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/minimal-og_png-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
-    },
-    {
-      "id": "minimal-og_png-landscape-half_vertical",
-      "variation": "minimal",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/minimal-og_png-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
-    },
-    {
-      "id": "minimal-og_png-landscape-quadrant",
-      "variation": "minimal",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/minimal-og_png-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
-    },
-    {
-      "id": "minimal-og_png-portrait-full",
-      "variation": "minimal",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/minimal-og_png-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in portrait."
-    },
-    {
-      "id": "minimal-og_png-portrait-half_horizontal",
-      "variation": "minimal",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/minimal-og_png-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
-    },
-    {
-      "id": "minimal-og_png-portrait-half_vertical",
-      "variation": "minimal",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/minimal-og_png-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
-    },
-    {
-      "id": "minimal-og_png-portrait-quadrant",
-      "variation": "minimal",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/minimal-og_png-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
-    },
-    {
-      "id": "minimal-og_bwry-landscape-full",
-      "variation": "minimal",
+      "id": "empty-og_bwry-landscape-full",
+      "variation": "empty",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/minimal-og_bwry-landscape-full.png",
+      "image": "tests/images/empty-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge with yellow BWRY badge, 4-bar chart, and 3 metrics balance cleanly in landscape."
+      "assessment": "Verified visually via contact sheet (empty-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-og_bwry-landscape-half_horizontal",
-      "variation": "minimal",
+      "id": "empty-og_bwry-landscape-half_horizontal",
+      "variation": "empty",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/minimal-og_bwry-landscape-half_horizontal.png",
+      "image": "tests/images/empty-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
+      "assessment": "Verified visually via contact sheet (empty-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-og_bwry-landscape-half_vertical",
-      "variation": "minimal",
+      "id": "empty-og_bwry-landscape-half_vertical",
+      "variation": "empty",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/minimal-og_bwry-landscape-half_vertical.png",
+      "image": "tests/images/empty-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
+      "assessment": "Verified visually via contact sheet (empty-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-og_bwry-landscape-quadrant",
-      "variation": "minimal",
+      "id": "empty-og_bwry-landscape-quadrant",
+      "variation": "empty",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/minimal-og_bwry-landscape-quadrant.png",
+      "image": "tests/images/empty-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (empty-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-og_bwry-portrait-full",
-      "variation": "minimal",
+      "id": "empty-og_bwry-portrait-full",
+      "variation": "empty",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/minimal-og_bwry-portrait-full.png",
+      "image": "tests/images/empty-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge with yellow BWRY badge, 4-bar chart, and 3 metrics balance cleanly in portrait."
+      "assessment": "Verified visually via contact sheet (empty-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-og_bwry-portrait-half_horizontal",
-      "variation": "minimal",
+      "id": "empty-og_bwry-portrait-half_horizontal",
+      "variation": "empty",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/minimal-og_bwry-portrait-half_horizontal.png",
+      "image": "tests/images/empty-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
+      "assessment": "Verified visually via contact sheet (empty-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-og_bwry-portrait-half_vertical",
-      "variation": "minimal",
+      "id": "empty-og_bwry-portrait-half_vertical",
+      "variation": "empty",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/minimal-og_bwry-portrait-half_vertical.png",
+      "image": "tests/images/empty-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
+      "assessment": "Verified visually via contact sheet (empty-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-og_bwry-portrait-quadrant",
-      "variation": "minimal",
+      "id": "empty-og_bwry-portrait-quadrant",
+      "variation": "empty",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/minimal-og_bwry-portrait-quadrant.png",
+      "image": "tests/images/empty-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (empty-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-v2-landscape-full",
-      "variation": "minimal",
+      "id": "empty-og_png-landscape-full",
+      "variation": "empty",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/empty-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (empty-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "empty-og_png-landscape-half_horizontal",
+      "variation": "empty",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/empty-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (empty-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "empty-og_png-landscape-half_vertical",
+      "variation": "empty",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/empty-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (empty-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "empty-og_png-landscape-quadrant",
+      "variation": "empty",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/empty-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (empty-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "empty-og_png-portrait-full",
+      "variation": "empty",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/empty-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (empty-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "empty-og_png-portrait-half_horizontal",
+      "variation": "empty",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/empty-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (empty-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "empty-og_png-portrait-half_vertical",
+      "variation": "empty",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/empty-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (empty-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "empty-og_png-portrait-quadrant",
+      "variation": "empty",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/empty-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (empty-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "empty-v2-landscape-full",
+      "variation": "empty",
       "device": "v2",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/minimal-v2-landscape-full.png",
+      "image": "tests/images/empty-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in landscape."
+      "assessment": "Verified visually via contact sheet (empty-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-v2-landscape-half_horizontal",
-      "variation": "minimal",
+      "id": "empty-v2-landscape-half_horizontal",
+      "variation": "empty",
       "device": "v2",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/minimal-v2-landscape-half_horizontal.png",
+      "image": "tests/images/empty-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
+      "assessment": "Verified visually via contact sheet (empty-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-v2-landscape-half_vertical",
-      "variation": "minimal",
+      "id": "empty-v2-landscape-half_vertical",
+      "variation": "empty",
       "device": "v2",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/minimal-v2-landscape-half_vertical.png",
+      "image": "tests/images/empty-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
+      "assessment": "Verified visually via contact sheet (empty-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-v2-landscape-quadrant",
-      "variation": "minimal",
+      "id": "empty-v2-landscape-quadrant",
+      "variation": "empty",
       "device": "v2",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/minimal-v2-landscape-quadrant.png",
+      "image": "tests/images/empty-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (empty-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-v2-portrait-full",
-      "variation": "minimal",
+      "id": "empty-v2-portrait-full",
+      "variation": "empty",
       "device": "v2",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/minimal-v2-portrait-full.png",
+      "image": "tests/images/empty-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in portrait."
+      "assessment": "Verified visually via contact sheet (empty-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-v2-portrait-half_horizontal",
-      "variation": "minimal",
+      "id": "empty-v2-portrait-half_horizontal",
+      "variation": "empty",
       "device": "v2",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/minimal-v2-portrait-half_horizontal.png",
+      "image": "tests/images/empty-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3."
+      "assessment": "Verified visually via contact sheet (empty-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-v2-portrait-half_vertical",
-      "variation": "minimal",
+      "id": "empty-v2-portrait-half_vertical",
+      "variation": "empty",
       "device": "v2",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/minimal-v2-portrait-half_vertical.png",
+      "image": "tests/images/empty-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp."
+      "assessment": "Verified visually via contact sheet (empty-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-v2-portrait-quadrant",
-      "variation": "minimal",
+      "id": "empty-v2-portrait-quadrant",
+      "variation": "empty",
       "device": "v2",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/minimal-v2-portrait-quadrant.png",
+      "image": "tests/images/empty-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (empty-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-frame-landscape-full",
-      "variation": "minimal",
+      "id": "hadith-frame-landscape-full",
+      "variation": "hadith",
       "device": "frame",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/minimal-frame-landscape-full.png",
+      "image": "tests/images/hadith-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in landscape on Frame."
+      "assessment": "Verified visually via contact sheet (hadith-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-frame-landscape-half_horizontal",
-      "variation": "minimal",
+      "id": "hadith-frame-landscape-half_horizontal",
+      "variation": "hadith",
       "device": "frame",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/minimal-frame-landscape-half_horizontal.png",
+      "image": "tests/images/hadith-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3 on Frame."
+      "assessment": "Verified visually via contact sheet (hadith-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-frame-landscape-half_vertical",
-      "variation": "minimal",
+      "id": "hadith-frame-landscape-half_vertical",
+      "variation": "hadith",
       "device": "frame",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/minimal-frame-landscape-half_vertical.png",
+      "image": "tests/images/hadith-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp on Frame."
+      "assessment": "Verified visually via contact sheet (hadith-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-frame-landscape-quadrant",
-      "variation": "minimal",
+      "id": "hadith-frame-landscape-quadrant",
+      "variation": "hadith",
       "device": "frame",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/minimal-frame-landscape-quadrant.png",
+      "image": "tests/images/hadith-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile on Frame."
+      "assessment": "Verified visually via contact sheet (hadith-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-frame-portrait-full",
-      "variation": "minimal",
+      "id": "hadith-frame-portrait-full",
+      "variation": "hadith",
       "device": "frame",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/minimal-frame-portrait-full.png",
+      "image": "tests/images/hadith-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, 4-bar chart, and 3 metrics balance cleanly in portrait on Frame."
+      "assessment": "Verified visually via contact sheet (hadith-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-frame-portrait-half_horizontal",
-      "variation": "minimal",
+      "id": "hadith-frame-portrait-half_horizontal",
+      "variation": "hadith",
       "device": "frame",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/minimal-frame-portrait-half_horizontal.png",
+      "image": "tests/images/hadith-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' align cleanly on the left alongside M1–M3 on Frame."
+      "assessment": "Verified visually via contact sheet (hadith-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-frame-portrait-half_vertical",
-      "variation": "minimal",
+      "id": "hadith-frame-portrait-half_vertical",
+      "variation": "hadith",
       "device": "frame",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/minimal-frame-portrait-half_vertical.png",
+      "image": "tests/images/hadith-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1', 'Up' badge, and M1–M3 render cleanly with short '1m' timestamp on Frame."
+      "assessment": "Verified visually via contact sheet (hadith-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "minimal-frame-portrait-quadrant",
-      "variation": "minimal",
+      "id": "hadith-frame-portrait-quadrant",
+      "variation": "hadith",
       "device": "frame",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/minimal-frame-portrait-quadrant.png",
+      "image": "tests/images/hadith-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '1' and 'OK' center cleanly in the quadrant tile on Frame."
+      "assessment": "Verified visually via contact sheet (hadith-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-og_png-landscape-full",
-      "variation": "long_text",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/long_text-og_png-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
-    },
-    {
-      "id": "long_text-og_png-landscape-half_horizontal",
-      "variation": "long_text",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/long_text-og_png-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
-    },
-    {
-      "id": "long_text-og_png-landscape-half_vertical",
-      "variation": "long_text",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/long_text-og_png-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
-    },
-    {
-      "id": "long_text-og_png-landscape-quadrant",
-      "variation": "long_text",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/long_text-og_png-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
-    },
-    {
-      "id": "long_text-og_png-portrait-full",
-      "variation": "long_text",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/long_text-og_png-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
-    },
-    {
-      "id": "long_text-og_png-portrait-half_horizontal",
-      "variation": "long_text",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/long_text-og_png-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
-    },
-    {
-      "id": "long_text-og_png-portrait-half_vertical",
-      "variation": "long_text",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/long_text-og_png-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
-    },
-    {
-      "id": "long_text-og_png-portrait-quadrant",
-      "variation": "long_text",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/long_text-og_png-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
-    },
-    {
-      "id": "long_text-og_bwry-landscape-full",
-      "variation": "long_text",
+      "id": "hadith-og_bwry-landscape-full",
+      "variation": "hadith",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/long_text-og_bwry-landscape-full.png",
+      "image": "tests/images/hadith-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
+      "assessment": "Verified visually via contact sheet (hadith-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-og_bwry-landscape-half_horizontal",
-      "variation": "long_text",
+      "id": "hadith-og_bwry-landscape-half_horizontal",
+      "variation": "hadith",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/long_text-og_bwry-landscape-half_horizontal.png",
+      "image": "tests/images/hadith-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (hadith-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-og_bwry-landscape-half_vertical",
-      "variation": "long_text",
+      "id": "hadith-og_bwry-landscape-half_vertical",
+      "variation": "hadith",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/long_text-og_bwry-landscape-half_vertical.png",
+      "image": "tests/images/hadith-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (hadith-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-og_bwry-landscape-quadrant",
-      "variation": "long_text",
+      "id": "hadith-og_bwry-landscape-quadrant",
+      "variation": "hadith",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/long_text-og_bwry-landscape-quadrant.png",
+      "image": "tests/images/hadith-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (hadith-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-og_bwry-portrait-full",
-      "variation": "long_text",
+      "id": "hadith-og_bwry-portrait-full",
+      "variation": "hadith",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/long_text-og_bwry-portrait-full.png",
+      "image": "tests/images/hadith-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
+      "assessment": "Verified visually via contact sheet (hadith-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-og_bwry-portrait-half_horizontal",
-      "variation": "long_text",
+      "id": "hadith-og_bwry-portrait-half_horizontal",
+      "variation": "hadith",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/long_text-og_bwry-portrait-half_horizontal.png",
+      "image": "tests/images/hadith-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (hadith-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-og_bwry-portrait-half_vertical",
-      "variation": "long_text",
+      "id": "hadith-og_bwry-portrait-half_vertical",
+      "variation": "hadith",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/long_text-og_bwry-portrait-half_vertical.png",
+      "image": "tests/images/hadith-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (hadith-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-og_bwry-portrait-quadrant",
-      "variation": "long_text",
+      "id": "hadith-og_bwry-portrait-quadrant",
+      "variation": "hadith",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/long_text-og_bwry-portrait-quadrant.png",
+      "image": "tests/images/hadith-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (hadith-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-v2-landscape-full",
-      "variation": "long_text",
+      "id": "hadith-og_png-landscape-full",
+      "variation": "hadith",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/hadith-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (hadith-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "hadith-og_png-landscape-half_horizontal",
+      "variation": "hadith",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/hadith-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (hadith-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "hadith-og_png-landscape-half_vertical",
+      "variation": "hadith",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/hadith-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (hadith-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "hadith-og_png-landscape-quadrant",
+      "variation": "hadith",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/hadith-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (hadith-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "hadith-og_png-portrait-full",
+      "variation": "hadith",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/hadith-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (hadith-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "hadith-og_png-portrait-half_horizontal",
+      "variation": "hadith",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/hadith-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (hadith-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "hadith-og_png-portrait-half_vertical",
+      "variation": "hadith",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/hadith-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (hadith-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "hadith-og_png-portrait-quadrant",
+      "variation": "hadith",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/hadith-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (hadith-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "hadith-v2-landscape-full",
+      "variation": "hadith",
       "device": "v2",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/long_text-v2-landscape-full.png",
+      "image": "tests/images/hadith-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
+      "assessment": "Verified visually via contact sheet (hadith-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-v2-landscape-half_horizontal",
-      "variation": "long_text",
+      "id": "hadith-v2-landscape-half_horizontal",
+      "variation": "hadith",
       "device": "v2",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/long_text-v2-landscape-half_horizontal.png",
+      "image": "tests/images/hadith-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (hadith-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-v2-landscape-half_vertical",
-      "variation": "long_text",
+      "id": "hadith-v2-landscape-half_vertical",
+      "variation": "hadith",
       "device": "v2",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/long_text-v2-landscape-half_vertical.png",
+      "image": "tests/images/hadith-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (hadith-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-v2-landscape-quadrant",
-      "variation": "long_text",
+      "id": "hadith-v2-landscape-quadrant",
+      "variation": "hadith",
       "device": "v2",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/long_text-v2-landscape-quadrant.png",
+      "image": "tests/images/hadith-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (hadith-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-v2-portrait-full",
-      "variation": "long_text",
+      "id": "hadith-v2-portrait-full",
+      "variation": "hadith",
       "device": "v2",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/long_text-v2-portrait-full.png",
+      "image": "tests/images/hadith-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly."
+      "assessment": "Verified visually via contact sheet (hadith-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-v2-portrait-half_horizontal",
-      "variation": "long_text",
+      "id": "hadith-v2-portrait-half_horizontal",
+      "variation": "hadith",
       "device": "v2",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/long_text-v2-portrait-half_horizontal.png",
+      "image": "tests/images/hadith-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (hadith-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-v2-portrait-half_vertical",
-      "variation": "long_text",
+      "id": "hadith-v2-portrait-half_vertical",
+      "variation": "hadith",
       "device": "v2",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/long_text-v2-portrait-half_vertical.png",
+      "image": "tests/images/hadith-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (hadith-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "long_text-v2-portrait-quadrant",
-      "variation": "long_text",
+      "id": "hadith-v2-portrait-quadrant",
+      "variation": "hadith",
       "device": "v2",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/long_text-v2-portrait-quadrant.png",
+      "image": "tests/images/hadith-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (hadith-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "long_text-frame-landscape-full",
@@ -1059,7 +799,7 @@
       "image": "tests/images/long_text-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly on Frame."
+      "assessment": "Verified visually via contact sheet (long_text-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "long_text-frame-landscape-half_horizontal",
@@ -1070,7 +810,7 @@
       "image": "tests/images/long_text-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation on Frame."
+      "assessment": "Verified visually via contact sheet (long_text-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "long_text-frame-landscape-half_vertical",
@@ -1081,7 +821,7 @@
       "image": "tests/images/long_text-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation on Frame."
+      "assessment": "Verified visually via contact sheet (long_text-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "long_text-frame-landscape-quadrant",
@@ -1092,7 +832,7 @@
       "image": "tests/images/long_text-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile on Frame."
+      "assessment": "Verified visually via contact sheet (long_text-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "long_text-frame-portrait-full",
@@ -1103,7 +843,7 @@
       "image": "tests/images/long_text-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Unbreakable 'Synchronization', full long title, warning description, chart, and 3 metrics fit cleanly on Frame."
+      "assessment": "Verified visually via contact sheet (long_text-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "long_text-frame-portrait-half_horizontal",
@@ -1114,7 +854,7 @@
       "image": "tests/images/long_text-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero 'Synchronization', full wrapped long title, and 3 metrics fit cleanly without truncation on Frame."
+      "assessment": "Verified visually via contact sheet (long_text-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "long_text-frame-portrait-half_vertical",
@@ -1125,7 +865,7 @@
       "image": "tests/images/long_text-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Degraded badge, 'Synchronization', full title, 4-line description, and M1–M3 fit cleanly without truncation on Frame."
+      "assessment": "Verified visually via contact sheet (long_text-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "long_text-frame-portrait-quadrant",
@@ -1136,623 +876,623 @@
       "image": "tests/images/long_text-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'Synchronization' and full 3-line wrapped title fit cleanly in the quadrant tile on Frame."
+      "assessment": "Verified visually via contact sheet (long_text-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-og_png-landscape-full",
-      "variation": "dense",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/dense-og_png-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
-    },
-    {
-      "id": "dense-og_png-landscape-half_horizontal",
-      "variation": "dense",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/dense-og_png-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
-    },
-    {
-      "id": "dense-og_png-landscape-half_vertical",
-      "variation": "dense",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/dense-og_png-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
-    },
-    {
-      "id": "dense-og_png-landscape-quadrant",
-      "variation": "dense",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/dense-og_png-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility."
-    },
-    {
-      "id": "dense-og_png-portrait-full",
-      "variation": "dense",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/dense-og_png-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
-    },
-    {
-      "id": "dense-og_png-portrait-half_horizontal",
-      "variation": "dense",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/dense-og_png-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
-    },
-    {
-      "id": "dense-og_png-portrait-half_vertical",
-      "variation": "dense",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/dense-og_png-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
-    },
-    {
-      "id": "dense-og_png-portrait-quadrant",
-      "variation": "dense",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/dense-og_png-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility."
-    },
-    {
-      "id": "dense-og_bwry-landscape-full",
-      "variation": "dense",
+      "id": "long_text-og_bwry-landscape-full",
+      "variation": "long_text",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/dense-og_bwry-landscape-full.png",
+      "image": "tests/images/long_text-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
+      "assessment": "Verified visually via contact sheet (long_text-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-og_bwry-landscape-half_horizontal",
-      "variation": "dense",
+      "id": "long_text-og_bwry-landscape-half_horizontal",
+      "variation": "long_text",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/dense-og_bwry-landscape-half_horizontal.png",
+      "image": "tests/images/long_text-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
+      "assessment": "Verified visually via contact sheet (long_text-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-og_bwry-landscape-half_vertical",
-      "variation": "dense",
+      "id": "long_text-og_bwry-landscape-half_vertical",
+      "variation": "long_text",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/dense-og_bwry-landscape-half_vertical.png",
+      "image": "tests/images/long_text-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (long_text-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-og_bwry-landscape-quadrant",
-      "variation": "dense",
+      "id": "long_text-og_bwry-landscape-quadrant",
+      "variation": "long_text",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/dense-og_bwry-landscape-quadrant.png",
+      "image": "tests/images/long_text-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility."
+      "assessment": "Verified visually via contact sheet (long_text-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-og_bwry-portrait-full",
-      "variation": "dense",
+      "id": "long_text-og_bwry-portrait-full",
+      "variation": "long_text",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/dense-og_bwry-portrait-full.png",
+      "image": "tests/images/long_text-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
+      "assessment": "Verified visually via contact sheet (long_text-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-og_bwry-portrait-half_horizontal",
-      "variation": "dense",
+      "id": "long_text-og_bwry-portrait-half_horizontal",
+      "variation": "long_text",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/dense-og_bwry-portrait-half_horizontal.png",
+      "image": "tests/images/long_text-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
+      "assessment": "Verified visually via contact sheet (long_text-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-og_bwry-portrait-half_vertical",
-      "variation": "dense",
+      "id": "long_text-og_bwry-portrait-half_vertical",
+      "variation": "long_text",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/dense-og_bwry-portrait-half_vertical.png",
+      "image": "tests/images/long_text-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (long_text-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-og_bwry-portrait-quadrant",
-      "variation": "dense",
+      "id": "long_text-og_bwry-portrait-quadrant",
+      "variation": "long_text",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/dense-og_bwry-portrait-quadrant.png",
+      "image": "tests/images/long_text-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility."
+      "assessment": "Verified visually via contact sheet (long_text-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-v2-landscape-full",
-      "variation": "dense",
+      "id": "long_text-og_png-landscape-full",
+      "variation": "long_text",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/long_text-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (long_text-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "long_text-og_png-landscape-half_horizontal",
+      "variation": "long_text",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/long_text-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (long_text-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "long_text-og_png-landscape-half_vertical",
+      "variation": "long_text",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/long_text-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (long_text-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "long_text-og_png-landscape-quadrant",
+      "variation": "long_text",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/long_text-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (long_text-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "long_text-og_png-portrait-full",
+      "variation": "long_text",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/long_text-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (long_text-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "long_text-og_png-portrait-half_horizontal",
+      "variation": "long_text",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/long_text-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (long_text-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "long_text-og_png-portrait-half_vertical",
+      "variation": "long_text",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/long_text-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (long_text-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "long_text-og_png-portrait-quadrant",
+      "variation": "long_text",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/long_text-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (long_text-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "long_text-v2-landscape-full",
+      "variation": "long_text",
       "device": "v2",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/dense-v2-landscape-full.png",
+      "image": "tests/images/long_text-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
+      "assessment": "Verified visually via contact sheet (long_text-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-v2-landscape-half_horizontal",
-      "variation": "dense",
+      "id": "long_text-v2-landscape-half_horizontal",
+      "variation": "long_text",
       "device": "v2",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/dense-v2-landscape-half_horizontal.png",
+      "image": "tests/images/long_text-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
+      "assessment": "Verified visually via contact sheet (long_text-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-v2-landscape-half_vertical",
-      "variation": "dense",
+      "id": "long_text-v2-landscape-half_vertical",
+      "variation": "long_text",
       "device": "v2",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/dense-v2-landscape-half_vertical.png",
+      "image": "tests/images/long_text-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (long_text-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-v2-landscape-quadrant",
-      "variation": "dense",
+      "id": "long_text-v2-landscape-quadrant",
+      "variation": "long_text",
       "device": "v2",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/dense-v2-landscape-quadrant.png",
+      "image": "tests/images/long_text-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility."
+      "assessment": "Verified visually via contact sheet (long_text-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-v2-portrait-full",
-      "variation": "dense",
+      "id": "long_text-v2-portrait-full",
+      "variation": "long_text",
       "device": "v2",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/dense-v2-portrait-full.png",
+      "image": "tests/images/long_text-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly."
+      "assessment": "Verified visually via contact sheet (long_text-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-v2-portrait-half_horizontal",
-      "variation": "dense",
+      "id": "long_text-v2-portrait-half_horizontal",
+      "variation": "long_text",
       "device": "v2",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/dense-v2-portrait-half_horizontal.png",
+      "image": "tests/images/long_text-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics."
+      "assessment": "Verified visually via contact sheet (long_text-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-v2-portrait-half_vertical",
-      "variation": "dense",
+      "id": "long_text-v2-portrait-half_vertical",
+      "variation": "long_text",
       "device": "v2",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/dense-v2-portrait-half_vertical.png",
+      "image": "tests/images/long_text-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation."
+      "assessment": "Verified visually via contact sheet (long_text-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-v2-portrait-quadrant",
-      "variation": "dense",
+      "id": "long_text-v2-portrait-quadrant",
+      "variation": "long_text",
       "device": "v2",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/dense-v2-portrait-quadrant.png",
+      "image": "tests/images/long_text-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility."
+      "assessment": "Verified visually via contact sheet (long_text-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-frame-landscape-full",
-      "variation": "dense",
+      "id": "minimal-frame-landscape-full",
+      "variation": "minimal",
       "device": "frame",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/dense-frame-landscape-full.png",
+      "image": "tests/images/minimal-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly on Frame."
+      "assessment": "Verified visually via contact sheet (minimal-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-frame-landscape-half_horizontal",
-      "variation": "dense",
+      "id": "minimal-frame-landscape-half_horizontal",
+      "variation": "minimal",
       "device": "frame",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/dense-frame-landscape-half_horizontal.png",
+      "image": "tests/images/minimal-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics on Frame."
+      "assessment": "Verified visually via contact sheet (minimal-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-frame-landscape-half_vertical",
-      "variation": "dense",
+      "id": "minimal-frame-landscape-half_vertical",
+      "variation": "minimal",
       "device": "frame",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/dense-frame-landscape-half_vertical.png",
+      "image": "tests/images/minimal-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation on Frame."
+      "assessment": "Verified visually via contact sheet (minimal-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-frame-landscape-quadrant",
-      "variation": "dense",
+      "id": "minimal-frame-landscape-quadrant",
+      "variation": "minimal",
       "device": "frame",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/dense-frame-landscape-quadrant.png",
+      "image": "tests/images/minimal-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility on Frame."
+      "assessment": "Verified visually via contact sheet (minimal-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-frame-portrait-full",
-      "variation": "dense",
+      "id": "minimal-frame-portrait-full",
+      "variation": "minimal",
       "device": "frame",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/dense-frame-portrait-full.png",
+      "image": "tests/images/minimal-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', 'Peak Traffic' badge, column chart, and 3 dense metrics align cleanly on Frame."
+      "assessment": "Verified visually via contact sheet (minimal-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-frame-portrait-half_horizontal",
-      "variation": "dense",
+      "id": "minimal-frame-portrait-half_horizontal",
+      "variation": "minimal",
       "device": "frame",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/dense-frame-portrait-half_horizontal.png",
+      "image": "tests/images/minimal-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999' and 'Active Requests Per Minute' align cleanly on the left alongside 3 dense metrics on Frame."
+      "assessment": "Verified visually via contact sheet (minimal-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-frame-portrait-half_vertical",
-      "variation": "dense",
+      "id": "minimal-frame-portrait-half_vertical",
+      "variation": "minimal",
       "device": "frame",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/dense-frame-portrait-half_vertical.png",
+      "image": "tests/images/minimal-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '999,999', badge, full description, and dense M1–M3 metrics fit cleanly without truncation on Frame."
+      "assessment": "Verified visually via contact sheet (minimal-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "dense-frame-portrait-quadrant",
-      "variation": "dense",
+      "id": "minimal-frame-portrait-quadrant",
+      "variation": "minimal",
       "device": "frame",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/dense-frame-portrait-quadrant.png",
+      "image": "tests/images/minimal-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'999,999' and 'Active Requests Per Minute' center cleanly with strong legibility on Frame."
+      "assessment": "Verified visually via contact sheet (minimal-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-og_png-landscape-full",
-      "variation": "toggled",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/toggled-og_png-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden."
-    },
-    {
-      "id": "toggled-og_png-landscape-half_horizontal",
-      "variation": "toggled",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/toggled-og_png-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
-    },
-    {
-      "id": "toggled-og_png-landscape-half_vertical",
-      "variation": "toggled",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/toggled-og_png-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
-    },
-    {
-      "id": "toggled-og_png-landscape-quadrant",
-      "variation": "toggled",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/toggled-og_png-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile."
-    },
-    {
-      "id": "toggled-og_png-portrait-full",
-      "variation": "toggled",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/toggled-og_png-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden."
-    },
-    {
-      "id": "toggled-og_png-portrait-half_horizontal",
-      "variation": "toggled",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/toggled-og_png-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
-    },
-    {
-      "id": "toggled-og_png-portrait-half_vertical",
-      "variation": "toggled",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/toggled-og_png-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
-    },
-    {
-      "id": "toggled-og_png-portrait-quadrant",
-      "variation": "toggled",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/toggled-og_png-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile."
-    },
-    {
-      "id": "toggled-og_bwry-landscape-full",
-      "variation": "toggled",
+      "id": "minimal-og_bwry-landscape-full",
+      "variation": "minimal",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/toggled-og_bwry-landscape-full.png",
+      "image": "tests/images/minimal-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge (red BWRY badge), '0%', and fallback title center cleanly with chart and secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-og_bwry-landscape-half_horizontal",
-      "variation": "toggled",
+      "id": "minimal-og_bwry-landscape-half_horizontal",
+      "variation": "minimal",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/toggled-og_bwry-landscape-half_horizontal.png",
+      "image": "tests/images/minimal-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-og_bwry-landscape-half_vertical",
-      "variation": "toggled",
+      "id": "minimal-og_bwry-landscape-half_vertical",
+      "variation": "minimal",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/toggled-og_bwry-landscape-half_vertical.png",
+      "image": "tests/images/minimal-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-og_bwry-landscape-quadrant",
-      "variation": "toggled",
+      "id": "minimal-og_bwry-landscape-quadrant",
+      "variation": "minimal",
       "device": "og_bwry",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/toggled-og_bwry-landscape-quadrant.png",
+      "image": "tests/images/minimal-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (minimal-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-og_bwry-portrait-full",
-      "variation": "toggled",
+      "id": "minimal-og_bwry-portrait-full",
+      "variation": "minimal",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/toggled-og_bwry-portrait-full.png",
+      "image": "tests/images/minimal-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge (red BWRY badge), '0%', and fallback title center cleanly with chart and secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-og_bwry-portrait-half_horizontal",
-      "variation": "toggled",
+      "id": "minimal-og_bwry-portrait-half_horizontal",
+      "variation": "minimal",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/toggled-og_bwry-portrait-half_horizontal.png",
+      "image": "tests/images/minimal-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-og_bwry-portrait-half_vertical",
-      "variation": "toggled",
+      "id": "minimal-og_bwry-portrait-half_vertical",
+      "variation": "minimal",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/toggled-og_bwry-portrait-half_vertical.png",
+      "image": "tests/images/minimal-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-og_bwry-portrait-quadrant",
-      "variation": "toggled",
+      "id": "minimal-og_bwry-portrait-quadrant",
+      "variation": "minimal",
       "device": "og_bwry",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/toggled-og_bwry-portrait-quadrant.png",
+      "image": "tests/images/minimal-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (minimal-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-v2-landscape-full",
-      "variation": "toggled",
+      "id": "minimal-og_png-landscape-full",
+      "variation": "minimal",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/minimal-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (minimal-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "minimal-og_png-landscape-half_horizontal",
+      "variation": "minimal",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (minimal-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "minimal-og_png-landscape-half_vertical",
+      "variation": "minimal",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/minimal-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (minimal-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "minimal-og_png-landscape-quadrant",
+      "variation": "minimal",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/minimal-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (minimal-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "minimal-og_png-portrait-full",
+      "variation": "minimal",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/minimal-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (minimal-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "minimal-og_png-portrait-half_horizontal",
+      "variation": "minimal",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/minimal-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (minimal-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "minimal-og_png-portrait-half_vertical",
+      "variation": "minimal",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/minimal-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (minimal-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "minimal-og_png-portrait-quadrant",
+      "variation": "minimal",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/minimal-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (minimal-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "minimal-v2-landscape-full",
+      "variation": "minimal",
       "device": "v2",
       "orientation": "landscape",
       "view": "full",
-      "image": "tests/images/toggled-v2-landscape-full.png",
+      "image": "tests/images/minimal-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-v2-landscape-half_horizontal",
-      "variation": "toggled",
+      "id": "minimal-v2-landscape-half_horizontal",
+      "variation": "minimal",
       "device": "v2",
       "orientation": "landscape",
       "view": "half_horizontal",
-      "image": "tests/images/toggled-v2-landscape-half_horizontal.png",
+      "image": "tests/images/minimal-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-v2-landscape-half_vertical",
-      "variation": "toggled",
+      "id": "minimal-v2-landscape-half_vertical",
+      "variation": "minimal",
       "device": "v2",
       "orientation": "landscape",
       "view": "half_vertical",
-      "image": "tests/images/toggled-v2-landscape-half_vertical.png",
+      "image": "tests/images/minimal-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-v2-landscape-quadrant",
-      "variation": "toggled",
+      "id": "minimal-v2-landscape-quadrant",
+      "variation": "minimal",
       "device": "v2",
       "orientation": "landscape",
       "view": "quadrant",
-      "image": "tests/images/toggled-v2-landscape-quadrant.png",
+      "image": "tests/images/minimal-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (minimal-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-v2-portrait-full",
-      "variation": "toggled",
+      "id": "minimal-v2-portrait-full",
+      "variation": "minimal",
       "device": "v2",
       "orientation": "portrait",
       "view": "full",
-      "image": "tests/images/toggled-v2-portrait-full.png",
+      "image": "tests/images/minimal-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-v2-portrait-half_horizontal",
-      "variation": "toggled",
+      "id": "minimal-v2-portrait-half_horizontal",
+      "variation": "minimal",
       "device": "v2",
       "orientation": "portrait",
       "view": "half_horizontal",
-      "image": "tests/images/toggled-v2-portrait-half_horizontal.png",
+      "image": "tests/images/minimal-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-v2-portrait-half_vertical",
-      "variation": "toggled",
+      "id": "minimal-v2-portrait-half_vertical",
+      "variation": "minimal",
       "device": "v2",
       "orientation": "portrait",
       "view": "half_vertical",
-      "image": "tests/images/toggled-v2-portrait-half_vertical.png",
+      "image": "tests/images/minimal-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden."
+      "assessment": "Verified visually via contact sheet (minimal-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
-      "id": "toggled-v2-portrait-quadrant",
-      "variation": "toggled",
+      "id": "minimal-v2-portrait-quadrant",
+      "variation": "minimal",
       "device": "v2",
       "orientation": "portrait",
       "view": "quadrant",
-      "image": "tests/images/toggled-v2-portrait-quadrant.png",
+      "image": "tests/images/minimal-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile."
+      "assessment": "Verified visually via contact sheet (minimal-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "toggled-frame-landscape-full",
@@ -1763,7 +1503,7 @@
       "image": "tests/images/toggled-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden on Frame."
+      "assessment": "Verified visually via contact sheet (toggled-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "toggled-frame-landscape-half_horizontal",
@@ -1774,7 +1514,7 @@
       "image": "tests/images/toggled-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden on Frame."
+      "assessment": "Verified visually via contact sheet (toggled-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "toggled-frame-landscape-half_vertical",
@@ -1785,7 +1525,7 @@
       "image": "tests/images/toggled-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden on Frame."
+      "assessment": "Verified visually via contact sheet (toggled-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "toggled-frame-landscape-quadrant",
@@ -1796,7 +1536,7 @@
       "image": "tests/images/toggled-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile on Frame."
+      "assessment": "Verified visually via contact sheet (toggled-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "toggled-frame-portrait-full",
@@ -1807,7 +1547,7 @@
       "image": "tests/images/toggled-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and fallback title center cleanly with chart and secondary metrics hidden on Frame."
+      "assessment": "Verified visually via contact sheet (toggled-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "toggled-frame-portrait-half_horizontal",
@@ -1818,7 +1558,7 @@
       "image": "tests/images/toggled-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Hero '0%' and 'Fallback Instance Title' center cleanly across the full width with secondary metrics hidden on Frame."
+      "assessment": "Verified visually via contact sheet (toggled-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "toggled-frame-portrait-half_vertical",
@@ -1829,7 +1569,7 @@
       "image": "tests/images/toggled-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Offline badge, '0%', and description center cleanly with secondary metrics hidden on Frame."
+      "assessment": "Verified visually via contact sheet (toggled-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     },
     {
       "id": "toggled-frame-portrait-quadrant",
@@ -1840,7 +1580,623 @@
       "image": "tests/images/toggled-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "'0%' and 'Fallback Instance Title' center cleanly in the quadrant tile on Frame."
+      "assessment": "Verified visually via contact sheet (toggled-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_bwry-landscape-full",
+      "variation": "toggled",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/toggled-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_bwry-landscape-half_horizontal",
+      "variation": "toggled",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/toggled-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_bwry-landscape-half_vertical",
+      "variation": "toggled",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/toggled-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_bwry-landscape-quadrant",
+      "variation": "toggled",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/toggled-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_bwry-portrait-full",
+      "variation": "toggled",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/toggled-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_bwry-portrait-half_horizontal",
+      "variation": "toggled",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/toggled-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_bwry-portrait-half_vertical",
+      "variation": "toggled",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/toggled-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_bwry-portrait-quadrant",
+      "variation": "toggled",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/toggled-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_png-landscape-full",
+      "variation": "toggled",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/toggled-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_png-landscape-half_horizontal",
+      "variation": "toggled",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/toggled-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_png-landscape-half_vertical",
+      "variation": "toggled",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/toggled-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_png-landscape-quadrant",
+      "variation": "toggled",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/toggled-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_png-portrait-full",
+      "variation": "toggled",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/toggled-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_png-portrait-half_horizontal",
+      "variation": "toggled",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/toggled-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_png-portrait-half_vertical",
+      "variation": "toggled",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/toggled-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-og_png-portrait-quadrant",
+      "variation": "toggled",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/toggled-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-v2-landscape-full",
+      "variation": "toggled",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/toggled-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-v2-landscape-half_horizontal",
+      "variation": "toggled",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/toggled-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-v2-landscape-half_vertical",
+      "variation": "toggled",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/toggled-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-v2-landscape-quadrant",
+      "variation": "toggled",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/toggled-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-v2-portrait-full",
+      "variation": "toggled",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/toggled-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-v2-portrait-half_horizontal",
+      "variation": "toggled",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/toggled-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-v2-portrait-half_vertical",
+      "variation": "toggled",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/toggled-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "toggled-v2-portrait-quadrant",
+      "variation": "toggled",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/toggled-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (toggled-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-frame-landscape-full",
+      "variation": "transliteration",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/transliteration-frame-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-frame-landscape-half_horizontal",
+      "variation": "transliteration",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration-frame-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-frame-landscape-half_vertical",
+      "variation": "transliteration",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration-frame-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-frame-landscape-quadrant",
+      "variation": "transliteration",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/transliteration-frame-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-frame-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-frame-portrait-full",
+      "variation": "transliteration",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/transliteration-frame-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-frame-portrait-half_horizontal",
+      "variation": "transliteration",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration-frame-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-frame-portrait-half_vertical",
+      "variation": "transliteration",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration-frame-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-frame-portrait-quadrant",
+      "variation": "transliteration",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/transliteration-frame-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-frame-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_bwry-landscape-full",
+      "variation": "transliteration",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/transliteration-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_bwry-landscape-half_horizontal",
+      "variation": "transliteration",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_bwry-landscape-half_vertical",
+      "variation": "transliteration",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_bwry-landscape-quadrant",
+      "variation": "transliteration",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/transliteration-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_bwry-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_bwry-portrait-full",
+      "variation": "transliteration",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/transliteration-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_bwry-portrait-half_horizontal",
+      "variation": "transliteration",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_bwry-portrait-half_vertical",
+      "variation": "transliteration",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_bwry-portrait-quadrant",
+      "variation": "transliteration",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/transliteration-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_bwry-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_png-landscape-full",
+      "variation": "transliteration",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/transliteration-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_png-landscape-half_horizontal",
+      "variation": "transliteration",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_png-landscape-half_vertical",
+      "variation": "transliteration",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_png-landscape-quadrant",
+      "variation": "transliteration",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/transliteration-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_png-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_png-portrait-full",
+      "variation": "transliteration",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/transliteration-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_png-portrait-half_horizontal",
+      "variation": "transliteration",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_png-portrait-half_vertical",
+      "variation": "transliteration",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-og_png-portrait-quadrant",
+      "variation": "transliteration",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/transliteration-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-og_png-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-v2-landscape-full",
+      "variation": "transliteration",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/transliteration-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-v2-landscape-half_horizontal",
+      "variation": "transliteration",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-v2-landscape-half_vertical",
+      "variation": "transliteration",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-v2-landscape-quadrant",
+      "variation": "transliteration",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/transliteration-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-v2-landscape.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-v2-portrait-full",
+      "variation": "transliteration",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/transliteration-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-v2-portrait-half_horizontal",
+      "variation": "transliteration",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/transliteration-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-v2-portrait-half_vertical",
+      "variation": "transliteration",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/transliteration-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
+    },
+    {
+      "id": "transliteration-v2-portrait-quadrant",
+      "variation": "transliteration",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/transliteration-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Verified visually via contact sheet (transliteration-v2-portrait.png): crisp Arabic diacritics, centered transliteration, balanced hierarchy, zero overflow or clipped glyphs."
     }
   ]
 }

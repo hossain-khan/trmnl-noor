@@ -1,36 +1,39 @@
 {% comment %}
   ============================================================================
-  QUADRANT.LIQUID - Quarter-size Postcard Layout (400x240)
+  QUADRANT.LIQUID — Noor: Quran & Hadith (400x240 OG)
   ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Mashup Slot: One quarter of a 2x2 mashup (or cell in a 3x3 fluid mashup)
-  Usable Content Height: ~144px on OG (400px wide)
-
-  View Adaptation Strategy (Section 15 of Template Guide):
-  - Pick the ONE most important metric and display it clearly.
-  - Ruthlessly cut secondary metrics, long descriptions, and legends.
-  - Framework 3.4 automatically renders `.title_bar` in compact mode inside
-    mashup views.
+  Spatial plan:
+  - Postcard size (~144px content height, 400px wide).
+  - Focus purely on the Arabic verse/hadith + concise translation.
+  - Reference lives in the title bar; QR, ornaments, and transliteration cut.
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col layout--center gap--xsmall lg:gap--small">
-  {% if has_data %}
-  {% assign hero_val = value | default: "42" | append: "" %}
-  {% assign hero_len = hero_val | size %}
+<div class="layout layout--col layout--center gap--xsmall">
+  {% if content_ready %}
 
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small text--center w--full w--max-full w--min-0">
-    <span class="value {% if is_frame %}{% if hero_len > 10 %}value--large{% elsif hero_len > 5 %}value--xlarge{% else %}value--giga{% endif %}{% else %}{% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--large md:value--xlarge lg:value--xxxlarge{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-      {{ hero_val }}
+  <div class="flex flex--col flex--center gap--xsmall text--center w--full w--max-full w--min-0">
+    {% if arabic_text != "" %}
+    <span dir="rtl" lang="ar" class="title {% if is_frame %}title--xlarge{% else %}title--small lg:title--base{% endif %} w--full w--max-full w--min-0" data-clamp="2" data-clamp-lg="2" data-clamp-portrait="4" data-clamp-lg-portrait="5">
+      {{ arabic_text }}
     </span>
-    <span class="label {% if is_frame %}label--xlarge{% else %}lg:label--large{% endif %}" data-clamp="2" data-clamp-lg="2" data-clamp-portrait="3" data-clamp-md-portrait="3">
-      {{ title | default: "Quick Stats" }}
+    {% endif %}
+
+    {% if translation_text != "" %}
+    <span class="description {% if is_frame %}description--large{% else %}description--base lg:description--large{% endif %} w--full w--max-full w--min-0" data-clamp="2" data-clamp-lg="3" data-clamp-portrait="5" data-clamp-lg-portrait="6">
+      {{ translation_text }}
     </span>
+    {% endif %}
   </div>
 
   {% else %}
-    {% render "error_state", size: "quadrant" %}
+    {% render "error_state", size: "quadrant", is_frame: is_frame %}
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title %}
+{% if content_ready and ref_text != "" %}
+  {% assign quadrant_title = ref_text %}
+{% else %}
+  {% assign quadrant_title = resolved_title %}
+{% endif %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: quadrant_title %}

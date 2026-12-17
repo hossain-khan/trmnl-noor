@@ -1,97 +1,79 @@
 {% comment %}
   ============================================================================
-  FULL.LIQUID - Full-screen Layout Template (800x480 OG / 1040x780 X)
+  FULL.LIQUID — Noor: Quran & Hadith (800x480 OG / 1040x780 X / 2560x1440 Frame)
   ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Usable Content Height: ~320px on OG (with title_bar)
-
-  Best For:
-  - Detailed dashboard displays with hero metrics + supporting items
-  - Side-by-side Grid splits (e.g., 8/4 or 3-column metrics)
-  - Full-screen tables, lists, or TRMNLCharts / TRMNLMaps visualizations
-
-  Hard Rules Followed:
-  - Do NOT wrap in `<div class="view">` (platform provides Screen and View)
-  - `<div class="layout">` and `<div class="title_bar">` are siblings
-  - Zero inline `style="..."` attributes and zero emojis (ePaper safe)
-  - Scales cleanly from TRMNL OG to TRMNL X via `md:` / `lg:` prefixes
+  Spatial plan:
+  - Top: Configurable 1-bit geometric ornament + mode/grade badge
+  - Center (stretch): Arabic text (RTL) + optional transliteration + translation
+    Dynamically scales typography by total character length + Framework 3.4
+    `data-content-limiter="true"` so scripture is never truncated with `...`.
+  - Bottom: Geometric divider + Reference (English & Arabic) + optional QR code
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col gap--medium">
-  {% if has_data %}
-  {% assign hero_val = value | default: "42" | append: "" %}
-  {% assign hero_len = hero_val | size %}
+<div class="layout layout--col {% if total_chars > 500 %}gap--xsmall lg:gap--small{% else %}gap--small lg:gap--medium{% endif %}">
+  {% if content_ready %}
 
-  {% comment %} Top Hero Section: Primary Value + Status Badge {% endcomment %}
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full w--max-full w--min-0">
-    {% render "status_badge", status: status, message: status_label, is_frame: is_frame %}
-    <span class="value {% if is_frame %}{% if hero_len > 10 %}value--xxlarge{% elsif hero_len > 5 %}value--mega{% else %}value--peta{% endif %}{% else %}{% if hero_len > 10 %}value--base md:value--large lg:value--xlarge{% elsif hero_len > 5 %}value--large md:value--xlarge lg:value--xxxlarge{% else %}value--xxlarge md:value--xxxlarge lg:value--giga{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-      {{ hero_val }}
+  {% render "noor_frame_top", style: frame_style, badge_label: full_mode_badge, grade_label: grade_text, is_frame: is_frame, compact: false %}
+
+  {% comment %} Center Reflection Block — never clamps scripture with `...` {% endcomment %}
+  <div class="content flex flex--col flex--center {% if total_chars > 500 %}gap--xsmall lg:gap--small{% elsif total_chars > 260 %}gap--small lg:gap--medium{% else %}gap--medium lg:gap--large{% endif %} stretch text--center w--full w--max-full w--min-0 px--2 lg:px--4" data-content-limiter="true">
+    {% if arabic_text != "" %}
+    <span dir="rtl" lang="ar" class="{% if is_frame %}{% if total_chars > 650 %}title title--large{% elsif total_chars > 300 %}title title--xlarge{% else %}title title--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}label label--base lg:label--xlarge{% elsif total_chars > 420 %}title title--small lg:title--large{% elsif total_chars > 200 %}title title--base md:title--large lg:title--xlarge{% else %}title title--large md:title--xlarge lg:title--xxlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
+      {{ arabic_text }}
     </span>
-    <span class="title {% if is_frame %}title--xxlarge{% else %}title--base lg:title--xlarge{% endif %}">
-      {{ title | default: "Example Value" }}
+    {% endif %}
+
+    {% if show_transliteration and entry_type == "quran" and translit_text != "" %}
+    <span class="label {% if is_frame %}{% if total_chars > 650 %}label--base{% else %}label--xlarge{% endif %}{% else %}{% if total_chars > 650 %}label--small lg:label--base{% else %}label--small md:label--base lg:label--large{% endif %}{% endif %} label--gray 1bit:text--black text--center w--max-full w--min-0">
+      {{ translit_text }}
     </span>
-    {% if status_description %}
-    <span class="description {% if is_frame %}description--xlarge{% else %}lg:description--large{% endif %}" data-clamp="2" data-clamp-lg-portrait="3">
-      {{ status_description }}
+    {% endif %}
+
+    {% if translation_text != "" %}
+    <span class="{% if is_frame %}{% if total_chars > 650 %}description description--large{% elsif total_chars > 300 %}description description--xlarge{% else %}description description--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}label label--small lg:label--large{% elsif total_chars > 420 %}label label--base lg:label--xlarge{% elsif total_chars > 200 %}description description--base lg:description--large{% else %}description description--base md:description--large lg:description--xlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
+      {{ translation_text }}
     </span>
     {% endif %}
   </div>
 
-  {% if show_details %}
-  {% comment %} Visual separator using Framework divider component {% endcomment %}
-  <div class="divider"></div>
+  {% render "noor_divider", style: frame_style, is_frame: is_frame %}
 
-  {% comment %} Responsive Trend Chart (25% of layout height on OG, X, Kindle, and 2560x1440 Frame) {% endcomment %}
-  {% assign chart_id = "chart-" | append_random %}
-  {% assign c1 = detail_1 | replace: ",", "" | plus: 0 %}
-  {% assign c2 = detail_2 | replace: ",", "" | plus: 0 %}
-  {% assign c3 = detail_3 | replace: ",", "" | plus: 0 %}
-  {% assign c4 = hero_val | replace: ",", "" | plus: 0 %}
-  <div id="{{ chart_id }}" class="w--full w--max-full w--min-0"></div>
-  <script src="https://trmnl.com/js/highcharts/12.3.0/highcharts.js"></script>
-  <script src="https://trmnl.com/js/highcharts/12.3.0/pattern-fill.js"></script>
-  <script>
-    (function () {
-      var el = "{{ chart_id }}";
-      var tries = 0;
-      (function wait() {
-        if (window.TRMNLCharts && window.Highcharts) {
-          TRMNLCharts.watch(el, function () {
-            var node = document.getElementById(el);
-            var isFrame = node && node.closest(".screen--frame");
-            var isLg = node && node.closest(".screen--lg");
-            var w = node && node.clientWidth > 0 ? Math.floor(node.clientWidth) : undefined;
-            var h = isFrame ? 320 : TRMNLPaint.px(isLg ? 140 : 96, { el: el });
-            return Highcharts.chart(el, TRMNLCharts.merge(TRMNLCharts.options({ el: el }), {
-              chart: { type: "column", animation: false, width: w, height: h },
-              plotOptions: { series: { animation: false } },
-              xAxis: { categories: ["M1", "M2", "M3", "Now"] },
-              series: [{
-                name: "Metrics",
-                data: [{{ c1 }}, {{ c2 }}, {{ c3 }}, {{ c4 }}],
-                color: TRMNLCharts.series(0, 1, { el: el })
-              }]
-            }));
-          });
-          return;
-        }
-        if (++tries < 200) setTimeout(wait, 50);
-      })();
-    })();
-  </script>
+  {% comment %} Footer: Source Reference + Optional Built-in QR Code {% endcomment %}
+  <div class="flex flex--row flex--center-y gap--medium w--full w--max-full w--min-0">
+    <div class="flex flex--col flex--left gap--xsmall stretch w--min-0 text--left">
+      {% if ref_text != "" %}
+      <span class="title {% if is_frame %}title--xlarge{% else %}title--small lg:title--base{% endif %} w--full w--min-0">
+        {{ ref_text }}
+      </span>
+      {% endif %}
+      {% if ar_ref_text != "" %}
+      <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--base lg:label--large{% endif %} label--gray 1bit:text--black">
+        {{ ar_ref_text }}
+      </span>
+      {% endif %}
+    </div>
 
-  {% comment %} Bottom Supporting Metrics using 3-Column Grid (stacks on OG & X portrait) and `.item` pattern {% endcomment %}
-  <div class="grid grid--cols-3 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--medium w--full w--min-0">
-    {% render "metric_item", value: detail_1, label: "Metric 1", index: "1" %}
-    {% render "metric_item", value: detail_2, label: "Metric 2", index: "2" %}
-    {% render "metric_item", value: detail_3, label: "Metric 3", index: "3" %}
+    {% if show_qr and link_url != "" %}
+    <div class="flex flex--row flex--center-y gap--xsmall">
+      <div class="flex flex--col flex--right text--right portrait:hidden">
+        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black">
+          {% if entry_type == "hadith" %}Read on Sunnah.com{% else %}Listen &amp; Tafsir{% endif %}
+        </span>
+      </div>
+      <div class="bg--white p--1 rounded--small">
+        {% if is_frame %}
+          {{ link_url | qr_code: 4, "l" }}
+        {% else %}
+          {{ link_url | qr_code: 2, "l" }}
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
   </div>
-  {% endif %}
 
   {% else %}
-    {% render "error_state", size: "full" %}
+    {% render "error_state", size: "full", is_frame: is_frame %}
   {% endif %}
 </div>
 

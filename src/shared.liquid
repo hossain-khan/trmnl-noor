@@ -1,279 +1,260 @@
 {% comment %}
   ============================================================================
-  SHARED.LIQUID - Reusable Components, Variables, and Inline Assets
+  SHARED.LIQUID — Noor: Quran & Hadith
   ============================================================================
-  Framework Version: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Element Sizes:     https://trmnl.com/framework/docs/3.4/element_sizes
-  Advanced Liquid:   https://help.trmnl.com/en/articles/10693981-advanced-liquid
-  Custom Filters:    https://help.trmnl.com/en/articles/10347358-custom-plugin-filters
-
-  This file runs BEFORE any view template (full, half_horizontal, half_vertical,
-  quadrant). Use it to:
-  - Assign shared variables and custom field defaults
-  - Capture inline 24x24 SVG icons (avoids external network requests)
-  - Define reusable partials with `{% template name %}...{% endtemplate %}`
-
-  Usage in view templates:
-    {% render "error_state", size: "full" %}
-    {% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}
+  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
+  Provides shared variable resolution, custom-field defaults, inline 1-bit SVG
+  Islamic geometric ornaments, error state, and title bar partials.
+  Zero custom CSS / inline styles and zero emojis.
   ============================================================================
 {% endcomment %}
 
-{% comment %}
-  ============================================================================
-  SHARED VARIABLES & CUSTOM FIELD RESOLUTION
-  ============================================================================
-  TRMNL saves boolean custom fields as strings ("true" / "false"), while local
-  `.trmnlp.yml` files may use YAML booleans (true / false). Guarding both avoids
-  Liquid's `default` filter overwriting `false` with `true`.
-{% endcomment %}
-{% assign custom_title = trmnl.plugin_settings.custom_fields_values.custom_title %}
-{% assign raw_show_details = trmnl.plugin_settings.custom_fields_values.show_details %}
-{% if raw_show_details == false or raw_show_details == "false" %}
-  {% assign show_details = false %}
+{% comment %} Resolve custom field settings with safe defaults {% endcomment %}
+{% assign raw_frame = trmnl.plugin_settings.custom_fields_values.frame_style | default: "andalusian" | downcase %}
+{% if raw_frame == "arch" or raw_frame == "geometric_band" or raw_frame == "minimal" or raw_frame == "andalusian" %}
+  {% assign frame_style = raw_frame %}
 {% else %}
-  {% assign show_details = true %}
-{% endif %}
-{% assign resolved_title = custom_title | default: trmnl.plugin_settings.instance_name | default: title | default: "Devel TRMNL" %}
-
-{% comment %}
-  Compute localized timestamp in the user's local timezone using `trmnl.user.utc_offset`
-  See: https://help.trmnl.com/en/articles/10693981-advanced-liquid
-{% endcomment %}
-{% assign utc_offset = trmnl.user.utc_offset | default: 0 %}
-{% assign local_time = "now" | date: "%s" | plus: utc_offset | date: "%H:%M" %}
-{% assign updated_word = "updated" | l_word: trmnl.user.locale | default: "Updated" %}
-{% assign default_instance = updated_word | append: " " | append: local_time %}
-{% if has_data %}
-  {% assign resolved_instance = metadata | default: default_instance %}
-{% else %}
-  {% assign resolved_instance = "" %}
+  {% assign frame_style = "andalusian" %}
 {% endif %}
 
+{% assign raw_show_translit = trmnl.plugin_settings.custom_fields_values.show_transliteration %}
+{% if raw_show_translit == true or raw_show_translit == "true" or raw_show_translit == "yes" %}
+  {% assign show_transliteration = true %}
+{% else %}
+  {% assign show_transliteration = false %}
+{% endif %}
+
+{% assign raw_show_qr = trmnl.plugin_settings.custom_fields_values.show_qr %}
+{% if raw_show_qr == false or raw_show_qr == "false" or raw_show_qr == "no" %}
+  {% assign show_qr = false %}
+{% else %}
+  {% assign show_qr = true %}
+{% endif %}
+
+{% assign translation_setting = trmnl.plugin_settings.custom_fields_values.translation | default: "en.sahih" | downcase %}
+
+{% comment %} Device detection for TRMNL Frame (2560x1440) {% endcomment %}
 {% if trmnl.device.model == 'frame' or trmnl.device.width >= 2000 or trmnl.device.height >= 2000 %}
   {% assign is_frame = true %}
 {% else %}
   {% assign is_frame = false %}
 {% endif %}
 
+{% comment %} Normalize API response fields safely {% endcomment %}
+{% assign entry_type = type | default: "quran" | downcase %}
+{% assign arabic_text = arabic | default: "" | strip %}
+{% assign translation_text = translation | default: "" | strip %}
+{% if translation_setting == "none" %}
+  {% assign translation_text = "" %}
+{% endif %}
+{% assign translit_text = transliteration | default: "" | strip %}
+{% assign ref_text = reference | default: "" | strip %}
+{% assign ar_ref_text = arabic_reference | default: "" | strip %}
+{% assign grade_text = grade | default: "" | strip %}
+{% assign link_url = source_url | default: "" | strip %}
+
+{% assign arabic_len = arabic_text | size %}
+{% assign translation_len = translation_text | size %}
+{% assign translit_len = 0 %}
+{% if show_transliteration and entry_type == "quran" and translit_text != "" %}
+  {% assign translit_len = translit_text | size %}
+{% endif %}
+{% assign total_chars = arabic_len | plus: translation_len | plus: translit_len %}
+
+{% comment %} Determine whether valid verse/hadith content is available {% endcomment %}
+{% if has_data == false %}
+  {% assign content_ready = false %}
+{% elsif arabic_text != "" or translation_text != "" %}
+  {% assign content_ready = true %}
+{% else %}
+  {% assign content_ready = false %}
+{% endif %}
+
+{% comment %} Mode badge copy {% endcomment %}
+{% if entry_type == "hadith" %}
+  {% assign mode_badge = "HADITH" %}
+  {% assign full_mode_badge = "DAILY HADITH" %}
+{% else %}
+  {% assign mode_badge = "QURAN" %}
+  {% assign full_mode_badge = "DAILY AYAH" %}
+{% endif %}
+
+{% assign resolved_title = trmnl.plugin_settings.instance_name | default: "Noor: Quran & Hadith" %}
+{% if content_ready %}
+  {% if date and date != "" %}
+    {% assign resolved_instance = date | date: "%b %-d, %Y" %}
+  {% else %}
+    {% assign resolved_instance = ref_text %}
+  {% endif %}
+{% else %}
+  {% assign resolved_instance = "" %}
+{% endif %}
+
 {% comment %}
   ============================================================================
-  INLINE SVG LOGO (24x24) FOR TITLE BAR
+  INLINE 24x24 SVG TITLE BAR ICON (8-Point Rub el Hizb Star)
   ============================================================================
-  Using inline SVG encoded with `base64_encode` + `image--adaptive` ensures the
-  icon loads reliably offline and automatically adapts to dark mode and themes
-  in TRMNL Framework 3.4.
 {% endcomment %}
 {%- capture svg_logo -%}
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="3" y="3" width="18" height="18" rx="3"/>
-  <path d="M7 15l4-4 3 3 4-5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter">
+  <rect x="5" y="5" width="14" height="14"/>
+  <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
 </svg>
 {%- endcapture -%}
 {% assign plugin_icon_data_uri = svg_logo | base64_encode | prepend: "data:image/svg+xml;base64," %}
 
 {% comment %}
   ============================================================================
-  ERROR STATE COMPONENT
+  1-BIT ISLAMIC GEOMETRIC ORNAMENTS (4 Styles: andalusian, arch, geometric_band, minimal)
+  Pure currentColor vector strokes/fills — zero inline CSS, adapts to dark mode.
   ============================================================================
-  Displays a clean, ePaper-safe (emoji-free, inline-style-free) message when
-  the plugin is unconfigured or data is unavailable.
-  Parameters:
-  - size: "full" | "half_horizontal" | "half_vertical" | "quadrant"
-  - message: optional custom message
 {% endcomment %}
-{% template error_state %}
-{% if size == 'full' %}
-<div class="flex flex--col flex--center gap--medium h--full text--center">
-  <span class="label {% if is_frame %}label--xlarge{% else %}label--large{% endif %} label--inverted">SETUP REQUIRED</span>
-  <span class="title {% if is_frame %}title--xxlarge{% else %}title--large lg:title--xlarge{% endif %}">Configuration Needed</span>
-  <span class="description {% if is_frame %}description--xlarge{% else %}lg:description--large{% endif %}" data-clamp="2" data-clamp-lg-portrait="3">
-    {{ message | default: "Please configure this plugin with your API key and settings in the TRMNL dashboard." }}
-  </span>
-</div>
-{% elsif size == 'half_horizontal' %}
-<div class="flex flex--row flex--center gap--medium h--full">
-  <span class="label {% if is_frame %}label--large{% endif %} label--inverted">SETUP</span>
-  <div class="flex flex--col gap--xsmall">
-    <span class="title {% if is_frame %}title--large{% else %}title--small lg:title--base{% endif %}">Configuration Required</span>
-    <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="1">{{ message | default: "Configure plugin settings to begin." }}</span>
+{% template noor_frame_top %}
+{% if style == "arch" %}
+<div class="flex flex--col flex--center gap--xsmall w--full w--min-0">
+  <svg class="w--full {% if is_frame %}h--12{% elsif compact %}h--5 lg:h--6{% else %}h--6 lg:h--8{% endif %}" viewBox="0 0 400 28" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <line x1="0" y1="24" x2="128" y2="24"/>
+    <path d="M128 24 C150 24, 174 12, 200 3 C226 12, 250 24, 272 24"/>
+    <path d="M142 24 C160 24, 178 15, 200 8 C222 15, 240 24, 258 24" stroke-width="1"/>
+    <line x1="272" y1="24" x2="400" y2="24"/>
+    <circle cx="200" cy="17" r="2.5" fill="currentColor" stroke="none"/>
+  </svg>
+  {% if badge_label and badge_label != "" %}
+  <div class="flex flex--row flex--center gap--xsmall">
+    <span class="label {% if is_frame %}label--large{% elsif compact %}label--small{% else %}label--small lg:label--base{% endif %} label--outline">{{ badge_label }}</span>
+    {% if grade_label and grade_label != "" %}
+    <span class="label {% if is_frame %}label--large{% elsif compact %}label--small{% else %}label--small lg:label--base{% endif %} label--inverted">{{ grade_label }}</span>
+    {% endif %}
   </div>
+  {% endif %}
 </div>
-{% elsif size == 'half_vertical' %}
-<div class="flex flex--col flex--center gap--small h--full text--center">
-  <span class="label {% if is_frame %}label--large{% endif %} label--inverted">SETUP</span>
-  <span class="title {% if is_frame %}title--large{% else %}title--small lg:title--base{% endif %}">Configuration Required</span>
-  <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="2">{{ message | default: "Check your plugin settings to begin." }}</span>
+{% elsif style == "geometric_band" %}
+<div class="flex flex--col flex--center gap--xsmall w--full w--min-0">
+  <svg class="w--full {% if is_frame %}h--6{% else %}h--3 lg:h--4{% endif %}" viewBox="0 0 400 18" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" aria-hidden="true">
+    <line x1="0" y1="2" x2="400" y2="2"/>
+    <line x1="0" y1="16" x2="400" y2="16"/>
+    <polyline points="0,9 10,4 20,9 30,4 40,9 50,4 60,9 70,4 80,9 90,4 100,9 110,4 120,9 130,4 140,9 150,4 160,9 170,4 180,9 190,4 200,9 210,4 220,9 230,4 240,9 250,4 260,9 270,4 280,9 290,4 300,9 310,4 320,9 330,4 340,9 350,4 360,9 370,4 380,9 390,4 400,9"/>
+    <polyline points="0,9 10,14 20,9 30,14 40,9 50,14 60,9 70,14 80,9 90,14 100,9 110,14 120,9 130,14 140,9 150,14 160,9 170,14 180,9 190,14 200,9 210,14 220,9 230,14 240,9 250,14 260,9 270,14 280,9 290,14 300,9 310,14 320,9 330,14 340,9 350,14 360,9 370,14 380,9 390,14 400,9"/>
+  </svg>
+  {% if badge_label and badge_label != "" %}
+  <div class="flex flex--row flex--center gap--xsmall">
+    <span class="label {% if is_frame %}label--large{% elsif compact %}label--small{% else %}label--small lg:label--base{% endif %} label--outline">{{ badge_label }}</span>
+    {% if grade_label and grade_label != "" %}
+    <span class="label {% if is_frame %}label--large{% elsif compact %}label--small{% else %}label--small lg:label--base{% endif %} label--inverted">{{ grade_label }}</span>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% elsif style == "minimal" %}
+<div class="flex flex--row flex--center-y gap--small w--full w--min-0">
+  <div class="border--h-20 stretch"></div>
+  {% if badge_label and badge_label != "" %}
+  <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black">{{ badge_label }}</span>
+  {% endif %}
+  {% if grade_label and grade_label != "" %}
+  <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--outline">{{ grade_label }}</span>
+  {% endif %}
+  <div class="border--h-20 stretch"></div>
 </div>
 {% else %}
-<div class="flex flex--col flex--center gap--xsmall h--full text--center">
-  <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--inverted">SETUP</span>
-  <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="1">{{ message | default: "Configure plugin" }}</span>
+{% comment %} Default: andalusian — 8-point Rub el Hizb medallions flanking hairline rule {% endcomment %}
+<div class="flex flex--row flex--center-y gap--small w--full w--min-0">
+  <svg class="{% if is_frame %}w--8 h--8{% else %}w--5 h--5 lg:w--6 lg:h--6{% endif %}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <rect x="5" y="5" width="14" height="14"/>
+    <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+    <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+  </svg>
+  <div class="border--h-30 stretch"></div>
+  {% if badge_label and badge_label != "" %}
+  <span class="label {% if is_frame %}label--large{% elsif compact %}label--small{% else %}label--small lg:label--base{% endif %} label--outline">{{ badge_label }}</span>
+  {% endif %}
+  {% if grade_label and grade_label != "" %}
+  <span class="label {% if is_frame %}label--large{% elsif compact %}label--small{% else %}label--small lg:label--base{% endif %} label--inverted">{{ grade_label }}</span>
+  {% endif %}
+  <div class="border--h-30 stretch"></div>
+  <svg class="{% if is_frame %}w--8 h--8{% else %}w--5 h--5 lg:w--6 lg:h--6{% endif %}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <rect x="5" y="5" width="14" height="14"/>
+    <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+    <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+  </svg>
+</div>
+{% endif %}
+{% endtemplate %}
+
+{% template noor_divider %}
+{% if style == "geometric_band" %}
+<svg class="w--full {% if is_frame %}h--4{% else %}h--2 lg:h--3{% endif %}" viewBox="0 0 400 10" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+  <line x1="0" y1="5" x2="176" y2="5"/>
+  <polygon points="184,5 192,1 200,5 192,9"/>
+  <polygon points="200,5 208,1 216,5 208,9"/>
+  <line x1="224" y1="5" x2="400" y2="5"/>
+</svg>
+{% elsif style == "minimal" %}
+<div class="border--h-20 w--full"></div>
+{% else %}
+<div class="flex flex--row flex--center-y gap--small w--full">
+  <div class="border--h-20 stretch"></div>
+  <svg class="{% if is_frame %}w--5 h--5{% else %}w--3 h--3 lg:w--4 lg:h--4{% endif %}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <polygon points="8,0 10,6 16,8 10,10 8,16 6,10 0,8 6,6"/>
+  </svg>
+  <div class="border--h-20 stretch"></div>
 </div>
 {% endif %}
 {% endtemplate %}
 
 {% comment %}
   ============================================================================
-  METRIC ITEM COMPONENT
+  ERROR / EMPTY STATE COMPONENT
   ============================================================================
-  Standard TRMNL `.item` pattern with required `.meta` div and `.content`.
-  Parameters:
-  - value: (required) Metric value
-  - label: (required) Metric label
-  - index: (optional) Index number for `.meta`
-  - emphasize: (optional) Boolean to invert the item (`inverse` class in Framework 3.4)
 {% endcomment %}
-{% template metric_item %}
-{% assign val_str = value | default: "—" | append: "" %}
-{% assign val_len = val_str | size %}
-<div class="item w--min-0 {% if emphasize %}inverse{% endif %}">
-  <div class="meta">
-    {% if index %}<span class="index">{{ index }}</span>{% endif %}
-  </div>
-  <div class="content w--full w--max-full w--min-0">
-    <span class="value {% if is_frame %}{% if val_len > 8 %}value--small{% elsif val_len > 4 %}value--base{% else %}value--xlarge{% endif %}{% else %}{% if val_len > 8 %}value--xxsmall md:value--xsmall lg:value--small{% elsif val_len > 4 %}value--xsmall md:value--small lg:value--base{% else %}value--base md:value--large lg:value--xlarge{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ val_str }}</span>
-    <span class="label {% if is_frame %}label--large{% else %}lg:label--large{% endif %}" data-clamp="1" data-clamp-lg="2" data-clamp-lg-portrait="3">{{ label }}</span>
+{% template error_state %}
+{% if size == 'full' %}
+<div class="flex flex--col flex--center gap--medium h--full text--center w--full w--min-0">
+  <svg class="{% if is_frame %}w--16 h--16{% else %}w--10 h--10 lg:w--12 lg:h--12{% endif %}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <rect x="5" y="5" width="14" height="14"/>
+    <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+    <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+  </svg>
+  <span class="label {% if is_frame %}label--xlarge{% else %}label--large{% endif %} label--inverted">NOOR UNAVAILABLE</span>
+  <span class="title {% if is_frame %}title--xxlarge{% else %}title--large lg:title--xlarge{% endif %}">Unable to Load Reflection</span>
+  <span class="description {% if is_frame %}description--xlarge{% else %}lg:description--large{% endif %}" data-clamp="2" data-clamp-lg-portrait="3">
+    {{ message | default: "Daily Quran and Hadith data will appear automatically on the next refresh." }}
+  </span>
+</div>
+{% elsif size == 'half_horizontal' %}
+<div class="flex flex--row flex--center gap--medium h--full w--full w--min-0">
+  <span class="label {% if is_frame %}label--large{% endif %} label--inverted">NOOR</span>
+  <div class="flex flex--col gap--xsmall">
+    <span class="title {% if is_frame %}title--large{% else %}title--small lg:title--base{% endif %}">Reflection Unavailable</span>
+    <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="1">{{ message | default: "Content will refresh automatically." }}</span>
   </div>
 </div>
-{% endtemplate %}
-
-{% comment %}
-  ============================================================================
-  STATUS BADGE COMPONENT (Framework 3.4 Semantic Labels)
-  ============================================================================
-  Uses Framework 3.4 semantic label classes (`label--success`, `label--warning`,
-  `label--error`, `label--primary`) which choose contrast-safe text on color
-  ePaper panels (v3.4.3+) and fall back to perceptual grayscale on 1/2/4-bit displays.
-  Parameters:
-  - status: "success" | "warning" | "error" | "info"
-  - message: Text to display
-{% endcomment %}
-{% template status_badge %}
-{% case status %}
-{% when 'success' %}
-  <span class="label label--success {% if is_frame %}label--large{% else %}lg:label--large{% endif %}">{{ message | default: "Active" }}</span>
-{% when 'warning' %}
-  <span class="label label--warning {% if is_frame %}label--large{% else %}lg:label--large{% endif %}">{{ message | default: "Warning" }}</span>
-{% when 'error' %}
-  <span class="label label--error {% if is_frame %}label--large{% else %}lg:label--large{% endif %}">{{ message | default: "Error" }}</span>
+{% elsif size == 'half_vertical' %}
+<div class="flex flex--col flex--center gap--small h--full text--center w--full w--min-0">
+  <span class="label {% if is_frame %}label--large{% endif %} label--inverted">NOOR</span>
+  <span class="title {% if is_frame %}title--large{% else %}title--small lg:title--base{% endif %}">Reflection Unavailable</span>
+  <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="2">{{ message | default: "Data will load on the next refresh." }}</span>
+</div>
 {% else %}
-  <span class="label label--primary {% if is_frame %}label--large{% else %}lg:label--large{% endif %}">{{ message | default: "Info" }}</span>
-{% endcase %}
-{% endtemplate %}
-
-{% comment %}
-  ============================================================================
-  PROGRESS BAR COMPONENT (TRMNL Framework 3.4)
-  ============================================================================
-  Official `.progress-bar` structure: `.content` (optional labels) + `.track`
-  containing `.fill` with inline `style="width: X%"`.
-  Docs: https://trmnl.com/framework/docs/3.4/progress
-  Parameters:
-  - percentage: 0-100 (default 0)
-  - size: "xsmall" | "small" | "base" | "large" (default "base")
-  - label: (optional) Left-side label text
-  - show_percentage: (optional) Boolean to display "{{ percentage }}%" on the right
-{% endcomment %}
-{% template progress_bar %}
-{% assign bar_pct = percentage | default: 0 %}
-<div class="progress-bar {% if size == 'xsmall' %}progress-bar--xsmall{% elsif size == 'small' %}progress-bar--small{% elsif size == 'large' %}progress-bar--large{% else %}progress-bar--base{% endif %}">
-  {% if label or show_percentage %}
-  <div class="content">
-    <span class="label {% if size == 'xsmall' or size == 'small' %}label--small{% endif %}">{{ label }}</span>
-    {% if show_percentage %}<span class="label {% if size == 'xsmall' or size == 'small' %}label--small{% endif %}">{{ bar_pct }}%</span>{% endif %}
-  </div>
-  {% endif %}
-  <div class="track">
-    <div class="fill" style="width: {{ bar_pct }}%"></div>
-  </div>
+<div class="flex flex--col flex--center gap--xsmall h--full text--center w--full w--min-0">
+  <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--inverted">NOOR</span>
+  <span class="description {% if is_frame %}description--large{% endif %}" data-clamp="1">{{ message | default: "Awaiting refresh" }}</span>
 </div>
+{% endif %}
 {% endtemplate %}
 
 {% comment %}
   ============================================================================
   TITLE BAR COMPONENT
   ============================================================================
-  Standard title bar placed as a sibling to `<div class="layout">`.
-  In Mashups (half_horizontal, half_vertical, quadrant), TRMNL Framework 3.4
-  automatically styles `.title_bar` compactly and truncates long text cleanly
-  with an ellipsis (v3.4.5+).
-  Parameters:
-  - icon: Data URI or HTTPS URL for the 24x24 icon
-  - title: Plugin title
-  - instance: Optional instance/timestamp label
 {% endcomment %}
 {% template title_bar %}
 <div class="title_bar">
-  <img class="image image--adaptive" src="{{ icon | default: 'https://trmnl.com/images/plugins/trmnl--render.svg' }}" alt="{{ title | default: 'Plugin' }}">
-  <span class="title">{{ title | default: "Devel TRMNL" }}</span>
+  <img class="image image--adaptive" src="{{ icon | default: 'https://trmnl.com/images/plugins/trmnl--render.svg' }}" alt="{{ title | default: 'Noor' }}">
+  <span class="title">{{ title | default: "Noor: Quran & Hadith" }}</span>
   {% if instance and instance != "" %}
   <span class="instance {{ instance_class }}">{{ instance }}</span>
   {% endif %}
 </div>
 {% endtemplate %}
-
-{% comment %}
-  ============================================================================
-  OPTIONAL STARTER PARTIALS (Framework 3.4 Best Practices)
-  ============================================================================
-  Ready-to-use components following TRMNL's official production guidelines:
-  1. `smart_list`: Single `.column` inside `.columns` with `data-overflow-max-cols`
-     so the overflow engine auto-distributes items (never hand-split `.column`s).
-  2. `dithered_image`: Content images MUST include `image-dither` for ePaper.
-  3. Charts: Always build inside `TRMNLCharts.watch()`, use `TRMNLCharts.options()`
-     + `TRMNLCharts.series()` (no hex colors), `TRMNLPaint.px()` for sizes, and
-     `append_random` for unique DOM IDs.
-{% endcomment %}
-{% template smart_list %}
-<div class="columns" data-overflow-max-cols="{{ max_cols | default: 3 }}">
-  <div class="column">
-    {% for entry in items %}
-    <div class="item w--min-0">
-      <div class="meta">
-        <span class="index">{{ forloop.index }}</span>
-      </div>
-      <div class="content w--full w--max-full w--min-0">
-        <span class="title title--small" data-clamp="1">{{ entry.title | default: entry }}</span>
-        {% if entry.subtitle %}
-        <span class="description" data-clamp="1">{{ entry.subtitle }}</span>
-        {% endif %}
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-</div>
-{% endtemplate %}
-
-{% template dithered_image %}
-<img class="image image-dither {{ extra_class }}" src="{{ src }}" alt="{{ alt | default: '' }}">
-{% endtemplate %}
-
-{% comment %}
-  Chart Starter (uncomment in a view template when displaying Highcharts):
-  <script src="https://trmnl.com/js/highcharts/12.3.0/highcharts.js"></script>
-  <script src="https://trmnl.com/js/highcharts/12.3.0/pattern-fill.js"></script>
-  {% assign chart_id = "chart-" | append_random %}
-  <div id="{{ chart_id }}" class="w--full h--[32cqh]"></div>
-  <script>
-    (function () {
-      var el = "{{ chart_id }}";
-      var tries = 0;
-      (function wait() {
-        if (window.TRMNLCharts && window.Highcharts) {
-          TRMNLCharts.watch(el, function () {
-            var node = document.getElementById(el);
-            var h = (node && node.clientHeight > 0) ? node.clientHeight : TRMNLPaint.px(160, { el: el });
-            return Highcharts.chart(el, TRMNLCharts.merge(TRMNLCharts.options({ el: el }), {
-              chart: { type: "column", animation: false, height: h },
-              plotOptions: { series: { animation: false } },
-              series: [{ name: "Metric", data: {{ chart_data | json }}, color: TRMNLCharts.series(0, 1, { el: el }) }]
-            }));
-          });
-          return;
-        }
-        if (++tries < 200) setTimeout(wait, 50);
-      })();
-    })();
-  </script>
-{% endcomment %}

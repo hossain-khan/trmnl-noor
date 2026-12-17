@@ -1,79 +1,62 @@
 {% comment %}
   ============================================================================
-  HALF_VERTICAL.LIQUID - Half-size Vertical Column (400x480)
+  HALF_VERTICAL.LIQUID — Noor: Quran & Hadith (400x480 OG)
   ============================================================================
-  Framework: TRMNL Framework 3.4 (https://trmnl.com/framework/docs/3.4)
-  Mashup Slot: Left or right half of a 1Lx1R side-by-side mashup
-  Usable Content Height: ~368px on OG (narrow 400px width, tall vertical column)
-
-  View Adaptation Strategy (Section 15 of Template Guide):
-  - Narrow width (400px), tall height (~368px).
-  - Stack content vertically from top to bottom (`layout--col`).
-  - Keep column counts low (`grid--cols-1` or `grid--cols-3` for compact numbers).
+  Spatial plan:
+  - Narrow (400px), tall (~368px content height).
+  - Top: Compact geometric ornament + mode badge.
+  - Center (stretch): Stacked Arabic (RTL) + divider + Translation + optional translit.
+  - Bottom: English & Arabic reference (cuts QR code to preserve readability).
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col gap--small lg:gap--medium">
-  {% if has_data %}
-  {% assign hero_val = value | default: "42" | append: "" %}
-  {% assign hero_len = hero_val | size %}
+<div class="layout layout--col gap--xsmall lg:gap--small">
+  {% if content_ready %}
 
-  {% comment %} Primary content area - stacked vertically {% endcomment %}
+  {% render "noor_frame_top", style: frame_style, badge_label: mode_badge, grade_label: grade_text, is_frame: is_frame, compact: true %}
+
   <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full w--max-full w--min-0">
-    {% render "status_badge", status: status, message: status_label, is_frame: is_frame %}
-    <span class="value {% if is_frame %}{% if hero_len > 10 %}value--large{% elsif hero_len > 5 %}value--xxlarge{% else %}value--giga{% endif %}{% else %}{% if hero_len > 10 %}value--small md:value--base lg:value--large portrait:value--xsmall md:portrait:value--xsmall lg:portrait:value--small{% elsif hero_len > 5 %}value--base md:value--large lg:value--xxlarge portrait:value--small md:portrait:value--small lg:portrait:value--base{% else %}value--xlarge md:value--xxlarge lg:value--mega{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">
-      {{ hero_val }}
+    {% if arabic_text != "" %}
+    <span dir="rtl" lang="ar" class="title {% if is_frame %}{% if arabic_len > 120 %}title--large{% else %}title--xlarge{% endif %}{% else %}{% if arabic_len > 120 %}title--small lg:title--base{% else %}title--base lg:title--large{% endif %}{% endif %} w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4" data-clamp-portrait="5" data-clamp-lg-portrait="6">
+      {{ arabic_text }}
     </span>
-    <span class="title {% if is_frame %}title--xlarge{% else %}title--small md:title--base lg:title--large{% endif %}">
-      {{ title | default: "Example Value" }}
+    {% endif %}
+
+    {% if arabic_text != "" and translation_text != "" %}
+    {% render "noor_divider", style: frame_style, is_frame: is_frame %}
+    {% endif %}
+
+    {% if translation_text != "" %}
+    <span class="description {% if is_frame %}description--xlarge{% else %}description--base lg:description--large{% endif %} w--full w--max-full w--min-0" data-clamp="4" data-clamp-lg="5" data-clamp-portrait="6" data-clamp-lg-portrait="7">
+      {{ translation_text }}
     </span>
-    <span class="description {% if is_frame %}description--xlarge{% else %}lg:description--large{% endif %}" data-clamp="2" data-clamp-portrait="4" data-clamp-md-portrait="4" data-clamp-lg-portrait="3">
-      {{ status_description | default: "Everything is configured and running." }}
+    {% endif %}
+
+    {% if show_transliteration and entry_type == "quran" and translit_text != "" %}
+    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center portrait:hidden w--max-full w--min-0" data-clamp="2">
+      {{ translit_text }}
     </span>
+    {% endif %}
   </div>
 
-  {% if show_details %}
-  <div class="divider"></div>
-
-  {% comment %} Compact 3-column summary row at the bottom of the column (stacks on portrait) {% endcomment %}
-  {% assign d1_str = detail_1 | default: "—" | append: "" %}
-  {% assign d2_str = detail_2 | default: "—" | append: "" %}
-  {% assign d3_str = detail_3 | default: "—" | append: "" %}
-  {% assign d1_len = d1_str | size %}
-  {% assign d2_len = d2_str | size %}
-  {% assign d3_len = d3_str | size %}
-  <div class="grid grid--cols-3 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--xsmall lg:gap--small w--full w--min-0">
-    <div class="item w--min-0">
-      <div class="meta"></div>
-      <div class="content w--full w--max-full w--min-0">
-        <span class="value {% if is_frame %}{% if d1_len > 4 %}value--small{% else %}value--large{% endif %}{% else %}{% if d1_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d1_str }}</span>
-        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %}">M1</span>
-      </div>
-    </div>
-    <div class="item w--min-0">
-      <div class="meta"></div>
-      <div class="content w--full w--max-full w--min-0">
-        <span class="value {% if is_frame %}{% if d2_len > 4 %}value--small{% else %}value--large{% endif %}{% else %}{% if d2_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d2_str }}</span>
-        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %}">M2</span>
-      </div>
-    </div>
-    <div class="item w--min-0">
-      <div class="meta"></div>
-      <div class="content w--full w--max-full w--min-0">
-        <span class="value {% if is_frame %}{% if d3_len > 4 %}value--small{% else %}value--large{% endif %}{% else %}{% if d3_len > 4 %}value--xxsmall lg:value--xsmall{% else %}value--xsmall lg:value--base{% endif %}{% endif %} value--tnums w--full w--max-full w--min-0" data-fit-value="true">{{ d3_str }}</span>
-        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %}">M3</span>
-      </div>
-    </div>
+  {% if ref_text != "" or ar_ref_text != "" %}
+  <div class="flex flex--col flex--center gap--none text--center w--full w--min-0">
+    {% if ref_text != "" %}
+    <span class="label {% if is_frame %}label--xlarge{% else %}label--small lg:label--base{% endif %} text--center" data-clamp="1">{{ ref_text }}</span>
+    {% endif %}
+    {% if ar_ref_text != "" %}
+    <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center portrait:hidden" data-clamp="1">{{ ar_ref_text }}</span>
+    {% endif %}
   </div>
   {% endif %}
 
   {% else %}
-    {% render "error_state", size: "half_vertical" %}
+    {% render "error_state", size: "half_vertical", is_frame: is_frame %}
   {% endif %}
 </div>
 
 {% assign hv_instance_class = "" %}
-{% if resolved_instance.size > 6 %}
+{% if resolved_instance.size > 10 %}
   {% assign hv_instance_class = "portrait:hidden lg:portrait:block" %}
 {% endif %}
 {% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance, instance_class: hv_instance_class %}

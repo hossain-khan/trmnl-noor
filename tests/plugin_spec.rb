@@ -2,81 +2,85 @@
 
 require 'json'
 
-# This plugin's tests, run with `./bin/trmnlp test` (add `--report report` for a page of every screen it drew).
+# Noor: Quran & Hadith RSpec suite (`./bin/trmnlp test --report report`)
 # Docs: https://github.com/usetrmnl/trmnlp/blob/main/docs/testing.md
-RSpec.describe 'Devel TRMNL' do
+RSpec.describe 'Noor: Quran & Hadith' do
   let(:sample_data) do
     JSON.parse(File.read(File.expand_path('../assets/demo/sample-data.json', __dir__)))
   end
 
-  # Canned answers for the requests the plugin makes, its polling urls and its transform's own.
+  # Match all query parameter combinations for the polling URL
   let(:mocks) do
     {
-      'https://trmnl.com/custom_plugin_example_data.json' => {
+      %r{\Ahttps://api\.trmnl\.us/noor/v1/daily} => {
         json: sample_data
       }
     }
   end
 
-  # The values of the custom fields in src/settings.yml to test with.
-  # Note: TRMNL saves boolean fields as strings ("true" / "false").
   let(:custom_fields) do
     {
-      'show_details' => 'true',
-      'custom_title' => 'Devel TRMNL'
+      'content_type' => 'quran',
+      'translation' => 'en.sahih',
+      'show_transliteration' => 'false',
+      'frame_style' => 'andalusian',
+      'selection_mode' => 'curated',
+      'verse_length' => 'auto',
+      'show_qr' => 'true'
     }
   end
 
-  # Every view on TRMNL's devices (OG 1-bit/2-bit, X, landscape & portrait), dark mode,
-  # API failures, select/boolean options, cut text, blank screens, leaked values, and transform limits.
   it_behaves_like 'a publishable recipe'
 
-  context 'with sample data' do
+  context 'with sample Quran data' do
     %w[full half_horizontal half_vertical quadrant].each do |view|
       it "renders the #{view} view without overflow or problems" do
         screen = trmnl.render(view:, mocks:, custom_fields:)
-        expect(screen).to have_text('Example Value')
-        expect(screen).to have_text('42')
-        expect(screen).to have_no_overflow(except: '.highcharts-container')
+        expect(screen).to have_text('Al-Baqarah')
+        expect(screen).to have_no_overflow
         expect(screen).to have_no_problems
       end
     end
 
     it 'renders cleanly at large text scale without overflow' do
       screen = trmnl.render(view: 'full', text_scale: 'large', mocks:, custom_fields:)
-      expect(screen).to have_text('42')
-      expect(screen).to have_no_overflow(except: '.highcharts-container')
+      expect(screen).to have_text('Al-Baqarah')
+      expect(screen).to have_no_overflow
       expect(screen).to have_no_problems
     end
 
-    it 'hides secondary metrics when show_details is disabled' do
-      screen = trmnl.render(view: 'full', mocks:, custom_fields: custom_fields.merge('show_details' => 'false'))
-      expect(screen).to have_text('42')
-      expect(screen).not_to have_text('Metric 1')
-      expect(screen).to have_no_overflow(except: '.highcharts-container')
+    it 'shows transliteration when enabled and hides QR when disabled' do
+      fields = custom_fields.merge('show_transliteration' => 'true', 'show_qr' => 'false')
+      screen = trmnl.render(view: 'full', mocks:, custom_fields: fields)
+      expect(screen).to have_text('La yukallifullahu')
+      expect(screen).not_to have_text('Listen & Tafsir')
+      expect(screen).to have_no_overflow
+      expect(screen).to have_no_problems
     end
 
-    # trmy flags CSS `...` truncation from `data-clamp`, which `have_no_cut_text` alone does not catch.
-    # Test the longest realistic string across devices and orientations to verify full text visibility.
-    context 'with worst-case long strings across devices and orientations' do
-      let(:long_title) { 'Quarterly   Infrastructure   Summary' }
-      let(:normalized_title) { long_title.gsub(/\s+/, ' ') }
-      let(:worst_case_variables) { sample_data.merge('title' => long_title) }
+    it 'renders Arabic-only mode cleanly when translation is none' do
+      fields = custom_fields.merge('translation' => 'none')
+      screen = trmnl.render(view: 'full', mocks:, custom_fields: fields)
+      expect(screen).to have_text('Al-Baqarah')
+      expect(screen).not_to have_text('Allah does not charge')
+      expect(screen).to have_no_overflow
+      expect(screen).to have_no_problems
+    end
 
-      %w[amazon_kindle_2024 og_png v2].each do |device|
-        %w[landscape portrait].each do |orientation|
-          %w[full half_horizontal half_vertical quadrant].each do |view|
-            it "renders full text without truncation on #{device} (#{orientation}, #{view})" do
+    context 'across all 4 geometric frame styles on OG and TRMNL X' do
+      %w[andalusian arch geometric_band minimal].each do |style|
+        %w[og_png v2].each do |device|
+          %w[full half_vertical].each do |view|
+            it "renders #{style} frame on #{device} (#{view})" do
               screen = trmnl.render(
                 view:,
                 device:,
-                orientation:,
-                variables: worst_case_variables,
-                custom_fields:
+                variables: sample_data,
+                custom_fields: custom_fields.merge('frame_style' => style)
               )
-              expect(screen.text.gsub(/\s+/, ' ')).to include(normalized_title)
+              expect(screen).to have_text('Al-Baqarah')
               expect(screen).to have_no_cut_text
-              expect(screen).to have_no_overflow(except: '.highcharts-container')
+              expect(screen).to have_no_overflow
               expect(screen).to have_no_problems
             end
           end
@@ -84,41 +88,26 @@ RSpec.describe 'Devel TRMNL' do
       end
     end
 
-    # Parameterize across plugin states/modes on both OG and TRMNL X across all 4 views
-    # rather than testing only the single default seed.
-    context 'across state variations on OG and TRMNL X' do
-      [
-        { status: 'success', status_label: 'Online' },
-        { status: 'warning', status_label: 'Degraded' },
-        { status: 'error', status_label: 'Offline' }
-      ].each do |variant|
-        %w[og_png v2].each do |device|
-          %w[full half_horizontal half_vertical quadrant].each do |view|
-            it "renders #{variant[:status]} state on #{device} (#{view})" do
-              variant_variables = sample_data.merge(
-                'status' => variant[:status],
-                'status_label' => variant[:status_label]
-              )
-              screen = trmnl.render(view:, device:, variables: variant_variables, custom_fields:)
-              expect(screen).to have_text('42')
-              expect(screen).to have_no_cut_text
-              expect(screen).to have_no_overflow(except: '.highcharts-container')
-              expect(screen).to have_no_problems
-            end
+    context 'baseline Kindle checks across orientations' do
+      %w[landscape portrait].each do |orientation|
+        %w[full half_horizontal half_vertical quadrant].each do |view|
+          it "renders cleanly on amazon_kindle_2024 (#{orientation}, #{view})" do
+            screen = trmnl.render(
+              view:,
+              device: 'amazon_kindle_2024',
+              orientation:,
+              variables: sample_data,
+              custom_fields:
+            )
+            expect(screen).to have_text('Al-Baqarah')
+            expect(screen).to have_no_cut_text
+            expect(screen).to have_no_overflow
+            expect(screen).to have_no_problems
           end
         end
       end
     end
   end
-
-  # Optional pixel-for-pixel visual regression snapshot:
-  # Record once with `./bin/trmnlp test --update` (or the workflow's update_snapshots dispatch)
-  # and commit tests/snapshots/.
-  #
-  # it 'matches the recorded full-view snapshot' do
-  #   screen = trmnl.render(view: 'full', now: '2026-11-30T12:00:00Z', mocks:, custom_fields:)
-  #   expect(screen).to match_snapshot
-  # end
 
   # Stress-test realistic data edge cases across devices, orientations, and all 4 views.
   # Output is parsed by `scripts/generate-layout-tests-md.js` to build `tests/LAYOUT_TESTS.md`.
@@ -126,82 +115,104 @@ RSpec.describe 'Devel TRMNL' do
     scenarios = [
       {
         id: 'empty',
-        label: 'Empty / no-data state',
-        payload: { 'has_data' => false },
+        label: 'Empty / unavailable state',
+        payload: { 'has_data' => false, 'arabic' => '', 'translation' => '' },
         fields: {},
-        expected_text: 'SETUP'
+        expected_text: 'NOOR'
       },
       {
         id: 'minimal',
-        label: 'Minimal / ultra-short values',
+        label: 'Short Ayah (Ash-Sharh 94:6, Minimal frame)',
         payload: {
           'has_data' => true,
-          'title' => 'OK',
-          'value' => '1',
-          'status' => 'success',
-          'status_label' => 'Up',
-          'status_description' => 'OK',
-          'metadata' => '1m',
-          'detail_1' => '1',
-          'detail_2' => '2',
-          'detail_3' => '3'
+          'type' => 'quran',
+          'arabic' => 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+          'translation' => 'Indeed, with hardship comes ease.',
+          'transliteration' => 'Inna ma\'al usri yusra',
+          'reference' => 'Ash-Sharh • 94:6',
+          'arabic_reference' => 'سورة الشرح • ٦',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/94/6',
+          'date' => '2026-12-17'
         },
-        fields: {},
-        expected_text: 'OK'
+        fields: { 'frame_style' => 'minimal', 'verse_length' => 'concise' },
+        expected_text: 'Ash-Sharh',
+        full_tail_text: 'with hardship comes ease.'
+      },
+      {
+        id: 'transliteration',
+        label: 'Medium Ayah with Show Transliteration ON (Al-Baqarah 2:286)',
+        payload: {
+          'has_data' => true,
+          'type' => 'quran',
+          'arabic' => 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+          'translation' => 'Allah does not charge a soul except with that within its capacity.',
+          'transliteration' => 'La yukallifullahu nafsan illa wus\'aha',
+          'reference' => 'Al-Baqarah • 2:286',
+          'arabic_reference' => 'سورة البقرة • ٢٨٦',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/2/286',
+          'date' => '2026-12-17'
+        },
+        fields: { 'frame_style' => 'andalusian', 'show_transliteration' => 'true' },
+        expected_text: 'Al-Baqarah',
+        full_tail_text: 'La yukallifullahu nafsan illa wus\'aha'
+      },
+      {
+        id: 'hadith',
+        label: 'Long Sahih Hadith with Mihrab Arch (40 Hadith Nawawi 33)',
+        payload: {
+          'has_data' => true,
+          'type' => 'hadith',
+          'arabic' => 'عَنِ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ: لَوْ يُعْطَى النَّاسُ بِدَعْوَاهُمْ لَادَّعَى رِجَالٌ أَمْوَالَ قَوْمٍ وَدِمَاءَهُمْ، لَكِنَّ الْبَيِّنَةَ عَلَى الْمُدَّعِي، وَالْيَمِينَ عَلَى مَنْ أَنْكَرَ.',
+          'translation' => 'On the authority of Ibn Abbas (may Allah be pleased with him), that the Messenger of Allah (peace and blessings of Allah be upon him) said: Were people to be given everything that they claimed, men would unjustly claim the wealth and lives of other people. But, the onus of proof is upon the claimant, and the taking of an oath is upon him who denies.',
+          'transliteration' => nil,
+          'reference' => '40 Hadith Nawawi • 33',
+          'arabic_reference' => 'الأربعون النووية • ٣٣',
+          'grade' => 'Sahih',
+          'source_url' => 'https://sunnah.com/nawawi40:33',
+          'date' => '2026-12-17'
+        },
+        fields: { 'content_type' => 'hadith', 'frame_style' => 'arch', 'verse_length' => 'any' },
+        expected_text: 'Nawawi',
+        full_tail_text: 'upon him who denies.'
       },
       {
         id: 'long_text',
-        label: 'Very long text & unbreakable words',
+        label: 'Very Long Ayah + Transliteration ON (An-Noor 24:35)',
         payload: {
           'has_data' => true,
-          'title' => 'Supercalifragilistic Infrastructure Telemetry Summary Report',
-          'value' => 'Synchronization',
-          'status' => 'warning',
-          'status_label' => 'Degraded',
-          'status_description' => 'Microservices orchestration pipeline experiencing elevated latency across us-east-1.',
-          'metadata' => 'Updated 15m ago',
-          'detail_1' => '100,000',
-          'detail_2' => '99.99%',
-          'detail_3' => '1,234ms'
+          'type' => 'quran',
+          'arabic' => 'اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ الْمِصْبَاحُ فِي زُجَاجَةٍ الزُّجَاجَةُ كَأَنَّهَا كَوْكَبٌ دُرِّيٌّ يُوقَدُ مِن شَجَرَةٍ مُّبَارَكَةٍ زَيْتُونَةٍ لَّا شَرْقِيَّةٍ وَلَا غَرْبِيَّةٍ يَكَادُ زَيْتُهَا يُضِيءُ وَلَوْ لَمْ تَمْسَسْهُ نَارٌ نُّورٌ عَلَى نُورٍ يَهْدِي اللَّهُ لِنُورِهِ مَن يَشَاءُ وَيَضْرِبُ اللَّهُ الْأَمْثَالَ لِلنَّاسِ وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ',
+          'translation' => 'Allah is the Light of the heavens and the earth. The example of His light is like a niche within which is a lamp, the lamp is within glass, the glass as if it were a pearly white star lit from the oil of a blessed olive tree, neither of the east nor of the west, whose oil would almost glow even if untouched by fire. Light upon light. Allah guides to His light whom He wills. And Allah presents examples for the people, and Allah is Knowing of all things.',
+          'transliteration' => 'Allaahu noorus samaawaati wal ard; masalu noorihee kamishkaatin feehaa misbaah; almisbaahu fee zujaajatin azzujaajatu ka annahaa kawkabun durriyyuny yooqadu min shajaratim mubaarakatin zaitoonatil laa sharqiyyatinw wa laa gharbiyyatiny yakaadu zaituhaa yudeee-u wa law lam tamsashu naar; noorun \'alaa noor; yahdil laahu linoorihee mai yashaaa\'; wa yadribul laahul amsaala linnaas; wallaahu bikulli shai-in \'Aleem',
+          'reference' => 'An-Noor • 24:35',
+          'arabic_reference' => 'سورة النور • ٣٥',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/24/35',
+          'date' => '2026-12-17'
         },
-        fields: {},
-        expected_text: 'Supercalifragilistic'
-      },
-      {
-        id: 'dense',
-        label: 'Dense / high-volume data',
-        payload: {
-          'has_data' => true,
-          'title' => 'Active Requests Per Minute',
-          'value' => '999,999',
-          'status' => 'success',
-          'status_label' => 'Peak Traffic',
-          'status_description' => 'All 12 regional edge clusters healthy with 99.98% cache hit ratio.',
-          'metadata' => 'Synced 12:45 UTC',
-          'detail_1' => '12,345',
-          'detail_2' => '99.98%',
-          'detail_3' => '450 ms'
-        },
-        fields: {},
-        expected_text: '999,999'
+        fields: { 'frame_style' => 'geometric_band', 'show_transliteration' => 'true', 'verse_length' => 'any' },
+        expected_text: 'An-Noor',
+        full_tail_text: 'Knowing of all things.'
       },
       {
         id: 'toggled',
-        label: 'Alternate formats & custom field toggles',
+        label: 'Arabic-only mode with QR disabled (Al-Baqarah 2:152)',
         payload: {
           'has_data' => true,
-          'title' => 'Fallback Instance Title',
-          'value' => '0%',
-          'status' => 'error',
-          'status_label' => 'Offline',
-          'status_description' => 'Secondary details hidden via custom_fields toggle.',
-          'metadata' => '23:59',
-          'detail_1' => '0',
-          'detail_2' => '0',
-          'detail_3' => '0'
+          'type' => 'quran',
+          'arabic' => 'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',
+          'translation' => 'So remember Me; I will remember you. And be grateful to Me and do not deny Me.',
+          'transliteration' => 'Fadhkuruni adhkurkum washkuru li wa la takfurun',
+          'reference' => 'Al-Baqarah • 2:152',
+          'arabic_reference' => 'سورة البقرة • ١٥٢',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/2/152',
+          'date' => '2026-12-17'
         },
-        fields: { 'show_details' => 'false', 'custom_title' => '' },
-        expected_text: '0%'
+        fields: { 'translation' => 'none', 'show_qr' => 'false', 'frame_style' => 'andalusian' },
+        expected_text: 'Al-Baqarah'
       }
     ]
 
@@ -222,9 +233,13 @@ RSpec.describe 'Devel TRMNL' do
                 }
                 render_opts[:palette] = 'color-6a' if device == 'frame'
                 screen = trmnl.render(**render_opts)
-                expect(screen.text.gsub(/\s+/, ' ')).to include(scenario[:expected_text])
+                normalized_text = screen.text.gsub(/\s+/, ' ')
+                expect(normalized_text).to include(scenario[:expected_text])
+                if view == 'full' && scenario[:full_tail_text]
+                  expect(normalized_text).to include(scenario[:full_tail_text])
+                end
                 expect(screen).to have_no_cut_text
-                expect(screen).to have_no_overflow(except: '.highcharts-container')
+                expect(screen).to have_no_overflow
                 expect(screen).to have_no_problems
               end
             end
