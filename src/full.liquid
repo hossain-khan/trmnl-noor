@@ -25,7 +25,7 @@
     {% endif %}
 
     {% if show_transliteration and entry_type == "quran" and translit_text != "" %}
-    <span class="label {% if is_frame %}{% if total_chars > 650 %}label--base{% else %}label--xlarge{% endif %}{% else %}{% if total_chars > 650 %}label--small lg:label--base{% else %}label--small md:label--base lg:label--large{% endif %}{% endif %} label--gray 1bit:text--black text--center w--max-full w--min-0">
+    <span class="label {% if is_frame %}{% if total_chars > 650 %}label--base{% else %}label--large{% endif %}{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center w--max-full w--min-0">
       {{ translit_text }}
     </span>
     {% endif %}
