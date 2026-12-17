@@ -4,7 +4,10 @@
   ============================================================================
   Spatial plan:
   - Postcard size (~144px content height, 400px wide).
-  - Focus purely on the Arabic verse/hadith + concise translation.
+  - Short passages (total_chars <= 220): Arabic + Translation, both uncut.
+  - Longer passages (total_chars > 220): Complete Translation only (or Arabic
+    only when translation is disabled) with `data-content-limiter="true"` and
+    zero `data-clamp` ellipsis truncation.
   - Reference lives in the title bar; QR, ornaments, and transliteration cut.
   ============================================================================
 {% endcomment %}
@@ -12,15 +15,17 @@
 <div class="layout layout--col layout--center gap--xsmall">
   {% if content_ready %}
 
-  <div class="flex flex--col flex--center gap--xsmall text--center w--full w--max-full w--min-0">
-    {% if arabic_text != "" %}
-    <span dir="rtl" lang="ar" class="title {% if is_frame %}title--xlarge{% else %}title--small lg:title--base{% endif %} w--full w--max-full w--min-0" data-clamp="2" data-clamp-lg="2" data-clamp-portrait="4" data-clamp-lg-portrait="5">
-      {{ arabic_text }}
-    </span>
+  <div class="content flex flex--col flex--center gap--xsmall text--center w--full w--max-full w--min-0" data-content-limiter="true">
+    {% if translation_text == "" or total_chars <= 220 %}
+      {% if arabic_text != "" %}
+      <span dir="rtl" lang="ar" class="{% if is_frame %}title title--xlarge{% elsif arabic_len > 180 %}label label--small lg:label--base{% else %}title title--small lg:title--base{% endif %} text--center w--max-full w--min-0">
+        {{ arabic_text }}
+      </span>
+      {% endif %}
     {% endif %}
 
     {% if translation_text != "" %}
-    <span class="description {% if is_frame %}description--large{% else %}description--base lg:description--large{% endif %} w--full w--max-full w--min-0" data-clamp="2" data-clamp-lg="3" data-clamp-portrait="5" data-clamp-lg-portrait="6">
+    <span class="{% if is_frame %}{% if translation_len > 260 %}description description--base{% else %}description description--large{% endif %}{% else %}{% if translation_len > 180 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %}{% endif %} text--center w--max-full w--min-0">
       {{ translation_text }}
     </span>
     {% endif %}

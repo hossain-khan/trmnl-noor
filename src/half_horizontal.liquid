@@ -4,9 +4,10 @@
   ============================================================================
   Spatial plan:
   - Wide & shallow (~144px height on OG).
-  - Top: Minimal header bar with mode badge + reference (cuts tall arch).
+  - Top: Minimal header bar with mode badge + reference.
   - Main: 2-column horizontal Grid in landscape (Translation left, Arabic right)
-    when both exist; collapses cleanly to 1 column in portrait or Arabic-only.
+    using `data-content-limiter="true"` + character-length font step-downs
+    with zero `data-clamp` ellipsis truncation on scripture.
   ============================================================================
 {% endcomment %}
 
@@ -21,38 +22,38 @@
     {% endif %}
     <div class="border--h-20 stretch"></div>
     {% if ref_text != "" %}
-    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black" data-clamp="1">{{ ref_text }}</span>
+    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black">{{ ref_text }}</span>
     {% endif %}
   </div>
 
   {% if arabic_text != "" and translation_text != "" %}
-  <div class="grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small lg:gap--medium stretch w--full w--max-full w--min-0">
+  <div class="content grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small lg:gap--medium stretch w--full w--max-full w--min-0" data-content-limiter="true">
     <div class="flex flex--col flex--center-y flex--left text--left gap--xsmall w--full w--max-full w--min-0">
-      <span class="description {% if is_frame %}description--xlarge{% else %}description--base lg:description--large{% endif %} w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4" data-clamp-portrait="3" data-clamp-lg-portrait="4">
+      <span class="{% if is_frame %}{% if translation_len > 260 %}description description--base{% else %}description description--xlarge{% endif %}{% else %}{% if translation_len > 180 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %}{% endif %} w--full w--max-full w--min-0">
         {{ translation_text }}
       </span>
-      {% if show_transliteration and entry_type == "quran" and translit_text != "" %}
-      <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black portrait:hidden w--full w--min-0" data-clamp="1">
+      {% if show_transliteration and entry_type == "quran" and translit_text != "" and total_chars <= 300 %}
+      <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black portrait:hidden w--max-full w--min-0">
         {{ translit_text }}
       </span>
       {% endif %}
     </div>
 
     <div class="flex flex--col flex--center-y flex--right text--right portrait:text--center w--full w--max-full w--min-0">
-      <span dir="rtl" lang="ar" class="title {% if is_frame %}title--xlarge{% elsif arabic_len > 100 %}title--small lg:title--base{% else %}title--base lg:title--large{% endif %} w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4" data-clamp-portrait="3" data-clamp-lg-portrait="4">
+      <span dir="rtl" lang="ar" class="{% if is_frame %}{% if arabic_len > 220 %}title title--base{% else %}title title--xlarge{% endif %}{% else %}{% if arabic_len > 220 %}label label--small lg:label--base{% elsif arabic_len > 120 %}label label--base lg:label--large{% else %}title title--base lg:title--large{% endif %}{% endif %} w--full w--max-full w--min-0">
         {{ arabic_text }}
       </span>
     </div>
   </div>
   {% elsif arabic_text != "" %}
-  <div class="flex flex--col flex--center stretch text--center w--full w--max-full w--min-0">
-    <span dir="rtl" lang="ar" class="title {% if is_frame %}title--xxlarge{% else %}title--large lg:title--xlarge{% endif %} w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4">
+  <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0" data-content-limiter="true">
+    <span dir="rtl" lang="ar" class="{% if is_frame %}title title--xxlarge{% elsif arabic_len > 220 %}label label--base lg:label--xlarge{% else %}title title--large lg:title--xlarge{% endif %} text--center w--max-full w--min-0">
       {{ arabic_text }}
     </span>
   </div>
   {% else %}
-  <div class="flex flex--col flex--center stretch text--center w--full w--max-full w--min-0">
-    <span class="description {% if is_frame %}description--xlarge{% else %}description--base lg:description--large{% endif %} w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4">
+  <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0" data-content-limiter="true">
+    <span class="{% if is_frame %}description description--xlarge{% elsif translation_len > 220 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %} text--center w--max-full w--min-0">
       {{ translation_text }}
     </span>
   </div>

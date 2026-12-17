@@ -137,7 +137,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
         },
         fields: { 'frame_style' => 'minimal', 'verse_length' => 'concise' },
         expected_text: 'Ash-Sharh',
-        full_tail_text: 'with hardship comes ease.'
+        tail_text: 'with hardship comes ease.'
       },
       {
         id: 'transliteration',
@@ -156,6 +156,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
         },
         fields: { 'frame_style' => 'andalusian', 'show_transliteration' => 'true' },
         expected_text: 'Al-Baqarah',
+        tail_text: 'within its capacity.',
         full_tail_text: 'La yukallifullahu nafsan illa wus\'aha'
       },
       {
@@ -175,7 +176,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
         },
         fields: { 'content_type' => 'hadith', 'frame_style' => 'arch', 'verse_length' => 'any' },
         expected_text: 'Nawawi',
-        full_tail_text: 'upon him who denies.'
+        tail_text: 'upon him who denies.'
       },
       {
         id: 'long_text',
@@ -194,7 +195,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
         },
         fields: { 'frame_style' => 'geometric_band', 'show_transliteration' => 'true', 'verse_length' => 'any' },
         expected_text: 'An-Noor',
-        full_tail_text: 'Knowing of all things.'
+        tail_text: 'Knowing of all things.'
       },
       {
         id: 'toggled',
@@ -235,6 +236,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
                 screen = trmnl.render(**render_opts)
                 normalized_text = screen.text.gsub(/\s+/, ' ')
                 expect(normalized_text).to include(scenario[:expected_text])
+                expect(normalized_text).to include(scenario[:tail_text]) if scenario[:tail_text]
                 if view == 'full' && scenario[:full_tail_text]
                   expect(normalized_text).to include(scenario[:full_tail_text])
                 end

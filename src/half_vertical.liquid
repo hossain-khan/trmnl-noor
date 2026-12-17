@@ -5,7 +5,9 @@
   Spatial plan:
   - Narrow (400px), tall (~368px content height).
   - Top: Compact geometric ornament + mode badge.
-  - Center (stretch): Stacked Arabic (RTL) + divider + Translation + optional translit.
+  - Center (stretch): Stacked Arabic (RTL) + divider + Translation.
+    Uses `data-content-limiter="true"` + character-length font step-downs
+    with zero `data-clamp` ellipsis truncation on scripture.
   - Bottom: English & Arabic reference (cuts QR code to preserve readability).
   ============================================================================
 {% endcomment %}
@@ -15,9 +17,9 @@
 
   {% render "noor_frame_top", style: frame_style, badge_label: mode_badge, grade_label: grade_text, is_frame: is_frame, compact: true %}
 
-  <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch text--center w--full w--max-full w--min-0">
+  <div class="content flex flex--col flex--center {% if total_chars > 450 %}gap--xsmall{% else %}gap--xsmall lg:gap--small{% endif %} stretch text--center w--full w--max-full w--min-0" data-content-limiter="true">
     {% if arabic_text != "" %}
-    <span dir="rtl" lang="ar" class="title {% if is_frame %}{% if arabic_len > 120 %}title--large{% else %}title--xlarge{% endif %}{% else %}{% if arabic_len > 120 %}title--small lg:title--base{% else %}title--base lg:title--large{% endif %}{% endif %} w--full w--max-full w--min-0" data-clamp="3" data-clamp-lg="4" data-clamp-portrait="5" data-clamp-lg-portrait="6">
+    <span dir="rtl" lang="ar" class="{% if is_frame %}{% if total_chars > 650 %}title title--base{% elsif total_chars > 320 %}title title--large{% else %}title title--xlarge{% endif %}{% else %}{% if total_chars > 650 %}label label--small lg:label--base{% elsif total_chars > 320 %}label label--base lg:label--large{% else %}title title--base lg:title--large{% endif %}{% endif %} text--center w--max-full w--min-0">
       {{ arabic_text }}
     </span>
     {% endif %}
@@ -27,13 +29,13 @@
     {% endif %}
 
     {% if translation_text != "" %}
-    <span class="description {% if is_frame %}description--xlarge{% else %}description--base lg:description--large{% endif %} w--full w--max-full w--min-0" data-clamp="4" data-clamp-lg="5" data-clamp-portrait="6" data-clamp-lg-portrait="7">
+    <span class="{% if is_frame %}{% if total_chars > 650 %}description description--base{% elsif total_chars > 320 %}description description--large{% else %}description description--xlarge{% endif %}{% else %}{% if total_chars > 320 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %}{% endif %} text--center w--max-full w--min-0">
       {{ translation_text }}
     </span>
     {% endif %}
 
-    {% if show_transliteration and entry_type == "quran" and translit_text != "" %}
-    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center portrait:hidden w--max-full w--min-0" data-clamp="2">
+    {% if show_transliteration and entry_type == "quran" and translit_text != "" and total_chars <= 500 %}
+    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center portrait:hidden w--max-full w--min-0">
       {{ translit_text }}
     </span>
     {% endif %}
@@ -42,10 +44,10 @@
   {% if ref_text != "" or ar_ref_text != "" %}
   <div class="flex flex--col flex--center gap--none text--center w--full w--min-0">
     {% if ref_text != "" %}
-    <span class="label {% if is_frame %}label--xlarge{% else %}label--small lg:label--base{% endif %} text--center" data-clamp="1">{{ ref_text }}</span>
+    <span class="label {% if is_frame %}label--xlarge{% else %}label--small lg:label--base{% endif %} text--center">{{ ref_text }}</span>
     {% endif %}
     {% if ar_ref_text != "" %}
-    <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center portrait:hidden" data-clamp="1">{{ ar_ref_text }}</span>
+    <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center portrait:hidden">{{ ar_ref_text }}</span>
     {% endif %}
   </div>
   {% endif %}
