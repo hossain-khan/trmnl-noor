@@ -232,6 +232,64 @@ RSpec.describe 'Noor: Quran & Hadith' do
         },
         fields: { 'translation' => 'none', 'show_qr' => 'false', 'frame_style' => 'andalusian' },
         expected_text: 'Al-Baqarah'
+      },
+      {
+        id: 'calligraphy',
+        label: 'Calligraphy SVG path with IndoPak script (Al-Baqarah 2:286)',
+        payload: {
+          'has_data' => true,
+          'type' => 'quran',
+          'arabic' => 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+          'arabic_image_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=indopak&width=720&size=lg&format=svg',
+          'translation' => 'Allah does not charge a soul except with that within its capacity.',
+          'transliteration' => 'La yukallifullahu nafsan illa wus\'aha',
+          'reference' => 'Al-Baqarah • 2:286',
+          'arabic_reference' => 'سورة البقرة • ٢٨٦',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/2/286',
+          'date' => '2026-12-17'
+        },
+        fields: { 'frame_style' => 'andalusian', 'script' => 'indopak' },
+        expected_text: 'Al-Baqarah',
+        tail_text: 'within its capacity.'
+      },
+      {
+        id: 'bangla',
+        label: 'Bangla translation (Al-Baqarah 2:286, bn.bengali)',
+        payload: {
+          'has_data' => true,
+          'type' => 'quran',
+          'arabic' => 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+          'translation' => 'আল্লাহ কারও ওপর তার সামর্থ্যের বাইরে বোঝা চাপান না।',
+          'transliteration' => nil,
+          'reference' => 'Al-Baqarah • 2:286',
+          'arabic_reference' => 'سورة البقرة • ٢٨٦',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/2/286',
+          'date' => '2026-12-17'
+        },
+        fields: { 'translation' => 'bn.bengali', 'frame_style' => 'arch' },
+        expected_text: 'Al-Baqarah',
+        tail_text: 'চাপান না।'
+      },
+      {
+        id: 'urdu',
+        label: 'Urdu RTL translation (Al-Baqarah 2:286, ur.jalandhry)',
+        payload: {
+          'has_data' => true,
+          'type' => 'quran',
+          'arabic' => 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+          'translation' => 'اللہ کسی جان پر اس کی طاقت سے زیادہ بوجھ نہیں ڈالتا، اسی کے لیے ہے جو اس نے کمایا اور اسی پر ہے جو اس نے کمایا۔',
+          'transliteration' => nil,
+          'reference' => 'Al-Baqarah • 2:286',
+          'arabic_reference' => 'سورة البقرة • ٢٨٦',
+          'grade' => nil,
+          'source_url' => 'https://quran.com/2/286',
+          'date' => '2026-12-17'
+        },
+        fields: { 'translation' => 'ur.jalandhry', 'frame_style' => 'geometric_band' },
+        expected_text: 'Al-Baqarah',
+        tail_text: 'جو اس نے کمایا۔'
       }
     ]
 

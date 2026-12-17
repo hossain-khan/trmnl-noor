@@ -15,7 +15,7 @@ A persistent, repeatable visual quality audit for every rendered layout screensh
 
 ## Current Coverage
 
-- **Matrix**: `5 variations × 4 devices × 2 orientations × 4 views = 160 renderings`
+- **Matrix**: `9 variations × 4 devices × 2 orientations × 4 views = 288 renderings`
 - **Source**: [`tests/LAYOUT_TESTS.md`](../../tests/LAYOUT_TESTS.md) & [`tests/images/`](../../tests/images/)
 - **Guarantee**: `scripts/generate-layout-audit-report.py` scans every `tests/images/*.png` on disk and exits non-zero if any screenshot is missing an assessment, has an invalid status, or references an unknown finding.
 
