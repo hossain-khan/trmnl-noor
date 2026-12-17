@@ -61,7 +61,7 @@ Configured in [`src/settings.yml`](src/settings.yml) (TRMNL Plugin ID: `573675`,
 
 ## Backend API & Data Sources
 
-Powered by [`hossain-khan/trmnl-proxy-gateway`](https://github.com/hossain-khan/trmnl-proxy-gateway) on Cloudflare Workers:
+Powered by Cloudflare Workers at `https://api.trmnl.us`:
 
 - **Daily / Random Passage:** `GET https://api.trmnl.us/noor/v1/daily` (3-tier failover: *AlQuran Cloud* → *fawazahmed0/quran-api* → local fallback for Quran; *fawazahmed0/hadith-api* jsDelivr → raw GitHub → local fallback for Hadith).
 - **1-Bit Vector Calligraphy:** `GET https://api.trmnl.us/noor/v1/calligraphy` (HarfBuzz WASM glyph shaping with 30-day immutable edge caching, dynamically sized per view and orientation).
