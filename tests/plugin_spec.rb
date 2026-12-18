@@ -326,6 +326,24 @@ RSpec.describe 'Noor: Quran & Hadith' do
                 if view == 'full' && scenario[:full_tail_text]
                   expect(normalized_text).to include(scenario[:full_tail_text])
                 end
+                if scenario[:payload]['arabic_image_url'] &&
+                   !(view == 'quadrant' && %w[hadith long_text].include?(scenario[:id]))
+                  cal_img = screen.evaluate(<<~JS)
+                    (() => {
+                      const im = document.querySelector('.content img.image--adaptive');
+                      if (!im) return null;
+                      const r = im.getBoundingClientRect();
+                      return { complete: im.complete, naturalWidth: im.naturalWidth,
+                               naturalHeight: im.naturalHeight, width: r.width, height: r.height };
+                    })()
+                  JS
+                  expect(cal_img).not_to be_nil,
+                    "expected calligraphy image to render for #{scenario[:id]} on #{device} (#{orientation}, #{view})"
+                  expect(cal_img['complete']).to be(true)
+                  expect(cal_img['naturalWidth']).to be > 0
+                  expect(cal_img['width']).to be > 0
+                  expect(cal_img['height']).to be > 0
+                end
                 expect(screen).to have_no_cut_text
                 expect(screen).to have_no_overflow
                 expect(screen).to have_no_problems

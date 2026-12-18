@@ -27,7 +27,7 @@
   </div>
 
   {% if arabic_text != "" and translation_text != "" %}
-  <div class="content grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small lg:gap--medium stretch w--full w--max-full w--min-0" data-content-limiter="true">
+  <div class="content grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small lg:gap--medium stretch w--full w--max-full w--min-0">
     <div class="flex flex--col flex--center-y flex--left text--left gap--xsmall w--full w--max-full w--min-0">
       <span class="{% if is_frame %}{% if translation_len > 260 %}description description--base{% else %}description description--xlarge{% endif %}{% else %}{% if translation_len > 180 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %}{% endif %} w--full w--max-full w--min-0">
         {{ translation_text }}
@@ -41,7 +41,7 @@
 
     <div class="flex flex--col flex--center-y flex--right text--right portrait:text--center w--full w--max-full w--min-0">
       {% if calligraphy_url_hh != "" %}
-      <img class="image image--adaptive w--auto w--max-full h--auto h--max-[58cqh] object--contain mx--auto" src="{{ calligraphy_url_hh }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+      <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[64cqh]{% else %}h--max-[58cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_hh }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
       {% else %}
       <span dir="rtl" lang="ar" class="{% if is_frame %}{% if arabic_len > 220 %}title title--base{% else %}title title--xlarge{% endif %}{% else %}{% if arabic_len > 220 %}label label--small lg:label--base{% elsif arabic_len > 120 %}label label--base lg:label--large{% else %}title title--base lg:title--large{% endif %}{% endif %} w--full w--max-full w--min-0">
         {{ arabic_text }}
@@ -50,9 +50,9 @@
     </div>
   </div>
   {% elsif arabic_text != "" %}
-  <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0" data-content-limiter="true">
+  <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0">
     {% if calligraphy_url_full != "" %}
-    <img class="image image--adaptive w--auto w--max-full h--auto h--max-[58cqh] object--contain mx--auto" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+    <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[64cqh]{% else %}h--max-[58cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
     {% else %}
     <span dir="rtl" lang="ar" class="{% if is_frame %}title title--xxlarge{% elsif arabic_len > 220 %}title title--base lg:title--xlarge{% else %}title title--large lg:title--xlarge{% endif %} text--center w--max-full w--min-0">
       {{ arabic_text }}
@@ -60,7 +60,7 @@
     {% endif %}
   </div>
   {% else %}
-  <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0" data-content-limiter="true">
+  <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0">
     <span class="{% if is_frame %}description description--xlarge{% elsif translation_len > 220 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %} text--center w--max-full w--min-0">
       {{ translation_text }}
     </span>
