@@ -188,6 +188,21 @@
   {% assign full_mode_badge = "DAILY AYAH" %}
 {% endif %}
 
+{% comment %} Split reference into source + locator for editorial index panels {% endcomment %}
+{% assign ref_source = ref_text %}
+{% assign ref_number = "" %}
+{% if ref_text contains "•" %}
+  {% assign ref_parts = ref_text | split: "•" %}
+  {% assign ref_source = ref_parts.first | strip %}
+  {% assign ref_number = ref_parts.last | strip %}
+{% endif %}
+{% assign short_ref = ref_text %}
+{% if ref_text.size > 20 and ref_text contains "•" %}
+  {% assign short_src_words = ref_source | split: " " %}
+  {% assign short_src_last = short_src_words.last %}
+  {% assign short_ref = short_src_last | append: " • " | append: ref_number %}
+{% endif %}
+
 {% assign resolved_title = trmnl.plugin_settings.instance_name | default: "Noor: Quran & Hadith" %}
 {% if content_ready %}
   {% if date and date != "" %}
