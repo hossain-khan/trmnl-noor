@@ -1,82 +1,132 @@
 {% comment %}
   ============================================================================
-  FULL.LIQUID — Noor: Quran & Hadith (800x480 OG / 1040x780 X / 2560x1440 Frame)
+  FULL.LIQUID — Noor: Quran & Hadith (Variant: Editorial Study)
   ============================================================================
   Spatial plan:
-  - Top: Configurable 1-bit geometric ornament + mode/grade badge
-  - Center (stretch): Arabic text (RTL) + optional transliteration + translation
-    Dynamically scales typography by total character length + Framework 3.4
-    `data-content-limiter="true"` so scripture is never truncated with `...`.
-  - Bottom: Geometric divider + Reference (English & Arabic) + optional QR code
+  - Top: inverse masthead strip with brand icon, mode/grade badges, date
+  - Main (left, 8/12): frame ornament, calligraphy, kicker labels, divider,
+    transliteration, and left-aligned translation
+  - Study index card (right, 4/12; horizontal strip in portrait): source,
+    oversized locator number, Arabic reference, and QR card
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col {% if total_chars > 500 %}gap--xsmall lg:gap--small{% else %}gap--small lg:gap--medium{% endif %}">
+<div class="layout layout--col gap--small">
   {% if content_ready %}
 
-  {% render "noor_frame_top", style: frame_style, badge_label: full_mode_badge, grade_label: grade_text, is_frame: is_frame, compact: false %}
+  <div class="inverse flex flex--row flex--center-y flex--between gap--small px--2 py--1 rounded--small w--full w--max-full w--min-0">
+    <div class="flex flex--row flex--center-y gap--xsmall">
+      <img class="image image--adaptive w--4 h--4 lg:w--5 lg:h--5" src="{{ plugin_icon_data_uri }}" alt="">
+      <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--outline">{{ full_mode_badge }}</span>
+      {% if grade_text != "" %}
+      <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--inverted">{{ grade_text }}</span>
+      {% endif %}
+    </div>
+    {% if resolved_instance != "" %}
+    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--outline">{{ resolved_instance }}</span>
+    {% endif %}
+  </div>
 
-  {% comment %} Center Reflection Block — never clamps scripture with `...` {% endcomment %}
-  <div class="content flex flex--col flex--center {% if total_chars > 500 %}gap--xsmall lg:gap--small{% elsif total_chars > 260 %}gap--small lg:gap--medium{% else %}gap--medium lg:gap--large{% endif %} stretch text--center w--full w--max-full w--min-0 px--2 lg:px--4">
+  {% capture study_main %}
+    {% render "noor_frame_top", style: frame_style, badge_label: "", grade_label: "", is_frame: is_frame, compact: true %}
+
     {% if calligraphy_url_full != "" %}
-    <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[68cqh]{% else %}h--max-[44cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+    <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[50cqh] portrait:h--max-[58cqh]{% else %}h--max-[32cqh] portrait:h--max-[40cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
     {% elsif arabic_text != "" %}
-    <span dir="rtl" lang="ar" class="{% if is_frame %}{% if total_chars > 650 %}title title--large{% elsif total_chars > 300 %}title title--xlarge{% else %}title title--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}title title--small lg:title--large{% elsif total_chars > 380 %}title title--base lg:title--xlarge{% elsif total_chars > 200 %}title title--large md:title--large lg:title--xlarge{% else %}title title--large md:title--xlarge lg:title--xxlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
+    <span dir="rtl" lang="ar" class="{% if is_frame %}title title--xxlarge{% else %}{% if total_chars > 380 %}title title--large lg:title--xlarge{% elsif total_chars > 200 %}title title--large lg:title--xlarge{% else %}title title--xlarge lg:title--xxlarge{% endif %}{% endif %} w--full w--max-full w--min-0 text--center">
       {{ arabic_text }}
     </span>
     {% endif %}
 
     {% if show_transliteration and entry_type == "quran" and translit_text != "" %}
-    <span class="label {% if is_frame %}{% if total_chars > 650 %}label--base{% else %}label--large{% endif %}{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center w--max-full w--min-0">
+    <div class="flex flex--row flex--center-y gap--small w--full w--max-full w--min-0">
+      <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--outline">TRANSLITERATION</span>
+      <div class="border--h-20 stretch"></div>
+    </div>
+    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black w--full w--max-full w--min-0">
       {{ translit_text }}
     </span>
     {% endif %}
 
     {% if translation_text != "" %}
-    <span class="{% if is_frame %}{% if total_chars > 650 %}description description--large{% elsif total_chars > 300 %}description description--xlarge{% else %}description description--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}label label--small lg:label--large{% elsif total_chars > 420 %}label label--base lg:label--xlarge{% elsif total_chars > 200 %}description description--base lg:description--large{% else %}description description--base md:description--large lg:description--xlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
+    <div class="flex flex--row flex--center-y gap--small w--full w--max-full w--min-0">
+      <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--outline">TRANSLATION</span>
+      <div class="border--h-20 stretch"></div>
+    </div>
+    <span class="{% if is_frame %}description {% if total_chars > 650 %}description--large{% elsif total_chars > 300 %}description--xlarge{% else %}description--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}label label--small lg:label--large{% elsif total_chars > 420 %}label label--base lg:label--xlarge{% elsif total_chars > 200 %}description description--base lg:description--large{% else %}description description--base lg:description--large{% endif %}{% endif %} w--full w--max-full w--min-0">
       {{ translation_text }}
     </span>
     {% endif %}
-  </div>
+  {% endcapture %}
 
-  {% render "noor_divider", style: frame_style, is_frame: is_frame %}
-
-  {% comment %} Footer: Source Reference + Optional Built-in QR Code {% endcomment %}
-  <div class="flex flex--row flex--center-y gap--medium w--full w--max-full w--min-0 pb--1 lg:pb--2">
-    <div class="flex flex--col flex--left gap--xsmall stretch w--min-0 text--left">
-      {% if ref_text != "" %}
-      <span class="title {% if is_frame %}title--xlarge{% else %}title--small lg:title--base{% endif %} w--full w--min-0">
-        {{ ref_text }}
-      </span>
-      {% endif %}
-      {% if ar_ref_text != "" %}
-      <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--base lg:label--large{% endif %} label--gray 1bit:text--black">
-        {{ ar_ref_text }}
-      </span>
-      {% endif %}
+  {% if trmnl.device.orientation == "portrait" %}
+  <div class="flex flex--col gap--small stretch w--full w--max-full w--min-0">
+    <div class="flex flex--col flex--center gap--xsmall lg:gap--small stretch w--full w--max-full w--min-0 px--1">
+      {{ study_main }}
     </div>
-
-    {% if show_qr and link_url != "" %}
-    <div class="flex flex--row flex--center-y gap--xsmall">
-      <div class="flex flex--col flex--right text--right portrait:hidden">
-        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black">
-          {% if entry_type == "hadith" %}Read on Sunnah.com{% else %}Listen &amp; Tafsir{% endif %}
-        </span>
-      </div>
-      <div class="bg--white p--1 rounded--small">
-        {% if is_frame %}
-          {{ link_url | qr_code: 4, "l" }}
-        {% else %}
-          {{ link_url | qr_code: 2, "l" }}
+    <div class="outline flex flex--col portrait:flex--row flex--between portrait:flex--center-y gap--small p--2 rounded--small w--full w--max-full w--min-0">
+      <div class="flex flex--col portrait:flex--row portrait:flex--center-y gap--xsmall w--min-0">
+        {% if ref_source != "" %}
+        <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--outline">{{ ref_source }}</span>
+        {% endif %}
+        {% if ref_number != "" %}
+        <span class="value value--xlarge lg:value--xxlarge value--tnums">{{ ref_number }}</span>
+        {% endif %}
+        {% if ar_ref_text != "" %}
+        <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--base lg:label--large{% endif %} label--gray 1bit:text--black">{{ ar_ref_text }}</span>
         {% endif %}
       </div>
+      {% if show_qr and link_url != "" %}
+      <div class="flex flex--row flex--center-y gap--xsmall">
+        <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--outline portrait:hidden">SCAN TO READ</span>
+        <div class="bg--white p--1 rounded--small outline">
+          {% if is_frame %}
+          {{ link_url | qr_code: 4, "l" }}
+          {% else %}
+          {{ link_url | qr_code: 2, "l" }}
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
     </div>
-    {% endif %}
   </div>
+  {% else %}
+  <div class="grid grid--cols-12 gap--small lg:gap--medium stretch w--full w--max-full w--min-0">
+    <div class="col--span-8 flex flex--col flex--center gap--xsmall lg:gap--small stretch w--full w--max-full w--min-0 px--1">
+      {{ study_main }}
+    </div>
+    <div class="col--span-4 outline flex flex--col flex--between gap--small p--2 lg:p--3 rounded--small w--full w--max-full w--min-0">
+      <div class="flex flex--col gap--xsmall w--full w--min-0">
+        {% if ref_source != "" %}
+        <span class="label {% if is_frame %}label--large{% else %}label--base lg:label--large{% endif %} label--outline">{{ ref_source }}</span>
+        {% endif %}
+        {% if ref_number != "" %}
+        <span class="value {% if is_frame %}value--xxlarge{% else %}value--large lg:value--xlarge{% endif %} value--tnums w--full w--min-0">{{ ref_number }}</span>
+        {% endif %}
+        {% if ar_ref_text != "" %}
+        <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--large lg:label--xlarge{% endif %} label--gray 1bit:text--black">{{ ar_ref_text }}</span>
+        {% endif %}
+      </div>
+
+      {% if show_qr and link_url != "" %}
+      <div class="flex flex--col flex--center gap--xsmall w--full w--min-0">
+        <div class="bg--white p--1 rounded--small outline">
+          {% if is_frame %}
+          {{ link_url | qr_code: 4, "l" }}
+          {% else %}
+          {{ link_url | qr_code: 2, "l" }}
+          {% endif %}
+        </div>
+        <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--outline">SCAN TO READ</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
 
   {% else %}
     {% render "error_state", size: "full", is_frame: is_frame %}
   {% endif %}
 </div>
 
-{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance %}
+{% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: "" %}

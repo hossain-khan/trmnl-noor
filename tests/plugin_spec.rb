@@ -343,7 +343,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
                    !(view == 'quadrant' && %w[hadith long_text].include?(scenario[:id]))
                   cal_img = screen.evaluate(<<~JS)
                     (() => {
-                      const im = document.querySelector('.content img.image--adaptive');
+                      const im = document.querySelector('.view img.image--adaptive:not([src^="data:"])');
                       if (!im) return null;
                       const r = im.getBoundingClientRect();
                       return { complete: im.complete, naturalWidth: im.naturalWidth,
