@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "title": "Noor: Quran & Hadith — Layout Render Audit",
-  "subtitle": "9 variations × 4 devices × 2 orientations × 4 views = 288 renderings (production HTTPS calligraphy SVG path)",
+  "subtitle": "10 variations × 4 devices × 2 orientations × 4 views = 320 renderings (production HTTPS calligraphy SVG path)",
   "updated_at": "2026-12-17",
-  "audited_commit": "bb933b4",
+  "audited_commit": "e903fcc",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -94,6 +94,10 @@
     "urdu": {
       "label": "Urdu RTL translation (Al-Baqarah 2:286, ur.jalandhry)",
       "description": "Urdu RTL translation (ur.jalandhry) with calligraphy SVG and Geometric Band frame verifying RTL shaping, punctuation placement, and column alignment across views."
+    },
+    "dark_mode": {
+      "label": "Dark mode (inverted palette)",
+      "description": "Default sample data (Al-Baqarah 2:286 real HTTPS calligraphy SVG) rendered with dark_mode: true across all devices, orientations, and views to verify white-on-black contrast, adaptive calligraphy/title-bar icon, badges, borders, QR card, and inverted chrome."
     }
   },
   "findings": {
@@ -3416,6 +3420,374 @@
         "frame-under-scaled"
       ],
       "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) quadrant portrait: Trimmed API SVG calligraphy (2:286) and RTL Urdu translation centered; Urdu joins/punctuation render correctly above title-bar reference. Frame calligraphy scales via API 3xl/2xl/160 presets, but secondary text/badges/footer remain tiny on the 2560px canvas."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-full",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG 1-bit (800×480/480×800) full landscape: Inverted dark-mode full view renders crisp white-on-black: adaptive calligraphy SVG, ornamental frame, DAILY AYAH badge, translation, reference/QR (black modules on white card), and title bar all remain legible."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG 1-bit (800×480/480×800) half_horizontal landscape: Dark-mode half_horizontal shows white translation/transliteration on black left and inverted white calligraphy SVG right; QURAN badge, reference header, and title bar stay readable."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG 1-bit (800×480/480×800) half_vertical landscape: Dark-mode half_vertical renders white calligraphy SVG, divider, translation/transliteration, and reference stack on black; frame ornament and title bar remain legible."
+    },
+    {
+      "id": "dark_mode-og_png-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG 1-bit (800×480/480×800) quadrant landscape: Dark-mode quadrant renders white calligraphy SVG and translation centered on black with readable title-bar reference; no contrast loss."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-full",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG 1-bit (800×480/480×800) full portrait: Inverted dark-mode full view renders crisp white-on-black: adaptive calligraphy SVG, ornamental frame, DAILY AYAH badge, translation, reference/QR (black modules on white card), and title bar all remain legible."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG 1-bit (800×480/480×800) half_horizontal portrait: Dark-mode half_horizontal shows white translation/transliteration on black left and inverted white calligraphy SVG right; QURAN badge, reference header, and title bar stay readable."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG 1-bit (800×480/480×800) half_vertical portrait: Dark-mode half_vertical renders white calligraphy SVG, divider, translation/transliteration, and reference stack on black; frame ornament and title bar remain legible."
+    },
+    {
+      "id": "dark_mode-og_png-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG 1-bit (800×480/480×800) quadrant portrait: Dark-mode quadrant renders white calligraphy SVG and translation centered on black with readable title-bar reference; no contrast loss."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-full",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY (800×480/480×800, color-4bwry) full landscape: Inverted dark-mode full view renders crisp white-on-black: adaptive calligraphy SVG, ornamental frame, DAILY AYAH badge, translation, reference/QR (black modules on white card), and title bar all remain legible."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY (800×480/480×800, color-4bwry) half_horizontal landscape: Dark-mode half_horizontal shows white translation/transliteration on black left and inverted white calligraphy SVG right; QURAN badge, reference header, and title bar stay readable."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY (800×480/480×800, color-4bwry) half_vertical landscape: Dark-mode half_vertical renders white calligraphy SVG, divider, translation/transliteration, and reference stack on black; frame ornament and title bar remain legible."
+    },
+    {
+      "id": "dark_mode-og_bwry-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY (800×480/480×800, color-4bwry) quadrant landscape: Dark-mode quadrant renders white calligraphy SVG and translation centered on black with readable title-bar reference; no contrast loss."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-full",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY (800×480/480×800, color-4bwry) full portrait: Inverted dark-mode full view renders crisp white-on-black: adaptive calligraphy SVG, ornamental frame, DAILY AYAH badge, translation, reference/QR (black modules on white card), and title bar all remain legible."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY (800×480/480×800, color-4bwry) half_horizontal portrait: Dark-mode half_horizontal shows white translation/transliteration on black left and inverted white calligraphy SVG right; QURAN badge, reference header, and title bar stay readable."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY (800×480/480×800, color-4bwry) half_vertical portrait: Dark-mode half_vertical renders white calligraphy SVG, divider, translation/transliteration, and reference stack on black; frame ornament and title bar remain legible."
+    },
+    {
+      "id": "dark_mode-og_bwry-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL OG BWRY (800×480/480×800, color-4bwry) quadrant portrait: Dark-mode quadrant renders white calligraphy SVG and translation centered on black with readable title-bar reference; no contrast loss."
+    },
+    {
+      "id": "dark_mode-v2-landscape-full",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X (1872×1404/1404×1872, lg) full landscape: Inverted dark-mode full view renders crisp white-on-black: adaptive calligraphy SVG, ornamental frame, DAILY AYAH badge, translation, reference/QR (black modules on white card), and title bar all remain legible."
+    },
+    {
+      "id": "dark_mode-v2-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X (1872×1404/1404×1872, lg) half_horizontal landscape: Dark-mode half_horizontal shows white translation/transliteration on black left and inverted white calligraphy SVG right; QURAN badge, reference header, and title bar stay readable."
+    },
+    {
+      "id": "dark_mode-v2-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X (1872×1404/1404×1872, lg) half_vertical landscape: Dark-mode half_vertical renders white calligraphy SVG, divider, translation/transliteration, and reference stack on black; frame ornament and title bar remain legible."
+    },
+    {
+      "id": "dark_mode-v2-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X (1872×1404/1404×1872, lg) quadrant landscape: Dark-mode quadrant renders white calligraphy SVG and translation centered on black with readable title-bar reference; no contrast loss."
+    },
+    {
+      "id": "dark_mode-v2-portrait-full",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X (1872×1404/1404×1872, lg) full portrait: Inverted dark-mode full view renders crisp white-on-black: adaptive calligraphy SVG, ornamental frame, DAILY AYAH badge, translation, reference/QR (black modules on white card), and title bar all remain legible."
+    },
+    {
+      "id": "dark_mode-v2-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X (1872×1404/1404×1872, lg) half_horizontal portrait: Dark-mode half_horizontal shows white translation/transliteration on black left and inverted white calligraphy SVG right; QURAN badge, reference header, and title bar stay readable."
+    },
+    {
+      "id": "dark_mode-v2-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X (1872×1404/1404×1872, lg) half_vertical portrait: Dark-mode half_vertical renders white calligraphy SVG, divider, translation/transliteration, and reference stack on black; frame ornament and title bar remain legible."
+    },
+    {
+      "id": "dark_mode-v2-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "TRMNL X (1872×1404/1404×1872, lg) quadrant portrait: Dark-mode quadrant renders white calligraphy SVG and translation centered on black with readable title-bar reference; no contrast loss."
+    },
+    {
+      "id": "dark_mode-frame-landscape-full",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/dark_mode-frame-landscape-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "frame-under-scaled"
+      ],
+      "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) full landscape: Inverted dark-mode full view renders crisp white-on-black: adaptive calligraphy SVG, ornamental frame, DAILY AYAH badge, translation, reference/QR (black modules on white card), and title bar all remain legible. Frame calligraphy and QR are legible, but secondary text/badges/footer remain tiny on the 2560px canvas."
+    },
+    {
+      "id": "dark_mode-frame-landscape-half_horizontal",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-frame-landscape-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "frame-under-scaled"
+      ],
+      "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) half_horizontal landscape: Dark-mode half_horizontal shows white translation/transliteration on black left and inverted white calligraphy SVG right; QURAN badge, reference header, and title bar stay readable. Frame calligraphy and QR are legible, but secondary text/badges/footer remain tiny on the 2560px canvas."
+    },
+    {
+      "id": "dark_mode-frame-landscape-half_vertical",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-frame-landscape-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "frame-under-scaled"
+      ],
+      "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) half_vertical landscape: Dark-mode half_vertical renders white calligraphy SVG, divider, translation/transliteration, and reference stack on black; frame ornament and title bar remain legible. Frame calligraphy and QR are legible, but secondary text/badges/footer remain tiny on the 2560px canvas."
+    },
+    {
+      "id": "dark_mode-frame-landscape-quadrant",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-frame-landscape-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "frame-under-scaled"
+      ],
+      "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) quadrant landscape: Dark-mode quadrant renders white calligraphy SVG and translation centered on black with readable title-bar reference; no contrast loss. Frame calligraphy and QR are legible, but secondary text/badges/footer remain tiny on the 2560px canvas."
+    },
+    {
+      "id": "dark_mode-frame-portrait-full",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/dark_mode-frame-portrait-full.png",
+      "status": "warning",
+      "issue_ids": [
+        "frame-under-scaled"
+      ],
+      "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) full portrait: Inverted dark-mode full view renders crisp white-on-black: adaptive calligraphy SVG, ornamental frame, DAILY AYAH badge, translation, reference/QR (black modules on white card), and title bar all remain legible. Frame calligraphy and QR are legible, but secondary text/badges/footer remain tiny on the 2560px canvas."
+    },
+    {
+      "id": "dark_mode-frame-portrait-half_horizontal",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/dark_mode-frame-portrait-half_horizontal.png",
+      "status": "warning",
+      "issue_ids": [
+        "frame-under-scaled"
+      ],
+      "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) half_horizontal portrait: Dark-mode half_horizontal shows white translation/transliteration on black left and inverted white calligraphy SVG right; QURAN badge, reference header, and title bar stay readable. Frame calligraphy and QR are legible, but secondary text/badges/footer remain tiny on the 2560px canvas."
+    },
+    {
+      "id": "dark_mode-frame-portrait-half_vertical",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/dark_mode-frame-portrait-half_vertical.png",
+      "status": "warning",
+      "issue_ids": [
+        "frame-under-scaled"
+      ],
+      "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) half_vertical portrait: Dark-mode half_vertical renders white calligraphy SVG, divider, translation/transliteration, and reference stack on black; frame ornament and title bar remain legible. Frame calligraphy and QR are legible, but secondary text/badges/footer remain tiny on the 2560px canvas."
+    },
+    {
+      "id": "dark_mode-frame-portrait-quadrant",
+      "variation": "dark_mode",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/dark_mode-frame-portrait-quadrant.png",
+      "status": "warning",
+      "issue_ids": [
+        "frame-under-scaled"
+      ],
+      "assessment": "TRMNL Frame (2560×1440/1440×2560, color-6a, md+frame) quadrant portrait: Dark-mode quadrant renders white calligraphy SVG and translation centered on black with readable title-bar reference; no contrast loss. Frame calligraphy and QR are legible, but secondary text/badges/footer remain tiny on the 2560px canvas."
     }
   ]
 }
