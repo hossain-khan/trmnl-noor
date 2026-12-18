@@ -1,80 +1,75 @@
 {% comment %}
   ============================================================================
-  HALF_HORIZONTAL.LIQUID — Noor: Quran & Hadith (800x240 OG)
+  HALF_HORIZONTAL.LIQUID — Noor: Quran & Hadith (Variant: Manuscript Margin)
   ============================================================================
   Spatial plan:
-  - Wide & shallow (~144px height on OG).
-  - Top: Minimal header bar with mode badge + reference.
-  - Main: 2-column horizontal Grid in landscape (Translation left, Arabic right)
-    using `data-content-limiter="true"` + character-length font step-downs
-    with zero `data-clamp` ellipsis truncation on scripture.
+  - 3-zone horizontal strip: inverse margin card (2/12), translation (5/12),
+    calligraphy (5/12); all stack in portrait with margin as a horizontal bar
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col gap--xsmall lg:gap--small">
+<div class="layout layout--col gap--xsmall">
   {% if content_ready %}
 
-  {% comment %} Compact Header Row {% endcomment %}
-  <div class="flex flex--row flex--center-y gap--small w--full w--min-0">
-    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--outline">{{ mode_badge }}</span>
-    {% if grade_text != "" %}
-    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--inverted">{{ grade_text }}</span>
-    {% endif %}
-    <div class="border--h-20 stretch"></div>
-    {% if ref_text != "" %}
-    <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black">{{ ref_text }}</span>
-    {% endif %}
-  </div>
+  <div class="grid grid--cols-12 portrait:grid--cols-1 gap--small stretch w--full w--max-full w--min-0">
+    <div class="col--span-2 portrait:col--span-12 inverse flex flex--col portrait:flex--row portrait:flex--center-y flex--center gap--xsmall p--1 lg:p--2 rounded--small w--full w--min-0">
+      {% render "noor_medallion", svg_class: "w--5 h--5 lg:w--6 lg:h--6" %}
+      <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--outline">{{ mode_badge }}</span>
+      {% if grade_text != "" %}
+      <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--inverted">{{ grade_text }}</span>
+      {% endif %}
+      {% if ref_text != "" %}
+      <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} text--center">{{ short_ref }}</span>
+      {% endif %}
+    </div>
 
-  {% if arabic_text != "" and translation_text != "" %}
-  <div class="content grid grid--cols-2 portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1 gap--small lg:gap--medium stretch w--full w--max-full w--min-0">
-    <div class="flex flex--col flex--center-y flex--left text--left gap--xsmall w--full w--max-full w--min-0">
+    {% if arabic_text != "" and translation_text != "" %}
+    <div class="col--span-5 portrait:col--span-12 flex flex--col flex--center-y flex--left text--left gap--xsmall w--full w--max-full w--min-0">
       <span class="{% if is_frame %}{% if translation_len > 260 %}description description--base{% else %}description description--xlarge{% endif %}{% else %}{% if translation_len > 180 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %}{% endif %} w--full w--max-full w--min-0">
         {{ translation_text }}
       </span>
       {% if show_transliteration and entry_type == "quran" and translit_text != "" and total_chars <= 300 %}
-      <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black portrait:hidden w--max-full w--min-0">
+      <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black w--max-full w--min-0">
         {{ translit_text }}
       </span>
       {% endif %}
     </div>
 
-    <div class="flex flex--col flex--center-y flex--right text--right portrait:text--center w--full w--max-full w--min-0">
+    <div class="col--span-5 portrait:col--span-12 flex flex--col flex--center-y flex--right text--right portrait:text--center w--full w--max-full w--min-0">
       {% if calligraphy_url_hh != "" %}
-      <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[64cqh]{% else %}h--max-[58cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_hh }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
-      {% else %}
-      <span dir="rtl" lang="ar" class="{% if is_frame %}{% if arabic_len > 220 %}title title--base{% else %}title title--xlarge{% endif %}{% else %}{% if arabic_len > 220 %}label label--small lg:label--base{% elsif arabic_len > 120 %}label label--base lg:label--large{% else %}title title--base lg:title--large{% endif %}{% endif %} w--full w--max-full w--min-0">
+      <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[60cqh]{% else %}h--max-[56cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_hh }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+      {% elsif arabic_text != "" %}
+      <span dir="rtl" lang="ar" class="{% if is_frame %}title title--xlarge{% else %}{% if arabic_len > 220 %}label label--small lg:label--base{% elsif arabic_len > 120 %}label label--base lg:label--large{% else %}title title--base lg:title--large{% endif %}{% endif %} w--full w--max-full w--min-0">
         {{ arabic_text }}
       </span>
       {% endif %}
     </div>
-  </div>
-  {% elsif arabic_text != "" %}
-  <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0">
-    {% if calligraphy_url_full != "" %}
-    <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[64cqh]{% else %}h--max-[58cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+    {% elsif arabic_text != "" %}
+    <div class="col--span-10 portrait:col--span-12 flex flex--col flex--center justify--center stretch text--center w--full w--max-full w--min-0">
+      {% if calligraphy_url_hh != "" %}
+      <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[60cqh]{% else %}h--max-[56cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_hh }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+      {% else %}
+      <span dir="rtl" lang="ar" class="{% if is_frame %}title title--xlarge{% else %}title title--base lg:title--large{% endif %} text--center w--max-full w--min-0">
+        {{ arabic_text }}
+      </span>
+      {% endif %}
+    </div>
     {% else %}
-    <span dir="rtl" lang="ar" class="{% if is_frame %}title title--xxlarge{% elsif arabic_len > 220 %}title title--base lg:title--xlarge{% else %}title title--large lg:title--xlarge{% endif %} text--center w--max-full w--min-0">
-      {{ arabic_text }}
-    </span>
+    <div class="col--span-10 portrait:col--span-12 flex flex--col flex--center justify--center stretch text--center w--full w--max-full w--min-0">
+      <span class="{% if is_frame %}description description--xlarge{% elsif translation_len > 220 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %} text--center w--max-full w--min-0">
+        {{ translation_text }}
+      </span>
+    </div>
     {% endif %}
   </div>
-  {% else %}
-  <div class="content flex flex--col flex--center stretch text--center w--full w--max-full w--min-0">
-    <span class="{% if is_frame %}description description--xlarge{% elsif translation_len > 220 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %} text--center w--max-full w--min-0">
-      {{ translation_text }}
-    </span>
-  </div>
-  {% endif %}
 
   {% else %}
     {% render "error_state", size: "half_horizontal", is_frame: is_frame %}
   {% endif %}
 </div>
 
-{% if content_ready %}
-  {% assign hh_instance = ar_ref_text %}
-{% else %}
+{% assign hh_instance = short_ref %}
+{% if content_ready == false %}
   {% assign hh_instance = "" %}
 {% endif %}
 {% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: hh_instance %}

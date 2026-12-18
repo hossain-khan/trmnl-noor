@@ -1,37 +1,47 @@
 {% comment %}
   ============================================================================
-  QUADRANT.LIQUID — Noor: Quran & Hadith (400x240 OG)
+  QUADRANT.LIQUID — Noor: Quran & Hadith (Variant: Manuscript Margin)
   ============================================================================
   Spatial plan:
-  - Postcard size (~144px content height, 400px wide).
-  - Short passages (total_chars <= 220): Arabic + Translation, both uncut.
-  - Longer passages (total_chars > 220): Complete Translation only (or Arabic
-    only when translation is disabled) with `data-content-limiter="true"` and
-    zero `data-clamp` ellipsis truncation.
-  - Reference lives in the title bar; QR, ornaments, and transliteration cut.
+  - Outlined postcard with header row (mode/grade + date) above centered
+    calligraphy/translation; compact reference in the title bar
   ============================================================================
 {% endcomment %}
 
-<div class="layout layout--col layout--center gap--xsmall">
+<div class="layout layout--col gap--xsmall">
   {% if content_ready %}
 
   {% assign quadrant_chars = arabic_len | plus: translation_len %}
-  <div class="content flex flex--col flex--center gap--xsmall text--center w--full w--max-full w--min-0">
-    {% if translation_text == "" or quadrant_chars <= 380 %}
-      {% if calligraphy_url_quad != "" %}
-      <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[50cqh]{% else %}h--max-[40cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_quad }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
-      {% elsif arabic_text != "" %}
-      <span dir="rtl" lang="ar" class="{% if is_frame %}{% if quadrant_chars > 240 %}title title--base{% else %}title title--xlarge{% endif %}{% else %}{% if quadrant_chars > 180 %}label label--base lg:label--large{% else %}title title--small lg:title--base{% endif %}{% endif %} text--center w--max-full w--min-0">
-        {{ arabic_text }}
+  <div class="outline flex flex--col gap--xsmall text--center w--full w--max-full w--min-0 p--1 rounded--small stretch">
+    <div class="flex flex--row flex--center-y flex--between gap--xsmall w--full">
+      <div class="flex flex--row flex--center-y gap--xsmall">
+        <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--outline">{{ mode_badge }}</span>
+        {% if grade_text != "" %}
+        <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--inverted">{{ grade_text }}</span>
+        {% endif %}
+      </div>
+      {% if resolved_instance != "" %}
+      <span class="label {% if is_frame %}label--base{% else %}label--small{% endif %} label--gray 1bit:text--black">{{ resolved_instance }}</span>
+      {% endif %}
+    </div>
+
+    <div class="content flex flex--col flex--center gap--xsmall text--center stretch w--full w--max-full w--min-0">
+      {% if translation_text == "" or quadrant_chars <= 380 %}
+        {% if calligraphy_url_quad != "" %}
+        <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[34cqh]{% else %}h--max-[30cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_quad }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+        {% elsif arabic_text != "" %}
+        <span dir="rtl" lang="ar" class="{% if is_frame %}title title--base{% else %}{% if quadrant_chars > 180 %}label label--base lg:label--large{% else %}title title--small lg:title--base{% endif %}{% endif %} text--center w--max-full w--min-0">
+          {{ arabic_text }}
+        </span>
+        {% endif %}
+      {% endif %}
+
+      {% if translation_text != "" %}
+      <span class="{% if is_frame %}description {% if quadrant_chars > 240 %}description--base{% else %}description--large{% endif %}{% else %}{% if quadrant_chars > 160 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %}{% endif %} text--center w--max-full w--min-0">
+        {{ translation_text }}
       </span>
       {% endif %}
-    {% endif %}
-
-    {% if translation_text != "" %}
-    <span class="{% if is_frame %}{% if quadrant_chars > 240 %}description description--base{% else %}description description--large{% endif %}{% else %}{% if quadrant_chars > 160 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %}{% endif %} text--center w--max-full w--min-0">
-      {{ translation_text }}
-    </span>
-    {% endif %}
+    </div>
   </div>
 
   {% else %}
@@ -40,15 +50,7 @@
 </div>
 
 {% if content_ready and ref_text != "" %}
-  {% if ref_text.size > 20 and ref_text contains "•" %}
-    {% assign q_parts = ref_text | split: "•" %}
-    {% assign q_num = q_parts.last | strip %}
-    {% assign q_src_words = q_parts.first | strip | split: " " %}
-    {% assign q_src_last = q_src_words.last %}
-    {% assign quadrant_title = q_src_last | append: " • " | append: q_num %}
-  {% else %}
-    {% assign quadrant_title = ref_text %}
-  {% endif %}
+  {% assign quadrant_title = short_ref %}
 {% else %}
   {% assign quadrant_title = resolved_title %}
 {% endif %}
