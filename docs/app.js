@@ -169,19 +169,27 @@
       const wrap = document.createElement('div');
       wrap.style.width = '100%';
       const svg = createSvgEl('svg', {
-        viewBox: '0 0 400 28',
+        viewBox: '0 0 760 60',
         width: '100%',
-        height: '22',
+        height: '32',
         fill: 'none',
         stroke: 'currentColor',
-        'stroke-width': '1.5',
+        'stroke-width': '2',
         'aria-hidden': 'true'
       });
       svg.append(
-        createSvgEl('line', { x1: 0, y1: 24, x2: 128, y2: 24 }),
-        createSvgEl('path', { d: 'M128 24 C150 24, 174 12, 200 3 C226 12, 250 24, 272 24' }),
-        createSvgEl('line', { x1: 272, y1: 24, x2: 400, y2: 24 }),
-        createSvgEl('circle', { cx: 200, cy: 17, r: 2.3, fill: 'currentColor', stroke: 'none' })
+        createSvgEl('line', { x1: 4, y1: 48, x2: 286, y2: 48 }),
+        createSvgEl('line', { x1: 474, y1: 48, x2: 756, y2: 48 }),
+        createSvgEl('path', { d: 'M286,48 C312,48 342,20 380,4 C418,20 448,48 474,48', 'stroke-width': '2.4' }),
+        createSvgEl('path', { d: 'M306,48 C328,48 352,26 380,13 C408,26 432,48 454,48', 'stroke-width': '1.3' }),
+        createSvgEl('line', { x1: 380, y1: 13, x2: 380, y2: 23, 'stroke-width': '1.8' }),
+        createSvgEl('path', {
+          d: 'M380,22 L391,33 L386,47 L374,47 L369,33 Z M380,28 L375,34 L377,42 L383,42 L385,34 Z',
+          fill: 'currentColor',
+          'fill-rule': 'evenodd',
+          stroke: 'none'
+        }),
+        createSvgEl('polygon', { points: '376,49 384,49 380,56', fill: 'currentColor', stroke: 'none' })
       );
       wrap.append(svg);
       const row = document.createElement('div');
@@ -196,27 +204,24 @@
       const wrap = document.createElement('div');
       wrap.style.width = '100%';
       const svg = createSvgEl('svg', {
-        viewBox: '0 0 400 18',
+        viewBox: '0 0 760 34',
         width: '100%',
-        height: '14',
-        preserveAspectRatio: 'none',
+        height: '20',
         fill: 'none',
         stroke: 'currentColor',
-        'stroke-width': '1.2',
-        'stroke-linejoin': 'round',
+        'stroke-width': '2.6',
+        'stroke-linecap': 'square',
         'aria-hidden': 'true'
       });
+      let d = '';
+      for (let i = 0; i < 19; i++) {
+        const x = 4 + i * 40;
+        d += `M${x},24 L${x + 8},24 L${x + 8},10 L${x + 32},10 L${x + 32},24 L${x + 16},24 L${x + 16},16 L${x + 24},16 `;
+      }
       svg.append(
-        createSvgEl('line', { x1: 0, y1: 2, x2: 400, y2: 2 }),
-        createSvgEl('line', { x1: 0, y1: 16, x2: 400, y2: 16 }),
-        createSvgEl('polyline', {
-          points:
-            '0,9 20,4 40,9 60,4 80,9 100,4 120,9 140,4 160,9 180,4 200,9 220,4 240,9 260,4 280,9 300,4 320,9 340,4 360,9 380,4 400,9'
-        }),
-        createSvgEl('polyline', {
-          points:
-            '0,9 20,14 40,9 60,14 80,9 100,14 120,9 140,14 160,9 180,14 200,9 220,14 240,9 260,14 280,9 300,14 320,9 340,14 360,9 380,14 400,9'
-        })
+        createSvgEl('line', { x1: 4, y1: 4, x2: 756, y2: 4 }),
+        createSvgEl('line', { x1: 4, y1: 30, x2: 756, y2: 30 }),
+        createSvgEl('path', { d: d.trim() })
       );
       wrap.append(svg);
       const row = document.createElement('div');
@@ -229,13 +234,85 @@
       wrap.append(row);
       els.top.append(wrap);
     } else if (style === 'minimal') {
-      els.top.append(createRuleEl(), createBadgeEl(modeText));
+      const svg = createSvgEl('svg', {
+        viewBox: '0 0 760 40',
+        width: '100%',
+        height: '26',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '1.8',
+        'aria-hidden': 'true'
+      });
+      const txt = createSvgEl('text', {
+        x: 380,
+        y: 25,
+        'text-anchor': 'middle',
+        fill: 'currentColor',
+        stroke: 'none',
+        'font-family': 'sans-serif',
+        'font-size': '14',
+        'font-weight': '700',
+        'letter-spacing': '2'
+      });
+      txt.textContent = modeText;
+      svg.append(
+        createSvgEl('polygon', { points: '4,20 18,13 26,20 18,27', fill: 'currentColor', stroke: 'none' }),
+        createSvgEl('line', { x1: 26, y1: 20, x2: 262, y2: 20 }),
+        createSvgEl('path', {
+          d: 'M262,20 C278,20 286,5 304,5 L456,5 C474,5 482,20 498,20 C482,20 474,35 456,35 L304,35 C286,35 278,20 262,20 Z',
+          'stroke-width': '2'
+        }),
+        txt,
+        createSvgEl('line', { x1: 498, y1: 20, x2: 734, y2: 20 }),
+        createSvgEl('polygon', { points: '756,20 742,13 734,20 742,27', fill: 'currentColor', stroke: 'none' })
+      );
+      els.top.append(svg);
       if (data.grade) els.top.append(createBadgeEl(data.grade, true));
-      els.top.append(createRuleEl());
     } else {
-      els.top.append(createMedallionSvg(), createRuleEl(), createBadgeEl(modeText));
+      const svg = createSvgEl('svg', {
+        viewBox: '0 0 760 46',
+        width: '100%',
+        height: '30',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2',
+        'aria-hidden': 'true'
+      });
+      const makeStar = (cx) => {
+        const g = createSvgEl('g', { transform: `translate(${cx},23)` });
+        g.append(
+          createSvgEl('rect', { x: -13, y: -13, width: 26, height: 26 }),
+          createSvgEl('rect', { x: -13, y: -13, width: 26, height: 26, transform: 'rotate(45)' }),
+          createSvgEl('rect', { x: -7, y: -7, width: 14, height: 14, transform: 'rotate(22.5)', 'stroke-width': '1.3' }),
+          createSvgEl('circle', { r: 3.5, fill: 'currentColor', stroke: 'none' })
+        );
+        return g;
+      };
+      const txt = createSvgEl('text', {
+        x: 380,
+        y: 28,
+        'text-anchor': 'middle',
+        fill: 'currentColor',
+        stroke: 'none',
+        'font-family': 'sans-serif',
+        'font-size': '14',
+        'font-weight': '700',
+        'letter-spacing': '2'
+      });
+      txt.textContent = modeText;
+      svg.append(
+        makeStar(24),
+        createSvgEl('line', { x1: 50, y1: 19, x2: 268, y2: 19, 'stroke-width': '1.6' }),
+        createSvgEl('line', { x1: 50, y1: 27, x2: 268, y2: 27, 'stroke-width': '1.2', 'stroke-dasharray': '4 3' }),
+        createSvgEl('path', { d: 'M268,23 Q278,8 296,8 L464,8 Q482,8 492,23 Q482,38 464,38 L296,38 Q278,38 268,23 Z', 'stroke-width': '2' }),
+        createSvgEl('path', { d: 'M276,23 Q284,12 298,12 L462,12 Q476,12 484,23 Q476,34 462,34 L298,34 Q284,34 276,23 Z', 'stroke-width': '1' }),
+        txt,
+        createSvgEl('line', { x1: 492, y1: 19, x2: 710, y2: 19, 'stroke-width': '1.6' }),
+        createSvgEl('line', { x1: 492, y1: 27, x2: 710, y2: 27, 'stroke-width': '1.2', 'stroke-dasharray': '4 3' }),
+        makeStar(736)
+      );
+      els.top.append(svg);
       if (data.grade) els.top.append(createBadgeEl(data.grade, true));
-      els.top.append(createRuleEl(), createMedallionSvg());
     }
   }
 

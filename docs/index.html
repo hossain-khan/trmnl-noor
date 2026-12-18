@@ -119,10 +119,10 @@
               <div class="control-group">
                 <label for="ctrl-frame">Geometric Frame</label>
                 <select id="ctrl-frame" name="frame_style">
-                  <option value="andalusian" selected>Andalusian Medallion</option>
-                  <option value="arch">Mihrab Arch</option>
-                  <option value="geometric_band">Geometric Band</option>
-                  <option value="minimal">Minimal Rule</option>
+                  <option value="andalusian" selected>Andalusian Rub el Hizb</option>
+                  <option value="arch">Mihrab &amp; Fanoos Lantern</option>
+                  <option value="geometric_band">Square Kufic Fretwork</option>
+                  <option value="minimal">Manuscript Cartouche</option>
                 </select>
               </div>
             </div>
@@ -241,55 +241,71 @@
         <div class="frames-grid">
           <button type="button" class="frame-card" data-select-frame="andalusian">
             <div class="frame-art" aria-hidden="true">
-              <svg viewBox="0 0 280 28" width="100%" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="6" y="7" width="14" height="14"/><rect x="6" y="7" width="14" height="14" transform="rotate(45 13 14)"/>
-                <line x1="30" y1="14" x2="108" y2="14" stroke-dasharray="3 3"/>
-                <rect x="114" y="6" width="52" height="16" rx="4"/>
-                <line x1="172" y1="14" x2="250" y2="14" stroke-dasharray="3 3"/>
-                <rect x="260" y="7" width="14" height="14"/><rect x="260" y="7" width="14" height="14" transform="rotate(45 267 14)"/>
+              <svg viewBox="0 0 760 46" width="100%" height="28" fill="none" stroke="currentColor" stroke-width="3">
+                <g transform="translate(24,23)">
+                  <rect x="-13" y="-13" width="26" height="26"/>
+                  <rect x="-13" y="-13" width="26" height="26" transform="rotate(45)"/>
+                  <rect x="-7" y="-7" width="14" height="14" transform="rotate(22.5)" stroke-width="2"/>
+                  <circle r="3.5" fill="currentColor" stroke="none"/>
+                </g>
+                <line x1="50" y1="19" x2="268" y2="19" stroke-width="2.5"/>
+                <line x1="50" y1="27" x2="268" y2="27" stroke-width="2" stroke-dasharray="6 4"/>
+                <path d="M268,23 Q278,8 296,8 L464,8 Q482,8 492,23 Q482,38 464,38 L296,38 Q278,38 268,23 Z" stroke-width="3"/>
+                <path d="M276,23 Q284,12 298,12 L462,12 Q476,12 484,23 Q476,34 462,34 L298,34 Q284,34 276,23 Z" stroke-width="1.6"/>
+                <line x1="492" y1="19" x2="710" y2="19" stroke-width="2.5"/>
+                <line x1="492" y1="27" x2="710" y2="27" stroke-width="2" stroke-dasharray="6 4"/>
+                <g transform="translate(736,23)">
+                  <rect x="-13" y="-13" width="26" height="26"/>
+                  <rect x="-13" y="-13" width="26" height="26" transform="rotate(45)"/>
+                  <rect x="-7" y="-7" width="14" height="14" transform="rotate(22.5)" stroke-width="2"/>
+                  <circle r="3.5" fill="currentColor" stroke="none"/>
+                </g>
               </svg>
             </div>
-            <h3>Andalusian Medallion</h3>
-            <p>8-point Rub el Hizb corner medallions flanking a delicate dotted hairline.</p>
+            <h3>Andalusian Rub el Hizb</h3>
+            <p>Interlaced 8-point star medallions flanking a cusped Ottoman manuscript cartouche.</p>
           </button>
 
           <button type="button" class="frame-card" data-select-frame="arch">
             <div class="frame-art" aria-hidden="true">
-              <svg viewBox="0 0 280 28" width="100%" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
-                <line x1="0" y1="24" x2="88" y2="24"/>
-                <path d="M88 24 C106 24, 122 12, 140 3 C158 12, 174 24, 192 24"/>
-                <path d="M98 24 C112 24, 126 15, 140 8 C154 15, 168 24, 182 24" stroke-width="1"/>
-                <line x1="192" y1="24" x2="280" y2="24"/>
-                <circle cx="140" cy="17" r="2.2" fill="currentColor" stroke="none"/>
+              <svg viewBox="0 0 760 60" width="100%" height="32" fill="none" stroke="currentColor" stroke-width="3">
+                <line x1="4" y1="48" x2="286" y2="48"/>
+                <line x1="474" y1="48" x2="756" y2="48"/>
+                <path d="M286,48 C312,48 342,20 380,4 C418,20 448,48 474,48" stroke-width="3.4"/>
+                <path d="M306,48 C328,48 352,26 380,13 C408,26 432,48 454,48" stroke-width="2"/>
+                <line x1="380" y1="13" x2="380" y2="23" stroke-width="2.6"/>
+                <path d="M380,22 L391,33 L386,47 L374,47 L369,33 Z M380,28 L375,34 L377,42 L383,42 L385,34 Z" fill="currentColor" fill-rule="evenodd" stroke="none"/>
+                <polygon points="376,49 384,49 380,56" fill="currentColor" stroke="none"/>
               </svg>
             </div>
-            <h3>Mihrab Arch</h3>
-            <p>Minimalist pointed architectural crown framing the daily Surah or Hadith badge.</p>
+            <h3>Mihrab &amp; Fanoos Lantern</h3>
+            <p>Pointed Persian Iwan arch with a hanging geometric lantern evoking Surah An-Noor.</p>
           </button>
 
           <button type="button" class="frame-card" data-select-frame="geometric_band">
             <div class="frame-art" aria-hidden="true">
-              <svg viewBox="0 0 280 18" width="100%" height="20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
-                <line x1="0" y1="2" x2="280" y2="2"/>
-                <line x1="0" y1="16" x2="280" y2="16"/>
-                <polyline points="0,9 10,4 20,9 30,4 40,9 50,4 60,9 70,4 80,9 90,4 100,9 110,4 120,9 130,4 140,9 150,4 160,9 170,4 180,9 190,4 200,9 210,4 220,9 230,4 240,9 250,4 260,9 270,4 280,9"/>
-                <polyline points="0,9 10,14 20,9 30,14 40,9 50,14 60,9 70,14 80,9 90,14 100,9 110,14 120,9 130,14 140,9 150,14 160,9 170,14 180,9 190,14 200,9 210,14 220,9 230,14 240,9 250,14 260,9 270,14 280,9"/>
+              <svg viewBox="0 0 760 34" width="100%" height="24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square">
+                <line x1="4" y1="4" x2="756" y2="4"/>
+                <line x1="4" y1="30" x2="756" y2="30"/>
+                <path d="M4,24 L12,24 L12,10 L36,10 L36,24 L20,24 L20,16 L28,16 M44,24 L52,24 L52,10 L76,10 L76,24 L60,24 L60,16 L68,16 M84,24 L92,24 L92,10 L116,10 L116,24 L100,24 L100,16 L108,16 M124,24 L132,24 L132,10 L156,10 L156,24 L140,24 L140,16 L148,16 M164,24 L172,24 L172,10 L196,10 L196,24 L180,24 L180,16 L188,16 M204,24 L212,24 L212,10 L236,10 L236,24 L220,24 L220,16 L228,16 M244,24 L252,24 L252,10 L276,10 L276,24 L260,24 L260,16 L268,16 M284,24 L292,24 L292,10 L316,10 L316,24 L300,24 L300,16 L308,16 M324,24 L332,24 L332,10 L356,10 L356,24 L340,24 L340,16 L348,16 M364,24 L372,24 L372,10 L396,10 L396,24 L380,24 L380,16 L388,16 M404,24 L412,24 L412,10 L436,10 L436,24 L420,24 L420,16 L428,16 M444,24 L452,24 L452,10 L476,10 L476,24 L460,24 L460,16 L468,16 M484,24 L492,24 L492,10 L516,10 L516,24 L500,24 L500,16 L508,16 M524,24 L532,24 L532,10 L556,10 L556,24 L540,24 L540,16 L548,16 M564,24 L572,24 L572,10 L596,10 L596,24 L580,24 L580,16 L588,16 M604,24 L612,24 L612,10 L636,10 L636,24 L620,24 L620,16 L628,16 M644,24 L652,24 L652,10 L676,10 L676,24 L660,24 L660,16 L668,16 M684,24 L692,24 L692,10 L716,10 L716,24 L700,24 L700,16 L708,16 M724,24 L732,24 L732,10 L756,10 L756,24 L740,24 L740,16 L748,16"/>
               </svg>
             </div>
-            <h3>Geometric Band</h3>
-            <p>Repeating Moroccan Zellij diamond-lattice strip with a twin-diamond divider.</p>
+            <h3>Square Kufic Fretwork</h3>
+            <p>Geometric stepped Square Kufic Banna’i meander inspired by Samarkand brickwork.</p>
           </button>
 
           <button type="button" class="frame-card" data-select-frame="minimal">
             <div class="frame-art" aria-hidden="true">
-              <svg viewBox="0 0 280 28" width="100%" height="26" fill="none" stroke="currentColor" stroke-width="1.3">
-                <line x1="0" y1="14" x2="110" y2="14" stroke-dasharray="3 3"/>
-                <polygon points="140,7 142.5,11.5 147,14 142.5,16.5 140,21 137.5,16.5 133,14 137.5,11.5" fill="currentColor" stroke="none"/>
-                <line x1="170" y1="14" x2="280" y2="14" stroke-dasharray="3 3"/>
+              <svg viewBox="0 0 760 40" width="100%" height="26" fill="none" stroke="currentColor" stroke-width="3">
+                <polygon points="4,20 18,13 26,20 18,27" fill="currentColor" stroke="none"/>
+                <line x1="26" y1="20" x2="262" y2="20"/>
+                <path d="M262,20 C278,20 286,5 304,5 L456,5 C474,5 482,20 498,20 C482,20 474,35 456,35 L304,35 C286,35 278,20 262,20 Z" stroke-width="3.2"/>
+                <line x1="498" y1="20" x2="734" y2="20"/>
+                <polygon points="756,20 742,13 734,20 742,27" fill="currentColor" stroke="none"/>
               </svg>
             </div>
-            <h3>Minimal Rule</h3>
-            <p>Quiet typographic hairline maximizing breathing room for contemplative reading.</p>
+            <h3>Manuscript Cartouche</h3>
+            <p>Pointed ogee manuscript cartouche with crisp diamond-arrow finials.</p>
           </button>
         </div>
       </div>
@@ -381,7 +397,7 @@
               <tr>
                 <td><strong>Geometric Frame Style</strong></td>
                 <td><code>andalusian</code></td>
-                <td>Andalusian Medallion, Mihrab Arch, Geometric Band, Minimal Rule</td>
+                <td>Andalusian Rub el Hizb, Mihrab &amp; Fanoos Lantern, Square Kufic Fretwork, Manuscript Cartouche</td>
               </tr>
               <tr>
                 <td><strong>Selection Mode</strong></td>
