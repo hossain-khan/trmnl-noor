@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Noor: Quran &amp; Hadith — TRMNL E-Ink Plugin</title>
+  <meta name="description" content="Daily Quran Ayah and Sahih Hadith for TRMNL e-ink displays with server-shaped HarfBuzz 1-bit SVG calligraphy, 7 translation languages, and selectable Islamic geometric frames.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d4a3a' stroke-width='1.8'%3E%3Crect x='5' y='5' width='14' height='14'/%3E%3Crect x='5' y='5' width='14' height='14' transform='rotate(45 12 12)'/%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%230d4a3a' stroke='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#playground">Skip to live preview</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Noor: Quran and Hadith home">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="5" y="5" width="14" height="14"/>
+          <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="brand-name">Noor</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#playground">Live Preview</a>
+        <a href="#frames">Frames</a>
+        <a href="#features">Craft</a>
+        <a href="#settings">Settings</a>
+        <a href="layout-audit/layout-audit-report.html">Audit</a>
+        <a class="nav-cta" href="https://github.com/hossain-khan/trmnl-noor" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-lattice" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-crown" aria-hidden="true">
+          <svg viewBox="0 0 400 32" width="320" height="26" fill="none" stroke="currentColor" stroke-width="1.3">
+            <line x1="0" y1="26" x2="124" y2="26"/>
+            <path d="M124 26 C148 26, 174 12, 200 3 C226 12, 252 26, 276 26"/>
+            <path d="M140 26 C160 26, 178 16, 200 9 C222 16, 240 26, 260 26" stroke-width="0.9"/>
+            <line x1="276" y1="26" x2="400" y2="26"/>
+            <circle cx="200" cy="18" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <p class="eyebrow">TRMNL E-Ink Plugin · Pure Framework 3.4</p>
+        <h1 id="hero-title" class="hero-title">Noor: Quran &amp; Hadith</h1>
+        <p class="hero-lead">
+          Daily spiritual reflection crafted for monochrome e-paper — featuring server-shaped
+          <strong>HarfBuzz 1-bit SVG calligraphy</strong>, seven translation languages,
+          and timeless Islamic geometric frames.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#playground">Explore Live Preview</a>
+          <a class="btn btn-secondary" href="https://github.com/hossain-khan/trmnl-noor" target="_blank" rel="noopener noreferrer">View Source on GitHub</a>
+        </div>
+        <ul class="hero-pills" aria-label="Key capabilities">
+          <li>Uthmani &amp; IndoPak SVG Calligraphy</li>
+          <li>7 Languages + Arabic Only</li>
+          <li>4 Geometric Frames</li>
+          <li>Zero Custom CSS</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Live Interactive TRMNL Playground -->
+    <section id="playground" class="section playground-section" aria-labelledby="playground-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Powered by Live API</p>
+          <h2 id="playground-title">Interactive TRMNL E-Ink Studio</h2>
+          <p class="section-sub">
+            Switch between Quran &amp; Sahih Hadith, translation languages, Uthmani or IndoPak HarfBuzz SVG calligraphy,
+            geometric frames, and TRMNL view sizes — rendered live from <code>api.trmnl.us/noor/v1</code>.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Controls Panel -->
+          <form id="studio-controls" class="controls-card" aria-label="Plugin preview controls">
+            <div class="control-group">
+              <label for="ctrl-content">Content Mode</label>
+              <select id="ctrl-content" name="content_type">
+                <option value="quran" selected>Daily Quran Ayah</option>
+                <option value="hadith">Daily Sahih Hadith</option>
+                <option value="both">Alternate Daily (Quran &amp; Hadith)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="ctrl-translation">Translation Language</label>
+              <select id="ctrl-translation" name="translation">
+                <option value="en.sahih" selected>English (Saheeh International)</option>
+                <option value="en.clearquran">English (The Clear Quran)</option>
+                <option value="bn.bengali">Bangla (Taisirul Quran)</option>
+                <option value="ur.jalandhry">Urdu (Jalandhry)</option>
+                <option value="fr.hamidullah">French (Hamidullah)</option>
+                <option value="id.indonesian">Indonesian (Kemenag)</option>
+                <option value="tr.diyanet">Turkish (Diyanet)</option>
+                <option value="none">Arabic Only</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <div class="control-group">
+                <label for="ctrl-script">Arabic Script</label>
+                <select id="ctrl-script" name="script">
+                  <option value="uthmani" selected>Uthmani (Amiri)</option>
+                  <option value="indopak">IndoPak (Noto Naskh)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="ctrl-frame">Geometric Frame</label>
+                <select id="ctrl-frame" name="frame_style">
+                  <option value="andalusian" selected>Andalusian Medallion</option>
+                  <option value="arch">Mihrab Arch</option>
+                  <option value="geometric_band">Geometric Band</option>
+                  <option value="minimal">Minimal Rule</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-group">
+                <label for="ctrl-view">TRMNL View</label>
+                <select id="ctrl-view" name="view">
+                  <option value="full" selected>Full (800×480)</option>
+                  <option value="half_vertical">Half Vertical (400×480)</option>
+                  <option value="half_horizontal">Half Horizontal (800×240)</option>
+                  <option value="quadrant">Quadrant (400×240)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="ctrl-length">Passage Length</label>
+                <select id="ctrl-length" name="verse_length">
+                  <option value="auto" selected>Auto (Fit Screen)</option>
+                  <option value="concise">Concise Only</option>
+                  <option value="any">All Lengths</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="toggle-group">
+              <legend>Display Options</legend>
+              <label class="checkbox-label">
+                <input type="checkbox" id="ctrl-translit" name="show_transliteration">
+                <span>Show Transliteration (Quran)</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="ctrl-eink-dark" name="eink_dark">
+                <span>Dark E-Ink Mode</span>
+              </label>
+            </fieldset>
+
+            <div class="control-actions">
+              <button type="button" id="btn-random" class="btn btn-primary btn-full">
+                Shuffle Random Passage
+              </button>
+              <button type="button" id="btn-daily" class="btn btn-ghost btn-full">
+                Today's Daily Pick
+              </button>
+            </div>
+
+            <p id="studio-status" class="studio-status" role="status" aria-live="polite">
+              Loading live reflection from api.trmnl.us…
+            </p>
+          </form>
+
+          <!-- Authentic TRMNL Device Stage -->
+          <div class="device-stage">
+            <div class="trmnl-bezel" id="trmnl-bezel" data-view="full">
+              <div class="trmnl-screen" id="trmnl-screen" data-eink-theme="light">
+                <!-- Dynamic E-Ink Content -->
+                <div class="eink-layout" id="eink-layout">
+                  <div class="eink-top" id="eink-top"></div>
+                  <div class="eink-body" id="eink-body">
+                    <div class="eink-arabic-wrap" id="eink-arabic-wrap"></div>
+                    <p class="eink-translit" id="eink-translit" hidden></p>
+                    <p class="eink-translation" id="eink-translation"></p>
+                  </div>
+                  <div class="eink-divider" id="eink-divider"></div>
+                  <div class="eink-footer" id="eink-footer">
+                    <div class="eink-ref-col">
+                      <span class="eink-ref-en" id="eink-ref-en">Al-Baqarah • 2:286</span>
+                      <span class="eink-ref-ar" id="eink-ref-ar" dir="rtl" lang="ar">سورة البقرة • ٢٨٦</span>
+                    </div>
+                    <div class="eink-qr-col" id="eink-qr-col">
+                      <span class="eink-qr-hint" id="eink-qr-hint">Listen &amp; Tafsir</span>
+                      <img class="eink-qr-img" id="eink-qr-img" alt="QR code to source" width="44" height="44" hidden>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="eink-titlebar">
+                  <div class="eink-titlebar-left">
+                    <svg class="eink-tb-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <rect x="5" y="5" width="14" height="14"/>
+                      <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+                      <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span class="eink-tb-title" id="eink-tb-title">Noor: Quran &amp; Hadith</span>
+                  </div>
+                  <span class="eink-tb-instance" id="eink-tb-instance">Daily</span>
+                </div>
+              </div>
+              <div class="bezel-chin" aria-hidden="true">
+                <span class="bezel-brand">TRMNL</span>
+              </div>
+            </div>
+
+            <div class="api-meta" id="api-meta">
+              <span class="meta-chip" id="meta-mode">QURAN</span>
+              <span class="meta-chip" id="meta-tier">SHORT</span>
+              <span class="meta-chip" id="meta-provider">alquran.cloud</span>
+              <a class="meta-link" id="meta-source" href="https://quran.com/2/286" target="_blank" rel="noopener noreferrer">Open on Quran.com ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Geometric Frame Styles -->
+    <section id="frames" class="section" aria-labelledby="frames-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">1-Bit Vector Ornaments</p>
+          <h2 id="frames-title">Four Selectable Islamic Frames</h2>
+          <p class="section-sub">
+            Every ornament is crafted as pure inline vector SVG — razor-sharp at 1-bit monochrome with automatic dark-mode adaptation.
+            Click any frame to preview it live above.
+          </p>
+        </div>
+
+        <div class="frames-grid">
+          <button type="button" class="frame-card" data-select-frame="andalusian">
+            <div class="frame-art" aria-hidden="true">
+              <svg viewBox="0 0 280 28" width="100%" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="6" y="7" width="14" height="14"/><rect x="6" y="7" width="14" height="14" transform="rotate(45 13 14)"/>
+                <line x1="30" y1="14" x2="108" y2="14" stroke-dasharray="3 3"/>
+                <rect x="114" y="6" width="52" height="16" rx="4"/>
+                <line x1="172" y1="14" x2="250" y2="14" stroke-dasharray="3 3"/>
+                <rect x="260" y="7" width="14" height="14"/><rect x="260" y="7" width="14" height="14" transform="rotate(45 267 14)"/>
+              </svg>
+            </div>
+            <h3>Andalusian Medallion</h3>
+            <p>8-point Rub el Hizb corner medallions flanking a delicate dotted hairline.</p>
+          </button>
+
+          <button type="button" class="frame-card" data-select-frame="arch">
+            <div class="frame-art" aria-hidden="true">
+              <svg viewBox="0 0 280 28" width="100%" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="0" y1="24" x2="88" y2="24"/>
+                <path d="M88 24 C106 24, 122 12, 140 3 C158 12, 174 24, 192 24"/>
+                <path d="M98 24 C112 24, 126 15, 140 8 C154 15, 168 24, 182 24" stroke-width="1"/>
+                <line x1="192" y1="24" x2="280" y2="24"/>
+                <circle cx="140" cy="17" r="2.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <h3>Mihrab Arch</h3>
+            <p>Minimalist pointed architectural crown framing the daily Surah or Hadith badge.</p>
+          </button>
+
+          <button type="button" class="frame-card" data-select-frame="geometric_band">
+            <div class="frame-art" aria-hidden="true">
+              <svg viewBox="0 0 280 18" width="100%" height="20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+                <line x1="0" y1="2" x2="280" y2="2"/>
+                <line x1="0" y1="16" x2="280" y2="16"/>
+                <polyline points="0,9 10,4 20,9 30,4 40,9 50,4 60,9 70,4 80,9 90,4 100,9 110,4 120,9 130,4 140,9 150,4 160,9 170,4 180,9 190,4 200,9 210,4 220,9 230,4 240,9 250,4 260,9 270,4 280,9"/>
+                <polyline points="0,9 10,14 20,9 30,14 40,9 50,14 60,9 70,14 80,9 90,14 100,9 110,14 120,9 130,14 140,9 150,14 160,9 170,14 180,9 190,14 200,9 210,14 220,9 230,14 240,9 250,14 260,9 270,14 280,9"/>
+              </svg>
+            </div>
+            <h3>Geometric Band</h3>
+            <p>Repeating Moroccan Zellij diamond-lattice strip with a twin-diamond divider.</p>
+          </button>
+
+          <button type="button" class="frame-card" data-select-frame="minimal">
+            <div class="frame-art" aria-hidden="true">
+              <svg viewBox="0 0 280 28" width="100%" height="26" fill="none" stroke="currentColor" stroke-width="1.3">
+                <line x1="0" y1="14" x2="110" y2="14" stroke-dasharray="3 3"/>
+                <polygon points="140,7 142.5,11.5 147,14 142.5,16.5 140,21 137.5,16.5 133,14 137.5,11.5" fill="currentColor" stroke="none"/>
+                <line x1="170" y1="14" x2="280" y2="14" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+            <h3>Minimal Rule</h3>
+            <p>Quiet typographic hairline maximizing breathing room for contemplative reading.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering & Craft Highlights -->
+    <section id="features" class="section section-tinted" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Built for E-Paper</p>
+          <h2 id="features-title">Museum-Grade Craft, Zero Compromise</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>HarfBuzz WASM Calligraphy</h3>
+            <p>
+              Arabic script is shaped server-side into pure monochrome vector SVG paths using
+              <strong>Amiri Bold</strong> (Uthmani) and <strong>Noto Naskh Arabic Bold</strong> (IndoPak),
+              preserving ligatures and <em>tashkeel</em> with zero external web-font flicker.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Zero Ellipsis Truncation</h3>
+            <p>
+              Screen-aware length budgets match your TRMNL display width, while Framework 3.4
+              <code>data-content-limiter</code> dynamically scales typography so scripture is never chopped mid-word.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>3-Tier Keyless Failover</h3>
+            <p>
+              Backed by AlQuran Cloud, jsDelivr CDN mirrors, raw GitHub fallback, and bundled curated
+              datasets — your display stays serene even if upstream APIs hiccup.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Pure Framework 3.4</h3>
+            <p>
+              Zero <code>&lt;style&gt;</code> blocks, zero inline styles, zero emojis. Verified across
+              <strong>281 headless browser tests</strong> and <strong>192 visual audit renderings</strong>
+              spanning OG, BWRY, TRMNL X, Kindle, and 2560×1440 Frame.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Reference -->
+    <section id="settings" class="section" aria-labelledby="settings-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Zero-Config Defaults</p>
+          <h2 id="settings-title">Plugin Configuration Options</h2>
+          <p class="section-sub">
+            Works out-of-the-box on install. Set refresh interval to <strong>6 hours</strong> or <strong>12 hours</strong>
+            for daily rotation aligned to your local midnight, or switch Selection Mode to <strong>Random</strong> for a fresh reflection every refresh.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="settings-table">
+            <thead>
+              <tr>
+                <th scope="col">Setting</th>
+                <th scope="col">Default</th>
+                <th scope="col">Options</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Content Mode</strong></td>
+                <td><code>quran</code></td>
+                <td>Daily Quran Ayah, Daily Sahih Hadith, Alternate Daily</td>
+              </tr>
+              <tr>
+                <td><strong>Translation Language</strong></td>
+                <td><code>en.sahih</code></td>
+                <td>English (Saheeh Intl / Clear Quran), Bangla, Urdu, French, Indonesian, Turkish, Arabic Only</td>
+              </tr>
+              <tr>
+                <td><strong>Arabic Script Style</strong></td>
+                <td><code>uthmani</code></td>
+                <td>Uthmani (Amiri), IndoPak (Noto Naskh)</td>
+              </tr>
+              <tr>
+                <td><strong>Geometric Frame Style</strong></td>
+                <td><code>andalusian</code></td>
+                <td>Andalusian Medallion, Mihrab Arch, Geometric Band, Minimal Rule</td>
+              </tr>
+              <tr>
+                <td><strong>Selection Mode</strong></td>
+                <td><code>curated</code></td>
+                <td>Curated Collection (Daily), Sequential Journey (Daily), Random on Every Refresh</td>
+              </tr>
+              <tr>
+                <td><strong>Passage Length</strong></td>
+                <td><code>auto</code></td>
+                <td>Auto (Fit Screen), Concise Only, All Lengths</td>
+              </tr>
+              <tr>
+                <td><strong>Show Transliteration</strong></td>
+                <td><code>false</code></td>
+                <td>Boolean toggle (Quran mode)</td>
+              </tr>
+              <tr>
+                <td><strong>Show Source QR Code</strong></td>
+                <td><code>true</code></td>
+                <td>Built-in QR code to Quran.com or Sunnah.com (Full view)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="5" y="5" width="14" height="14"/>
+          <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Noor: Quran &amp; Hadith · MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/hossain-khan/trmnl-noor" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="layout-audit/layout-audit-report.html">Visual Layout Audit (192 Renders)</a>
+        <a href="https://api.trmnl.us/docs" target="_blank" rel="noopener noreferrer">API Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
