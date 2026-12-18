@@ -17,9 +17,9 @@
   {% render "noor_frame_top", style: frame_style, badge_label: full_mode_badge, grade_label: grade_text, is_frame: is_frame, compact: false %}
 
   {% comment %} Center Reflection Block — never clamps scripture with `...` {% endcomment %}
-  <div class="content flex flex--col flex--center {% if total_chars > 500 %}gap--xsmall lg:gap--small{% elsif total_chars > 260 %}gap--small lg:gap--medium{% else %}gap--medium lg:gap--large{% endif %} stretch text--center w--full w--max-full w--min-0 px--2 lg:px--4" data-content-limiter="true">
+  <div class="content flex flex--col flex--center {% if total_chars > 500 %}gap--xsmall lg:gap--small{% elsif total_chars > 260 %}gap--small lg:gap--medium{% else %}gap--medium lg:gap--large{% endif %} stretch text--center w--full w--max-full w--min-0 px--2 lg:px--4">
     {% if calligraphy_url_full != "" %}
-    <img class="image image--adaptive w--auto w--max-full h--auto h--max-[44cqh] object--contain mx--auto" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+    <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[68cqh]{% else %}h--max-[44cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
     {% elsif arabic_text != "" %}
     <span dir="rtl" lang="ar" class="{% if is_frame %}{% if total_chars > 650 %}title title--large{% elsif total_chars > 300 %}title title--xlarge{% else %}title title--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}title title--small lg:title--large{% elsif total_chars > 380 %}title title--base lg:title--xlarge{% elsif total_chars > 200 %}title title--large md:title--large lg:title--xlarge{% else %}title title--large md:title--xlarge lg:title--xxlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
       {{ arabic_text }}

@@ -54,31 +54,98 @@
       {% assign cal_suffix = cal_suffix | append: "&" | append: part %}
     {% endunless %}
   {% endfor %}
+  {% comment %}
+    API v1.3 returns trimmed glyph-bounds SVGs. Choose wrapping width and font-size
+    preset per device tier (OG / TRMNL X / TRMNL Frame), orientation and view so the
+    trimmed SVG fills the available slot without shrinking into illegible lines.
+  {% endcomment %}
+  {% assign cal_is_portrait = false %}
   {% if trmnl.device.orientation == "portrait" %}
-    {% assign cal_full_w = 460 %}
-    {% assign cal_hv_w = 320 %}
-    {% assign cal_hh_w = 460 %}
-    {% assign cal_quad_w = 360 %}
+    {% assign cal_is_portrait = true %}
+  {% endif %}
+  {% if is_frame %}
+    {% assign cal_tier = "frame" %}
+  {% elsif trmnl.device.width >= 1400 %}
+    {% assign cal_tier = "x" %}
   {% else %}
-    {% assign cal_full_w = 720 %}
-    {% assign cal_hv_w = 440 %}
-    {% assign cal_hh_w = 540 %}
-    {% assign cal_quad_w = 560 %}
+    {% assign cal_tier = "og" %}
   {% endif %}
-  {% if trmnl.device.width >= 1400 %}
-    {% assign cal_full_w = cal_full_w | times: 2 %}
-    {% assign cal_hv_w = cal_hv_w | times: 2 %}
-    {% assign cal_hh_w = cal_hh_w | times: 2 %}
-    {% assign cal_quad_w = cal_quad_w | times: 2 %}
-  {% endif %}
-  {% if trmnl.device.orientation == "portrait" %}
-    {% assign calligraphy_url_full = cal_prefix | append: "width=" | append: cal_full_w | append: "&size=md" | append: cal_suffix %}
+
+  {% if cal_tier == "frame" %}
+    {% if cal_is_portrait %}
+      {% assign cal_full_w = 1440 %}
+      {% assign cal_hh_w = 1800 %}
+      {% assign cal_hv_w = 1040 %}
+      {% assign cal_quad_w = 1440 %}
+    {% else %}
+      {% assign cal_full_w = 2400 %}
+      {% assign cal_hh_w = 1800 %}
+      {% assign cal_hv_w = 1800 %}
+      {% assign cal_quad_w = 2200 %}
+    {% endif %}
+    {% assign cal_full_size = "3xl" %}
+    {% assign cal_hh_size = "2xl" %}
+    {% assign cal_hv_size = "2xl" %}
+    {% assign cal_quad_size = "2xl" %}
+  {% elsif cal_tier == "x" %}
+    {% if cal_is_portrait %}
+      {% assign cal_full_w = 1440 %}
+      {% assign cal_hh_w = 1800 %}
+      {% assign cal_hv_w = 1040 %}
+      {% assign cal_quad_w = 1440 %}
+    {% else %}
+      {% assign cal_full_w = 2200 %}
+      {% assign cal_hh_w = 1800 %}
+      {% assign cal_hv_w = 1800 %}
+      {% assign cal_quad_w = 2200 %}
+    {% endif %}
+    {% assign cal_full_size = "2xl" %}
+    {% assign cal_hh_size = "2xl" %}
+    {% assign cal_hv_size = "2xl" %}
+    {% assign cal_quad_size = "2xl" %}
   {% else %}
-    {% assign calligraphy_url_full = calligraphy_url %}
+    {% if cal_is_portrait %}
+      {% assign cal_full_w = 920 %}
+      {% assign cal_hh_w = 720 %}
+      {% assign cal_hv_w = 400 %}
+      {% assign cal_quad_w = 440 %}
+      {% assign cal_hh_size = "md" %}
+    {% else %}
+      {% assign cal_full_w = 1440 %}
+      {% assign cal_hh_w = 720 %}
+      {% assign cal_hv_w = 540 %}
+      {% assign cal_quad_w = 920 %}
+      {% assign cal_hh_size = "sm" %}
+    {% endif %}
+    {% assign cal_full_size = "lg" %}
+    {% assign cal_hv_size = "sm" %}
+    {% assign cal_quad_size = "sm" %}
   {% endif %}
-  {% assign calligraphy_url_hv = cal_prefix | append: "width=" | append: cal_hv_w | append: "&size=md" | append: cal_suffix %}
-  {% assign calligraphy_url_hh = cal_prefix | append: "width=" | append: cal_hh_w | append: "&size=sm" | append: cal_suffix %}
-  {% assign calligraphy_url_quad = cal_prefix | append: "width=" | append: cal_quad_w | append: "&size=sm" | append: cal_suffix %}
+
+  {% comment %}
+    Short one-line passages (e.g. Ash-Sharh 94:6) trim to a narrow SVG, so give them
+    a larger font-size preset to keep calligraphy legible and balanced in every slot.
+  {% endcomment %}
+  {% assign cal_is_short = false %}
+  {% if arabic_text.size <= 35 %}
+    {% assign cal_is_short = true %}
+    {% if cal_tier == "frame" %}
+      {% assign cal_full_size = "160" %}
+      {% assign cal_hh_size = "160" %}
+      {% assign cal_hv_size = "160" %}
+      {% assign cal_quad_size = "160" %}
+    {% else %}
+      {% assign cal_full_size = "3xl" %}
+      {% assign cal_hh_size = "3xl" %}
+      {% assign cal_hv_size = "3xl" %}
+      {% assign cal_quad_size = "3xl" %}
+    {% endif %}
+  {% endif %}
+
+  {% assign calligraphy_url_full = cal_prefix | append: "width=" | append: cal_full_w | append: "&size=" | append: cal_full_size | append: cal_suffix %}
+  {% assign calligraphy_url_hv = cal_prefix | append: "width=" | append: cal_hv_w | append: "&size=" | append: cal_hv_size | append: cal_suffix %}
+  {% assign calligraphy_url_hh = cal_prefix | append: "width=" | append: cal_hh_w | append: "&size=" | append: cal_hh_size | append: cal_suffix %}
+  {% assign calligraphy_url_quad = cal_prefix | append: "width=" | append: cal_quad_w | append: "&size=" | append: cal_quad_size | append: cal_suffix %}
 {% else %}
   {% assign calligraphy_url_full = calligraphy_url %}
   {% assign calligraphy_url_hv = calligraphy_url %}

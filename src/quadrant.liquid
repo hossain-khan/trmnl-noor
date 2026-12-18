@@ -16,10 +16,10 @@
   {% if content_ready %}
 
   {% assign quadrant_chars = arabic_len | plus: translation_len %}
-  <div class="content flex flex--col flex--center gap--xsmall text--center w--full w--max-full w--min-0" data-content-limiter="true">
+  <div class="content flex flex--col flex--center gap--xsmall text--center w--full w--max-full w--min-0">
     {% if translation_text == "" or quadrant_chars <= 380 %}
       {% if calligraphy_url_quad != "" %}
-      <img class="image image--adaptive w--auto w--max-full h--auto h--max-[40cqh] object--contain mx--auto" src="{{ calligraphy_url_quad }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+      <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[50cqh]{% else %}h--max-[40cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_quad }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
       {% elsif arabic_text != "" %}
       <span dir="rtl" lang="ar" class="{% if is_frame %}{% if quadrant_chars > 240 %}title title--base{% else %}title title--xlarge{% endif %}{% else %}{% if quadrant_chars > 180 %}label label--base lg:label--large{% else %}title title--small lg:title--base{% endif %}{% endif %} text--center w--max-full w--min-0">
         {{ arabic_text }}
@@ -40,7 +40,15 @@
 </div>
 
 {% if content_ready and ref_text != "" %}
-  {% assign quadrant_title = ref_text %}
+  {% if ref_text.size > 20 and ref_text contains "•" %}
+    {% assign q_parts = ref_text | split: "•" %}
+    {% assign q_num = q_parts.last | strip %}
+    {% assign q_src_words = q_parts.first | strip | split: " " %}
+    {% assign q_src_last = q_src_words.last %}
+    {% assign quadrant_title = q_src_last | append: " • " | append: q_num %}
+  {% else %}
+    {% assign quadrant_title = ref_text %}
+  {% endif %}
 {% else %}
   {% assign quadrant_title = resolved_title %}
 {% endif %}
