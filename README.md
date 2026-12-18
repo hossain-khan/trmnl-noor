@@ -20,7 +20,7 @@
 | :---: | :---: |
 | ![Half Horizontal View](assets/demo/preview-half-horizontal.png) | ![Quadrant View](assets/demo/preview-quadrant.png) |
 
-See the complete cross-device visual test matrix (9 scenarios × 4 devices × 2 orientations × 4 views = **288 renderings**) in [`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md) and the interactive audit report in [`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html).
+See the complete cross-device visual test matrix (10 scenarios × 4 devices × 2 orientations × 4 views = **320 renderings**) in [`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md) and the interactive audit report in [`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html).
 
 ---
 
@@ -80,13 +80,13 @@ npm run serve
 # Static linter (36 official TRMNL checks)
 npm run lint
 
-# Headless Firefox RSpec suite (377 examples across OG, BWRY, X, Kindle, Frame)
+# Headless Firefox RSpec suite (409 examples across OG, BWRY, X, Kindle, Frame)
 npm test
 
 # Build local PNG previews into _build/
 npm run build
 
-# Regenerate visual gallery & validate 288-render layout audit
+# Regenerate visual gallery & validate 320-render layout audit
 npm run layout:report
 npm run layout:sheets
 npm run layout:audit
@@ -116,7 +116,7 @@ trmnl-noor/
 ├── tests/
 │   ├── plugin_spec.rb            # RSpec publishable recipe & 6-scenario variation tests
 │   ├── LAYOUT_TESTS.md           # Generated screenshot gallery
-│   └── images/                   # 288 rendered scenario PNGs
+│   └── images/                   # 320 rendered scenario PNGs
 └── docs/layout-audit/            # Visual audit JSON & generated HTML report
 ```
 

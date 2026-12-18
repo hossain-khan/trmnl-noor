@@ -299,6 +299,15 @@ RSpec.describe 'Noor: Quran & Hadith' do
         fields: { 'translation' => 'ur.jalandhry', 'frame_style' => 'geometric_band' },
         expected_text: 'Al-Baqarah',
         tail_text: 'جو اس نے کمایا۔'
+      },
+      {
+        id: 'dark_mode',
+        label: 'Dark mode (inverted palette)',
+        payload: {},
+        fields: {},
+        dark_mode: true,
+        expected_text: 'Al-Baqarah',
+        tail_text: 'within its capacity.'
       }
     ]
 
@@ -319,6 +328,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
                   custom_fields: custom_fields.merge(scenario[:fields])
                 }
                 render_opts[:palette] = 'color-6a' if device == 'frame'
+                render_opts[:dark_mode] = true if scenario[:dark_mode]
                 screen = trmnl.render(**render_opts)
                 normalized_text = screen.text.gsub(/\s+/, ' ')
                 expect(normalized_text).to include(scenario[:expected_text])
@@ -326,7 +336,10 @@ RSpec.describe 'Noor: Quran & Hadith' do
                 if view == 'full' && scenario[:full_tail_text]
                   expect(normalized_text).to include(scenario[:full_tail_text])
                 end
-                if scenario[:payload]['arabic_image_url'] &&
+                has_calligraphy = scenario[:payload]['has_data'] != false &&
+                  (scenario[:payload].key?('arabic_image_url') ?
+                    scenario[:payload]['arabic_image_url'] : sample_data['arabic_image_url'])
+                if has_calligraphy &&
                    !(view == 'quadrant' && %w[hadith long_text].include?(scenario[:id]))
                   cal_img = screen.evaluate(<<~JS)
                     (() => {
