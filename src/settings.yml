@@ -20,7 +20,8 @@ custom_fields:
   category: life
   description: Daily Quran Ayah and Sahih Hadith with Arabic script, 7 translation languages, optional transliteration, selectable 1-bit Islamic geometric frames, and a QR link to Quran.com or Sunnah.com. Recommended refresh interval is 6 or 12 hours for local-midnight daily rotation.
   github_url: https://github.com/hossain-khan/trmnl-noor
-  learn_more_url: https://github.com/hossain-khan/trmnl-noor#readme
+  learn_more_url: https://hossain-khan.github.io/trmnl-noor/
+  email_address: trmnl@hossain.dev
 - keyname: content_type
   field_type: select
   name: Content Mode
