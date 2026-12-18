@@ -66,10 +66,10 @@ custom_fields:
   name: Geometric Frame Style
   description: Choose the 1-bit Islamic geometric ornament framing the display
   options:
-  - Andalusian Medallion: andalusian
-  - Mihrab Arch: arch
-  - Geometric Band: geometric_band
-  - Minimal Rule: minimal
+  - Andalusian Rub el Hizb: andalusian
+  - Mihrab & Fanoos Lantern: arch
+  - Square Kufic Fretwork: geometric_band
+  - Manuscript Cartouche: minimal
   default: andalusian
   optional: true
 - keyname: selection_mode
