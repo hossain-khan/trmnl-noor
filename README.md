@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.svg" alt="Noor: Quran & Hadith icon" width="96" height="96">
+  <img src="assets/icon.png" alt="Noor: Quran & Hadith icon" width="96" height="96">
 </p>
 
 <h1 align="center">Noor: Quran &amp; Hadith</h1>
