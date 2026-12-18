@@ -2,8 +2,8 @@
   "schema_version": 1,
   "title": "Noor: Quran & Hadith — Layout Render Audit",
   "subtitle": "10 variations × 4 devices × 2 orientations × 4 views = 320 renderings (Editorial Study layout variant)",
-  "updated_at": "2026-12-17",
-  "audited_commit": "73d0ab0",
+  "updated_at": "2026-12-18",
+  "audited_commit": "6accdbd",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
