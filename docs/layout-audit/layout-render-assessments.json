@@ -2,8 +2,8 @@
   "schema_version": 1,
   "title": "Noor: Quran & Hadith — Layout Render Audit",
   "subtitle": "10 variations × 4 devices × 2 orientations × 4 views = 320 renderings (production HTTPS calligraphy SVG path)",
-  "updated_at": "2026-12-17",
-  "audited_commit": "e903fcc",
+  "updated_at": "2026-12-28",
+  "audited_commit": "45d33dc",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
