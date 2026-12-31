@@ -35,6 +35,7 @@ const BASE_STYLES = `
     line-height: 1.06;
     margin: .5rem 0 1.1rem;
     letter-spacing: -.035em;
+    text-wrap: balance;
   }
   h2 {
     font-size: 1.45rem;
@@ -164,6 +165,56 @@ const BASE_STYLES = `
     gap: .75rem;
     padding: .5rem .25rem;
     flex: 1;
+  }
+  .eink-calligraphy {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 6.5rem;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .eink-badge {
+    display: inline-block;
+    padding: .1rem .45rem;
+    border-radius: 3px;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .eink-frame-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+  }
+  .script-sample {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.1rem;
+    padding: .35rem .5rem;
+    background: var(--paper);
+    border-radius: 4px;
+    margin-bottom: .25rem;
+  }
+  .script-sample img {
+    display: block;
+    max-width: 100%;
+    max-height: 2.6rem;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .eink-qr-svg {
+    width: 2.6rem;
+    height: 2.6rem;
+    display: block;
+    color: var(--ink);
   }
   .eink-arabic {
     font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", Georgia, serif;
@@ -469,6 +520,10 @@ const BASE_STYLES = `
     }
     .eink-bezel {
       box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+    }
+    .eink-calligraphy,
+    .script-sample img {
+      filter: invert(1);
     }
   }
   @media (max-width: 52rem) {
