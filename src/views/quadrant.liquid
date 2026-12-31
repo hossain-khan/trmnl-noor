@@ -2,9 +2,9 @@
   {% if content_ready %}
 
   <div class="content flex flex--col flex--center gap--xsmall text--center w--full w--max-full w--min-0">
-    {% if translation_text == "" or quadrant_chars <= 380 %}
+    {% if translation_text == "" or (is_frame and quadrant_chars <= 380) or (arabic_len <= 70 and quadrant_chars <= 220) %}
       {% if calligraphy_url_quad != "" %}
-      <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[50cqh]{% else %}h--max-[40cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_quad }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
+      <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[54cqh]{% else %}h--max-[44cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_quad }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
       {% elsif arabic_text != "" %}
       <span dir="rtl" lang="ar" class="{% if is_frame %}{% if quadrant_chars > 240 %}title title--base{% else %}title title--xlarge{% endif %}{% else %}{% if quadrant_chars > 180 %}label label--base lg:label--large{% else %}title title--small lg:title--base{% endif %}{% endif %} text--center w--max-full w--min-0">
         {{ arabic_text }}
@@ -13,7 +13,7 @@
     {% endif %}
 
     {% if translation_text != "" %}
-    <span class="{% if is_frame %}{% if quadrant_chars > 240 %}description description--base{% else %}description description--large{% endif %}{% else %}{% if quadrant_chars > 160 %}label label--small lg:label--base{% else %}description description--base lg:description--large{% endif %}{% endif %} text--center w--max-full w--min-0">
+    <span class="{% if is_frame %}{% if quadrant_chars > 240 %}description description--large{% else %}description description--xlarge{% endif %}{% else %}{% if translation_len > 140 %}label label--small lg:label--base{% elsif translation_len > 75 %}description description--base lg:description--large{% else %}description description--large lg:description--xlarge{% endif %}{% endif %} text--center w--max-full w--min-0">
       {{ translation_text }}
     </span>
     {% endif %}

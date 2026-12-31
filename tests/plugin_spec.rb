@@ -125,13 +125,17 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'full_mode_badge' => 'DAILY HADITH',
           'frame_style' => 'geometric_band',
           'grade_text' => 'SAHIH',
-          'ref_text' => 'Sahih al-Bukhari • 1',
-          'ar_ref_text' => 'صحيح البخاري • ١',
-          'quadrant_title' => 'al-Bukhari • 1',
-          'link_url' => 'https://sunnah.com/bukhari:1',
-          'translation_text' => 'Actions are judged by intentions, and every person will get what they intended.'
+          'ref_text' => '40 Hadith Nawawi • 33',
+          'ar_ref_text' => 'الأربعون النووية • ٣٣',
+          'quadrant_title' => 'Nawawi • 33',
+          'link_url' => 'https://sunnah.com/nawawi40:33',
+          'calligraphy_url_full' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=lg&format=svg',
+          'calligraphy_url_hh' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=sm&format=svg',
+          'calligraphy_url_hv' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=540&size=sm&format=svg',
+          'calligraphy_url_quad' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=440&size=sm&format=svg',
+          'translation_text' => 'If people were given according to their claims, some would claim the wealth and blood of others; the burden of proof is on the claimant.'
         },
-        expected_text: 'Actions are judged by intentions'
+        expected_text: 'burden of proof'
       },
       {
         id: 'arabic_only',

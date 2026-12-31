@@ -13,13 +13,13 @@
     {% endif %}
 
     {% if show_transliteration and entry_type == "quran" and translit_text != "" %}
-    <span class="label {% if is_frame %}{% if total_chars > 650 %}label--base{% else %}label--large{% endif %}{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center w--max-full w--min-0">
+    <span class="label {% if is_frame %}{% if total_chars > 650 %}label--large{% else %}label--xlarge{% endif %}{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black text--center w--max-full w--min-0">
       {{ translit_text }}
     </span>
     {% endif %}
 
     {% if translation_text != "" %}
-    <span class="{% if is_frame %}{% if total_chars > 650 %}description description--large{% elsif total_chars > 300 %}description description--xlarge{% else %}description description--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}label label--small lg:label--large{% elsif total_chars > 420 %}label label--base lg:label--xlarge{% elsif total_chars > 200 %}description description--base lg:description--large{% else %}description description--base md:description--large lg:description--xlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
+    <span class="{% if is_frame %}{% if total_chars > 650 %}description description--xlarge{% else %}description description--xxlarge{% endif %}{% else %}{% if total_chars > 750 %}label label--small lg:label--large{% elsif total_chars > 420 %}label label--base lg:label--xlarge{% elsif total_chars > 200 %}description description--base lg:description--large{% else %}description description--base md:description--large lg:description--xlarge{% endif %}{% endif %} w--full w--max-full w--min-0">
       {{ translation_text }}
     </span>
     {% endif %}
@@ -30,12 +30,12 @@
   <div class="flex flex--row flex--center-y gap--medium w--full w--max-full w--min-0 pb--1 lg:pb--2">
     <div class="flex flex--col flex--left gap--xsmall stretch w--min-0 text--left">
       {% if ref_text != "" %}
-      <span class="title {% if is_frame %}title--xlarge{% else %}title--small lg:title--base{% endif %} w--full w--min-0">
+      <span class="title {% if is_frame %}title--xxlarge{% else %}title--small lg:title--base{% endif %} w--full w--min-0">
         {{ ref_text }}
       </span>
       {% endif %}
       {% if ar_ref_text != "" %}
-      <span dir="rtl" lang="ar" class="label {% if is_frame %}label--large{% else %}label--base lg:label--large{% endif %} label--gray 1bit:text--black">
+      <span dir="rtl" lang="ar" class="label {% if is_frame %}label--xlarge{% else %}label--base lg:label--large{% endif %} label--gray 1bit:text--black">
         {{ ar_ref_text }}
       </span>
       {% endif %}
@@ -44,13 +44,13 @@
     {% if show_qr and link_url != "" %}
     <div class="flex flex--row flex--center-y gap--xsmall">
       <div class="flex flex--col flex--right text--right portrait:hidden">
-        <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black">
+        <span class="label {% if is_frame %}label--xlarge{% else %}label--small lg:label--base{% endif %} label--gray 1bit:text--black">
           {% if entry_type == "hadith" %}Read on Sunnah.com{% else %}Listen &amp; Tafsir{% endif %}
         </span>
       </div>
       <div class="bg--white p--1 rounded--small">
         {% if is_frame %}
-          {{ link_url | qr_code: 4, "l" }}
+          {{ link_url | qr_code: 5, "l" }}
         {% else %}
           {{ link_url | qr_code: 2, "l" }}
         {% endif %}
