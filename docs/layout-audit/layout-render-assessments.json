@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "title": "Noor: Quran & Hadith (3P Plugin) — Layout Render Audit",
-  "subtitle": "6 variations × 4 devices × 2 orientations × 4 views = 192 renderings (TRMNL 3P /markup contract)",
+  "subtitle": "6 variations × 4 devices × 2 orientations × 4 views = 192 renderings (adaptive production HTTPS calligraphy SVGs)",
   "updated_at": "2026-12-30",
-  "audited_commit": "1ce2f08",
+  "audited_commit": "0d75cb5",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {

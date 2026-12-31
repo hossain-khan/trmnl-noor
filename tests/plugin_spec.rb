@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'json'
+require 'uri'
 
 # Visual & headless-browser tests for Noor: Quran & Hadith (TRMNL Third Party plugin).
 # Run with: ./bin/trmnlp test --report report
@@ -23,7 +24,61 @@ RSpec.describe 'Noor: Quran & Hadith' do
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" width="400" height="80"><rect x="20" y="20" width="360" height="40" fill="#000000"/></svg>'
   end
 
-  def markup_mocks(overrides = {}, device: 'og_png')
+  # Mirrors src/core/data.ts `buildCalligraphyUrls()` so visual audits request
+  # the exact adaptive SVG width/size presets that production sends to the API.
+  def build_calligraphy_urls(raw_url, arabic_text, device: 'og_png', orientation: 'landscape')
+    trimmed = raw_url.to_s.strip
+    return { full: trimmed, hh: trimmed, hv: trimmed, quad: trimmed } if trimmed.empty? || !trimmed.include?('width=')
+
+    tier = case device
+           when 'frame' then 'frame'
+           when 'v2' then 'x'
+           else 'og'
+           end
+    portrait = orientation.to_s.downcase == 'portrait'
+
+    if tier == 'frame'
+      full_w, hh_w, hv_w, quad_w = portrait ? [1440, 1800, 1040, 1440] : [2400, 1800, 1800, 2200]
+      full_s = '3xl'
+      hh_s = hv_s = quad_s = '2xl'
+    elsif tier == 'x'
+      full_w, hh_w, hv_w, quad_w = portrait ? [1440, 1800, 1040, 1440] : [2200, 1800, 1800, 2200]
+      full_s = hh_s = hv_s = quad_s = '2xl'
+    else
+      if portrait
+        full_w, hh_w, hv_w, quad_w = [920, 720, 400, 440]
+        hh_s = 'md'
+      else
+        full_w, hh_w, hv_w, quad_w = [1440, 720, 540, 920]
+        hh_s = 'sm'
+      end
+      full_s = 'lg'
+      hv_s = quad_s = 'sm'
+    end
+
+    if arabic_text.to_s.length <= 35
+      short_s = tier == 'frame' ? '160' : '3xl'
+      full_s = hh_s = hv_s = quad_s = short_s
+    end
+
+    rewrite = lambda do |w, size|
+      uri = URI.parse(trimmed)
+      params = URI.decode_www_form(uri.query.to_s).to_h
+      params['width'] = w.to_s
+      params['size'] = size
+      uri.query = URI.encode_www_form(params)
+      uri.to_s
+    end
+
+    {
+      full: rewrite.call(full_w, full_s),
+      hh: rewrite.call(hh_w, hh_s),
+      hv: rewrite.call(hv_w, hv_s),
+      quad: rewrite.call(quad_w, quad_s)
+    }
+  end
+
+  def markup_mocks(overrides = {}, device: 'og_png', orientation: 'landscape')
     is_frame = device == 'frame'
     arabic_text = overrides.key?('arabic_text') ? overrides['arabic_text'].to_s : sample_data['arabic'].to_s
     translation_text = overrides.key?('translation_text') ? overrides['translation_text'].to_s : sample_data['translation'].to_s
@@ -32,6 +87,9 @@ RSpec.describe 'Noor: Quran & Hadith' do
     arabic_len = arabic_text.length
     translation_len = translation_text.length
     translit_len = show_translit ? translit_text.length : 0
+
+    base_svg_url = overrides['base_calligraphy_url'] || sample_data['arabic_image_url'].to_s
+    cal = build_calligraphy_urls(base_svg_url, arabic_text, device:, orientation:)
 
     vars = {
       'content_ready' => true,
@@ -43,10 +101,10 @@ RSpec.describe 'Noor: Quran & Hadith' do
       'ar_ref_text' => sample_data['arabic_reference'].to_s,
       'grade_text' => '',
       'link_url' => sample_data['source_url'].to_s,
-      'calligraphy_url_full' => sample_data['arabic_image_url'].to_s,
-      'calligraphy_url_hh' => sample_data['arabic_image_url'].to_s,
-      'calligraphy_url_hv' => sample_data['arabic_image_url'].to_s,
-      'calligraphy_url_quad' => sample_data['arabic_image_url'].to_s,
+      'calligraphy_url_full' => cal[:full],
+      'calligraphy_url_hh' => cal[:hh],
+      'calligraphy_url_hv' => cal[:hv],
+      'calligraphy_url_quad' => cal[:quad],
       'frame_style' => 'andalusian',
       'show_transliteration' => show_translit,
       'show_qr' => true,
@@ -129,10 +187,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'ar_ref_text' => 'الأربعون النووية • ٣٣',
           'quadrant_title' => 'Nawawi • 33',
           'link_url' => 'https://sunnah.com/nawawi40:33',
-          'calligraphy_url_full' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=lg&format=svg',
-          'calligraphy_url_hh' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=sm&format=svg',
-          'calligraphy_url_hv' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=540&size=sm&format=svg',
-          'calligraphy_url_quad' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=440&size=sm&format=svg',
+          'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=lg&format=svg',
           'translation_text' => 'If people were given according to their claims, some would claim the wealth and blood of others; the burden of proof is on the claimant.'
         },
         expected_text: 'burden of proof'
@@ -175,7 +230,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
                   view:,
                   device:,
                   orientation:,
-                  mocks: markup_mocks(scenario[:payload], device:)
+                  mocks: markup_mocks(scenario[:payload], device:, orientation:)
                 }
                 render_opts[:palette] = 'color-6a' if device == 'frame'
                 render_opts[:dark_mode] = true if scenario[:dark_mode]
