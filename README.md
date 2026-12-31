@@ -82,6 +82,18 @@ npm run layout:audit
 
 ---
 
+## Sources & Attribution
+
+Noor builds on open, community-maintained Islamic APIs, typefaces, and rendering libraries:
+
+- **Quran Text & Translations:** [AlQuran Cloud API](https://alquran.cloud/api) (primary) and [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api) via jsDelivr CDN (failover, including *The Clear Quran* and transliteration).
+- **Hadith Collections:** [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) via jsDelivr CDN & GitHub (*40 Hadith Nawawi*, *Sahih al-Bukhari*, *Sahih Muslim*).
+- **Reading & Tafsir Links:** [Quran.com](https://quran.com) and [Sunnah.com](https://sunnah.com) (QR code destinations).
+- **Arabic Typefaces:** [Amiri](https://github.com/aliftype/amiri) (Uthmani script, SIL Open Font License 1.1) and [Noto Naskh Arabic](https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic) (IndoPak script, SIL Open Font License 1.1).
+- **Rendering & Tooling:** [HarfBuzz](https://harfbuzz.github.io/) via [`harfbuzzjs`](https://github.com/harfbuzz/harfbuzzjs) (server-side Arabic shaping to 1-bit SVG) and [`qrcode-generator`](https://github.com/kazuhikoarase/qrcode-generator) (1-bit SVG QR codes).
+
+---
+
 ## License
 
 MIT © [Hossain Khan](LICENSE)

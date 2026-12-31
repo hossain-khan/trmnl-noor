@@ -619,6 +619,31 @@ export function renderDocsPage({
           <em>Random on Every Refresh</em>, any interval works.
         </p>
       </section>
+
+      <section class="card">
+        <h2>Sources &amp; Attribution</h2>
+        <p>
+          Quran verses are sourced from{" "}
+          <a href="https://alquran.cloud/api" target="_blank" rel="noopener noreferrer">AlQuran Cloud</a>{" "}
+          with failover to{" "}
+          <a href="https://github.com/fawazahmed0/quran-api" target="_blank" rel="noopener noreferrer">fawazahmed0/quran-api</a>;
+          Hadith collections are sourced from{" "}
+          <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener noreferrer">fawazahmed0/hadith-api</a>.
+          QR codes link to{" "}
+          <a href="https://quran.com" target="_blank" rel="noopener noreferrer">Quran.com</a> and{" "}
+          <a href="https://sunnah.com" target="_blank" rel="noopener noreferrer">Sunnah.com</a>.
+        </p>
+        <p>
+          Arabic calligraphy is shaped with{" "}
+          <a href="https://github.com/harfbuzz/harfbuzzjs" target="_blank" rel="noopener noreferrer">HarfBuzz</a>{" "}
+          using{" "}
+          <a href="https://github.com/aliftype/amiri" target="_blank" rel="noopener noreferrer">Amiri</a>{" "}
+          and{" "}
+          <a href="https://fonts.google.com/noto/specimen/Noto+Naskh+Arabic" target="_blank" rel="noopener noreferrer">Noto Naskh Arabic</a>{" "}
+          (SIL Open Font License 1.1). QR SVGs are generated with{" "}
+          <a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener noreferrer">qrcode-generator</a>.
+        </p>
+      </section>
     </Layout>
   );
 }
