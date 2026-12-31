@@ -57,17 +57,17 @@ export const VERSE_LENGTHS: ReadonlyArray<{ id: VerseLength; label: string; desc
 export const SAMPLE_PREVIEW_PAYLOAD: NoorDailyPayload = {
   has_data: true,
   type: "quran",
-  arabic: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+  arabic: "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
   arabic_image_url:
-    "https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg",
-  translation: "Allah does not charge a soul except with that within its capacity.",
-  transliteration: "La yukallifullahu nafsan illa wus'aha",
-  reference: "Al-Baqarah • 2:286",
-  arabic_reference: "سورة البقرة • ٢٨٦",
+    "https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A153&script=uthmani&width=720&size=lg&format=svg",
+  translation: "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.",
+  transliteration: "Yaaa ayyuhal laazeena aamanus ta'eenoo bissabri was Salaah; innal laaha ma'as-saabireen",
+  reference: "Al-Baqarah • 2:153",
+  arabic_reference: "سورة البقرة • ١٥٣",
   grade: null,
-  source_url: "https://quran.com/2/286",
+  source_url: "https://quran.com/2/153",
   provider_used: "alquran.cloud",
-  date: "2026-12-17",
+  date: "2026-12-30",
 };
 
 const DAILY_CACHE_TTL_SECONDS = 3 * 60 * 60; // 3 hours

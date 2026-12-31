@@ -4,8 +4,9 @@ require 'json'
 require 'uri'
 
 # Visual & headless-browser tests for Noor: Quran & Hadith (TRMNL Third Party plugin).
+# Every variation uses real, 1:1 matching Arabic text, calligraphy SVG URLs,
+# translations, and transliterations across all size tiers (small, medium, large).
 # Run with: ./bin/trmnlp test --report report
-# Docs: https://github.com/usetrmnl/trmnlp#third-party-plugins
 RSpec.describe 'Noor: Quran & Hadith' do
   MARKUP_URL = 'http://localhost:8787/markup'
 
@@ -117,7 +118,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
       'mode_badge' => 'QURAN',
       'full_mode_badge' => 'DAILY AYAH',
       'resolved_title' => 'Noor: Quran & Hadith',
-      'resolved_instance' => 'Dec 17, 2026',
+      'resolved_instance' => 'Dec 30, 2026',
       'hh_instance' => sample_data['arabic_reference'].to_s,
       'hv_instance_class' => 'portrait:hidden lg:portrait:block',
       'quadrant_title' => sample_data['reference'].to_s
@@ -163,40 +164,87 @@ RSpec.describe 'Noor: Quran & Hadith' do
   context 'data variation scenarios' do
     scenarios = [
       {
-        id: 'default',
-        label: 'Quran Ayah (Andalusian Rub el Hizb, QR ON)',
+        id: 'small',
+        label: 'Small Quran Ayah + Short Translation (Ash-Sharh 94:6)',
+        payload: {
+          'frame_style' => 'minimal',
+          'arabic_text' => 'إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا',
+          'translation_text' => 'Indeed, with hardship [will be] ease.',
+          'translit_text' => "Inna ma'al 'usri yusra",
+          'ref_text' => 'Ash-Sharh • 94:6',
+          'ar_ref_text' => 'سورة الشرح • ٦',
+          'quadrant_title' => 'Ash-Sharh • 94:6',
+          'hh_instance' => 'سورة الشرح • ٦',
+          'link_url' => 'https://quran.com/94/6',
+          'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=94%3A6&script=uthmani&width=720&size=lg&format=svg'
+        },
+        expected_text: 'Indeed, with hardship'
+      },
+      {
+        id: 'medium',
+        label: 'Medium Quran Ayah + Medium Translation (Al-Baqarah 2:153)',
         payload: { 'frame_style' => 'andalusian' },
+        expected_text: 'seek help through patience'
+      },
+      {
+        id: 'large',
+        label: 'Large Quran Ayah + Full Translation (Al-Baqarah 2:286)',
+        payload: {
+          'frame_style' => 'andalusian',
+          'arabic_text' => 'لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ',
+          'translation_text' => 'Allah does not charge a soul except [with that within] its capacity. It will have [the consequence of] what [good] it has gained, and it will bear [the consequence of] what [evil] it has earned. "Our Lord, do not impose blame upon us if we have forgotten or erred. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector, so give us victory over the disbelieving people."',
+          'translit_text' => "Laa yukalliful-laahu nafsan illaa wus'ahaa; lahaa maa kasabat wa 'alaihaa maktasabat; Rabbanaa la tu'aakhiznaa in naseenaaa aw akhtaanaa; Rabbanaa wa laa tahmil-'alainaaa isran kamaa hamaltahoo 'alal-lazeena min qablinaa; Rabbanaa wa laa tuhammilnaa maa laa taaqata lanaa bih wa'fu 'annaa waghfir lanaa warhamnaa; Anta mawlaanaa fansurnaa 'alal qawmil kaafireen",
+          'ref_text' => 'Al-Baqarah • 2:286',
+          'ar_ref_text' => 'سورة البقرة • ٢٨٦',
+          'quadrant_title' => 'Al-Baqarah • 2:286',
+          'hh_instance' => 'سورة البقرة • ٢٨٦',
+          'link_url' => 'https://quran.com/2/286',
+          'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg'
+        },
         expected_text: 'Allah does not charge'
       },
       {
         id: 'transliteration',
-        label: 'Quran Ayah + Transliteration (Mihrab & Fanoos Lantern)',
+        label: 'Medium Quran Ayah + Transliteration (Mihrab & Fanoos Lantern)',
         payload: { 'frame_style' => 'arch', 'show_transliteration' => true },
-        expected_text: 'La yukallifullahu'
+        expected_text: 'Yaaa ayyuhal laazeena'
       },
       {
         id: 'hadith',
-        label: 'Sahih Hadith + Grade Badge (Square Kufic Fretwork)',
+        label: 'Full Hadith + Translation (40 Hadith Nawawi 33, Square Kufic)',
         payload: {
           'entry_type' => 'hadith',
           'mode_badge' => 'HADITH',
           'full_mode_badge' => 'DAILY HADITH',
           'frame_style' => 'geometric_band',
-          'grade_text' => 'SAHIH',
+          'grade_text' => 'HASAN',
           'ref_text' => '40 Hadith Nawawi • 33',
           'ar_ref_text' => 'الأربعون النووية • ٣٣',
           'quadrant_title' => 'Nawawi • 33',
+          'hh_instance' => 'الأربعون النووية • ٣٣',
           'link_url' => 'https://sunnah.com/nawawi40:33',
+          'arabic_text' => 'عَنْ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ صلى الله عليه و سلم قَالَ: "لَوْ يُعْطَى النَّاسُ بِدَعْوَاهُمْ لَادَّعَى رِجَالٌ أَمْوَالَ قَوْمٍ وَدِمَاءَهُمْ، لَكِنَّ الْبَيِّنَةَ عَلَى الْمُدَّعِي، وَالْيَمِينَ عَلَى مَنْ أَنْكَرَ" . حَدِيثٌ حَسَنٌ، رَوَاهُ الْبَيْهَقِيّ [في"السنن" 10/252]، وَغَيْرُهُ هَكَذَا، وَبَعْضُهُ فِي "الصَّحِيحَيْنِ',
           'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=lg&format=svg',
-          'translation_text' => 'If people were given according to their claims, some would claim the wealth and blood of others; the burden of proof is on the claimant.'
+          'translation_text' => 'On the authority of Ibn Abbas (may Allah be pleased with him), that the Messenger of Allah (peace and blessings of Allah be upon him) said: Were people to be given everything that they claimed, men would [unjustly] claim the wealth and lives of [other] people. But, the onus of proof is upon the claimant, and the taking of an oath is upon him who denies. A hasan hadeeth narrated by al-Baihaqee and others in this form, and part of it is in the two Saheehs'
         },
-        expected_text: 'burden of proof'
+        expected_text: 'onus of proof'
       },
       {
         id: 'arabic_only',
-        label: 'Arabic Only (Manuscript Cartouche)',
-        payload: { 'frame_style' => 'minimal', 'translation_text' => '', 'translation_len' => 0 },
-        expected_text: 'Al-Baqarah'
+        label: 'Arabic Only Short Ayah (Ad-Dhuhaa 93:3, Manuscript Cartouche)',
+        payload: {
+          'frame_style' => 'minimal',
+          'arabic_text' => 'مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ',
+          'translation_text' => '',
+          'translation_len' => 0,
+          'ref_text' => 'Ad-Dhuhaa • 93:3',
+          'ar_ref_text' => 'سُورَةُ الضُّحَىٰ • ٣',
+          'quadrant_title' => 'Ad-Dhuhaa • 93:3',
+          'hh_instance' => 'سُورَةُ الضُّحَىٰ • ٣',
+          'link_url' => 'https://quran.com/93/3',
+          'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=93%3A3&script=uthmani&width=740&size=lg&format=svg'
+        },
+        expected_text: 'Ad-Dhuhaa'
       },
       {
         id: 'empty',
@@ -211,10 +259,10 @@ RSpec.describe 'Noor: Quran & Hadith' do
       },
       {
         id: 'dark_mode',
-        label: 'Dark Mode (Inverted Palette)',
+        label: 'Dark Mode (Medium Quran Ayah, Inverted Palette)',
         payload: { 'frame_style' => 'andalusian' },
         dark_mode: true,
-        expected_text: 'Allah does not charge'
+        expected_text: 'seek help through patience'
       }
     ]
 
@@ -236,7 +284,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
                 render_opts[:dark_mode] = true if scenario[:dark_mode]
                 screen = trmnl.render(**render_opts)
                 expected = if scenario[:id] == 'transliteration' && view == 'quadrant'
-                             'Allah does not charge'
+                             'seek help through patience'
                            else
                              scenario[:expected_text]
                            end
