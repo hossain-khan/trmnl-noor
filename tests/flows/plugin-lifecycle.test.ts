@@ -187,6 +187,16 @@ describe("TRMNL 3P plugin lifecycle", () => {
     expect(calRes.headers.get("content-type")).toContain("image/svg+xml");
     expect(await calRes.text()).toContain("<path");
 
+    // 6c. GET /api/daily returns CORS-enabled public JSON with same-origin calligraphy URL
+    const dailyRes = await app.request(
+      "https://noor.example/api/daily?content_type=quran&script=uthmani&translation=en.sahih&selection_mode=curated",
+    );
+    expect(dailyRes.status).toBe(200);
+    expect(dailyRes.headers.get("access-control-allow-origin")).toBe("*");
+    const dailyJson = (await dailyRes.json()) as { has_data: boolean; arabic_image_url: string };
+    expect(dailyJson.has_data).toBe(true);
+    expect(dailyJson.arabic_image_url).toMatch(/^https:\/\/noor\.example\/api\/calligraphy\?/);
+
     // 7. Uninstall webhook
     const uninstallRes = await app.request("https://noor.example/webhook/uninstalled", {
       method: "POST",

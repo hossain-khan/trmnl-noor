@@ -102,6 +102,7 @@ trmnl-noor/
 | `/docs` | `GET` | Public | User-facing Setup Guide (Knowledge Base URL registered in TRMNL) |
 | `/support` | `GET` | Public | Troubleshooting & contact page |
 | `/health` | `GET` | Public | Health check (`{"ok":true}`) |
+| `/api/daily` | `GET` | Public (CORS `*`) | Read-only daily/random scripture JSON for the GitHub Pages interactive studio |
 | `/api/calligraphy` | `GET` | Public (allowlisted) | HarfBuzz-shaped 1-bit SVG Arabic calligraphy (30d immutable edge cache) |
 | `/install` | `GET` | TRMNL OAuth `code` | Exchanges `code` for `access_token`, stores record, redirects to callback URL |
 | `/webhook/installed` | `POST` | Bearer `access_token` | Binds `user.uuid`, `plugin_setting_id`, and timezone to the installation |

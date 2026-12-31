@@ -1,26 +1,28 @@
 (() => {
   'use strict';
 
-  const API_BASE = 'https://api.trmnl.us/noor/v1';
-  const ALLOWED_ORIGIN = 'https://api.trmnl.us';
+  const API_BASE = 'https://noor.trmnl.us/api';
+  const ALLOWED_ORIGIN = 'https://noor.trmnl.us';
 
   const FALLBACK_ENTRY = {
     has_data: true,
     type: 'quran',
-    arabic: 'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+    arabic: 'يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ',
     arabic_image_url:
-      'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg',
-    translation: 'Allah does not charge a soul except with that within its capacity.',
-    transliteration: "La yukallifullahu nafsan illa wus'aha",
-    reference: 'Al-Baqarah • 2:286',
-    arabic_reference: 'سورة البقرة • ٢٨٦',
+      'https://noor.trmnl.us/api/calligraphy?type=quran&ref=2%3A153&script=uthmani&width=720&size=lg&format=svg',
+    translation: 'O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.',
+    transliteration: "Yaaa ayyuhal laazeena aamanus ta'eenoo bissabri was Salaah; innal laaha ma'as-saabireen",
+    reference: 'Al-Baqarah • 2:153',
+    arabic_reference: 'سورة البقرة • ١٥٣',
     grade: null,
-    length_tier: 'short',
-    source_url: 'https://quran.com/2/286',
-    qr_image_url: 'https://api.trmnl.us/noor/v1/qr?url=https%3A%2F%2Fquran.com%2F2%2F286',
+    length_tier: 'medium',
+    source_url: 'https://quran.com/2/153',
     provider_used: 'fallback',
     date: new Date().toISOString().slice(0, 10)
   };
+
+  const QR_PLACEHOLDER_DATA_URI =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29' fill='%23000'%3E%3Cpath d='M0 0h9v9H0zm2 2v5h5V2zm2 2h1v1H4zM20 0h9v9h-9zm2 2v5h5V2zm2 2h1v1h-1zM0 20h9v9H0zm2 2v5h5v-5zm2 2h1v1H4z'/%3E%3Crect x='11' y='1' width='2' height='2'/%3E%3Crect x='15' y='1' width='2' height='4'/%3E%3Crect x='11' y='5' width='3' height='2'/%3E%3Crect x='11' y='9' width='2' height='3'/%3E%3Crect x='1' y='11' width='4' height='2'/%3E%3Crect x='7' y='11' width='2' height='4'/%3E%3Crect x='13' y='11' width='4' height='2'/%3E%3Crect x='19' y='11' width='2' height='3'/%3E%3Crect x='23' y='11' width='5' height='2'/%3E%3Crect x='3' y='15' width='3' height='3'/%3E%3Crect x='11' y='15' width='3' height='2'/%3E%3Crect x='16' y='15' width='3' height='4'/%3E%3Crect x='21' y='16' width='3' height='2'/%3E%3Crect x='26' y='15' width='2' height='4'/%3E%3Crect x='11' y='19' width='2' height='4'/%3E%3Crect x='14' y='21' width='3' height='2'/%3E%3Crect x='19' y='20' width='4' height='2'/%3E%3Crect x='25' y='21' width='3' height='3'/%3E%3Crect x='11' y='25' width='3' height='3'/%3E%3Crect x='16' y='25' width='2' height='3'/%3E%3Crect x='20' y='24' width='3' height='4'/%3E%3Crect x='26' y='26' width='2' height='2'/%3E%3C/svg%3E";
 
   const els = {
     content: document.getElementById('ctrl-content'),
@@ -65,7 +67,7 @@
     if (!raw || typeof raw !== 'string') return false;
     try {
       const parsed = new URL(raw);
-      return parsed.origin === ALLOWED_ORIGIN && parsed.pathname.startsWith('/noor/v1/');
+      return parsed.origin === ALLOWED_ORIGIN && parsed.pathname.startsWith('/api/');
     } catch {
       return false;
     }
@@ -401,9 +403,9 @@
     els.refEn.textContent = data.reference || '';
     els.refAr.textContent = data.arabic_reference || '';
 
-    if (view === 'full' && isSafeApiUrl(data.qr_image_url)) {
+    if (view === 'full' && isSafeSourceUrl(data.source_url)) {
       els.qrHint.textContent = data.type === 'hadith' ? 'Read on Sunnah.com' : 'Listen & Tafsir';
-      els.qrImg.src = data.qr_image_url;
+      els.qrImg.src = QR_PLACEHOLDER_DATA_URI;
       els.qrImg.hidden = false;
       els.qrCol.hidden = false;
     } else {
@@ -425,7 +427,7 @@
     // Live API Meta Chips
     els.metaMode.textContent = (data.type || 'quran').toUpperCase();
     els.metaTier.textContent = (data.length_tier || 'short').toUpperCase();
-    els.metaProvider.textContent = data.provider_used || 'api.trmnl.us';
+    els.metaProvider.textContent = data.provider_used || 'noor.trmnl.us';
 
     if (isSafeSourceUrl(data.source_url)) {
       els.metaSource.href = data.source_url;
@@ -457,7 +459,7 @@
       tz: String(-new Date().getTimezoneOffset() * 60)
     });
 
-    els.status.textContent = 'Fetching live passage from api.trmnl.us…';
+    els.status.textContent = 'Fetching live passage from noor.trmnl.us…';
 
     try {
       const response = await fetch(`${API_BASE}/daily?${params.toString()}`, {
