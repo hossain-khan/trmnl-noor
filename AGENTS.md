@@ -3,7 +3,8 @@
 > **Start here — Plugin Architecture:** Read [`ARCHITECTURE.md`](ARCHITECTURE.md) before modifying server routes, data sources, calligraphy rendering, or UI pages. This repository is a **TRMNL Third Party (OAuth2) plugin** deployed on **Cloudflare Workers** (`https://noor.trmnl.us`, Worker `trmnl-noor-plugin`) — **not** a polling Recipe (`src/settings.yml` has been removed).
 >
 > - **Liquid views live in `src/views/*.liquid`** (no `trmnl.*` or `custom_fields_values` globals — only `merge_variables`).
-> - **Localized Noor engine lives in `src/core/noor/`** (3-tier failover for Quran & Hadith, bundled `Amiri-Bold.ttf` & `NotoNaskhArabic-VF.ttf`, HarfBuzz WASM SVG calligraphy served at `GET /api/calligraphy`).
+> - **Localized Noor engine lives in `src/core/noor/`** (3-tier failover for Quran & Hadith, bundled `Amiri-Bold.ttf` & `NotoNaskhArabic-VF.ttf`, HarfBuzz WASM SVG calligraphy served at `GET /api/calligraphy`, public read-only JSON at `GET /api/daily`).
+> - **GitHub Pages showcase (`docs/index.html`, `docs/app.js`, `docs/styles.css`)** powers the interactive TRMNL E-Ink Studio backed by `https://noor.trmnl.us/api` — keep it in sync whenever changing API routes/params, frames, script styles, translations, or plugin capabilities.
 > - **Data verification:** Whenever touching `src/core/noor/data/*.json`, run `python3 scripts/verify-noor-data.py` to confirm 100% verbatim match against official upstream APIs.
 > - **3P validation commands:** Run `npm run validate` (`tsc --noEmit` + `scripts/check-markup.ts` + `vitest run`), `npx wrangler deploy --dry-run`, `./bin/trmnlp test --report report`, and `python3 scripts/generate-layout-audit-report.py` (`npm run layout:audit`).
 
