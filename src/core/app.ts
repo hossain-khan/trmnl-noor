@@ -24,6 +24,7 @@ import {
 } from "./noor/calligraphy.js";
 import { resolveDailyPassage } from "./noor/daily.js";
 import { fetchHadithWithFailover, findAllowlistedHadithRef } from "./noor/hadith.js";
+import { generateOneBitQrSvg, isAllowedQrUrl } from "./noor/qr.js";
 import { fetchQuranAyahWithFailover, findAllowlistedAyahRef } from "./noor/quran.js";
 import { buildMarkupResponse } from "./render.js";
 import type { PluginStore } from "./store.js";
@@ -196,6 +197,66 @@ export function createApp(deps: AppDependencies): Hono {
   );
 
   app.get("/health", (c) => c.json({ ok: true }));
+
+  /**
+   * Public read-only daily/random scripture endpoint (used by the GitHub Pages interactive studio).
+   */
+  app.get("/api/daily", async (c) => {
+    const rawContent = c.req.query("content_type");
+    const rawTranslation = c.req.query("translation");
+    const rawScript = c.req.query("script");
+    const rawMode = c.req.query("selection_mode");
+    const rawLength = c.req.query("verse_length");
+    const rawTranslit = (c.req.query("show_transliteration") ?? "").trim().toLowerCase();
+    const rawWidth = Number(c.req.query("width")) || 800;
+    const rawTz = Number(c.req.query("tz")) || 0;
+
+    const preferences: UserPreferences = {
+      contentType: isContentType(rawContent) ? rawContent : DEFAULT_PREFERENCES.contentType,
+      translation: isTranslationCode(rawTranslation) ? rawTranslation : DEFAULT_PREFERENCES.translation,
+      showTransliteration: rawTranslit === "true" || rawTranslit === "yes" || rawTranslit === "1",
+      script: isScriptStyle(rawScript) ? rawScript : DEFAULT_PREFERENCES.script,
+      frameStyle: DEFAULT_PREFERENCES.frameStyle,
+      selectionMode: isSelectionMode(rawMode) ? rawMode : DEFAULT_PREFERENCES.selectionMode,
+      verseLength: isVerseLength(rawLength) ? rawLength : DEFAULT_PREFERENCES.verseLength,
+      showQr: true,
+    };
+
+    const origin = new URL(c.req.url).origin;
+    const payload = await resolveDailyPassage({
+      origin,
+      preferences,
+      deviceWidth: Math.min(2560, Math.max(320, rawWidth)),
+      utcOffsetSeconds: Math.min(50_400, Math.max(-43_200, rawTz)),
+      store,
+      nowMs: nowMs(),
+    });
+
+    const isRandom = preferences.selectionMode === "random";
+    return c.json(payload, 200, {
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": isRandom ? "no-store" : "public, max-age=3600",
+    });
+  });
+
+  /**
+   * 1-bit SVG QR Code Endpoint (strictly allowlisted to https://quran.com and https://sunnah.com)
+   */
+  app.get("/api/qr", (c) => {
+    const targetUrl = c.req.query("url")?.trim();
+    if (!isAllowedQrUrl(targetUrl)) {
+      return c.json(
+        { error: "invalid_qr_url", message: "URL must use HTTPS and point to quran.com or sunnah.com." },
+        400,
+      );
+    }
+
+    const svg = generateOneBitQrSvg(targetUrl!);
+    return c.body(svg, 200, {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=2592000, immutable",
+    });
+  });
 
   /**
    * Localized HarfBuzz 1-bit SVG Arabic Calligraphy Endpoint

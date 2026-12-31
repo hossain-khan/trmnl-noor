@@ -211,10 +211,11 @@ const BASE_STYLES = `
     object-fit: contain;
   }
   .eink-qr-svg {
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 3rem;
+    height: 3rem;
     display: block;
-    color: var(--ink);
+    background: #fff;
+    border-radius: 3px;
   }
   .eink-arabic {
     font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", Georgia, serif;
