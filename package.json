@@ -45,7 +45,7 @@
     "preview:color": "./bin/trmnlp build --png --palette color-4bwry",
     "preview:frame": "./bin/trmnlp build --png --width 2560 --height 1440 --palette color-6a",
     "test:visual": "./bin/trmnlp test --report report",
-    "layout:report": "node scripts/generate-layout-tests-md.js",
+    "layout:report": "node scripts/generate-layout-tests-md.cjs",
     "layout:sheets": "python3 scripts/generate-contact-sheets.py",
     "layout:audit": "python3 scripts/generate-layout-audit-report.py",
     "validate": "npm run typecheck && npm run check:markup && npm run test:server"
