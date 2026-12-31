@@ -1,3 +1,4 @@
+import { FALLBACK_HADITH } from "./noor/hadith.js";
 import type { PluginStore } from "./store.js";
 import {
   DEFAULT_PREFERENCES,
@@ -70,18 +71,20 @@ export const SAMPLE_PREVIEW_PAYLOAD: NoorDailyPayload = {
   date: "2026-12-30",
 };
 
+const DEFAULT_FALLBACK_HADITH = FALLBACK_HADITH[0]!;
+
 export const SAMPLE_HADITH_PREVIEW_PAYLOAD: NoorDailyPayload = {
   has_data: true,
   type: "hadith",
-  arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+  arabic: DEFAULT_FALLBACK_HADITH.arabic,
   arabic_image_url:
-    "/api/calligraphy?type=hadith&ref=bukhari%3A1&script=uthmani&width=1440&size=lg&format=svg",
-  translation: "Actions are judged by intentions, and every person will get what they intended.",
+    `/api/calligraphy?type=hadith&ref=${encodeURIComponent(`${DEFAULT_FALLBACK_HADITH.collection}:${DEFAULT_FALLBACK_HADITH.number}`)}&script=uthmani&width=1440&size=lg&format=svg`,
+  translation: DEFAULT_FALLBACK_HADITH.translation,
   transliteration: null,
-  reference: "Sahih al-Bukhari • 1",
-  arabic_reference: "صحيح البخاري • ١",
-  grade: "Sahih",
-  source_url: "https://sunnah.com/bukhari:1",
+  reference: DEFAULT_FALLBACK_HADITH.reference,
+  arabic_reference: DEFAULT_FALLBACK_HADITH.arabic_reference,
+  grade: DEFAULT_FALLBACK_HADITH.grade,
+  source_url: `https://sunnah.com/${DEFAULT_FALLBACK_HADITH.collection}:${DEFAULT_FALLBACK_HADITH.number}`,
   provider_used: "local-fallback",
   date: "2026-12-30",
 };
