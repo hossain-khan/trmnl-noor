@@ -3,7 +3,7 @@
   "title": "Noor: Quran & Hadith (3P Plugin) — Layout Render Audit",
   "subtitle": "6 variations × 4 devices × 2 orientations × 4 views = 192 renderings (TRMNL 3P /markup contract)",
   "updated_at": "2026-12-30",
-  "audited_commit": "49449c1",
+  "audited_commit": "1ce2f08",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -84,32 +84,7 @@
       "description": "Inverted black-background rendering verifying image--adaptive calligraphy SVG, white-on-black text, and QR white quiet zone."
     }
   },
-  "findings": {
-    "og_quadrant_calligraphy_tiny": {
-      "severity": "warning",
-      "title": "Compact quadrant/half-horizontal calligraphy shrinks to tiny specks on multi-line verses",
-      "description": "On OG quadrant (400×240) and half-horizontal (800×240) views, a 6-line HarfBuzz Arabic SVG constrained to h--max-[40cqh] or a narrow grid column scales down until diacritics and letters become illegible specks.",
-      "fix": "In `src/core/data.ts` and `src/views/quadrant.liquid` / `src/views/half_horizontal.liquid`, omit the calligraphy SVG in quadrant view when the verse is multi-line (falling back to concise translation or enlarged Arabic text), or request a wider single/two-line `verse_length=concise` passage. Re-verify with `./bin/trmnlp test --report report`."
-    },
-    "hh_center_void": {
-      "severity": "warning",
-      "title": "Wide empty center band in Half Horizontal 2-column grid",
-      "description": "On `half_horizontal` (800×240), the left-aligned translation and right-aligned narrow Arabic SVG leave a wide empty void across the middle of the card.",
-      "fix": "In `src/views/half_horizontal.liquid`, center the two grid columns cleanly (`flex--center` / balanced column widths) or use a wider landscape `width` preset in `buildCalligraphyUrls()` so the calligraphy fills its half without retreating to the far right edge. Re-verify with `./bin/trmnlp test --report report`."
-    },
-    "frame_ui_underscaled": {
-      "severity": "warning",
-      "title": "Secondary typography, frame ornament, and footer feel undersized on TRMNL Frame (2560×1440)",
-      "description": "While the Arabic calligraphy SVG scales boldly on TRMNL Frame, the English translation, top frame ornament, divider, and footer metadata look small relative to the 2560×1440 canvas.",
-      "fix": "In `src/views/full.liquid` and `src/views/shared.liquid`, step up the `is_frame` branches for ornament height (`h--16`–`h--20`), translation (`description--xxlarge`), and reference text (`title--xxlarge` / `label--xlarge`) while checking `tests/images/*frame*` for overflow. Re-verify with `./bin/trmnlp test --report report`."
-    },
-    "hadith_fixture_mismatch": {
-      "severity": "warning",
-      "title": "Hadith visual test fixture reuses Quran calligraphy SVG URL",
-      "description": "In the `[hadith]` test scenario, the English translation and reference show Sahih al-Bukhari • 1 (`SAHIH` badge), but the mocked `arabic_image_url` still renders Al-Baqarah 2:286 calligraphy.",
-      "fix": "In `tests/plugin_spec.rb`, pass a matching Hadith calligraphy URL (or inline mock SVG for Hadith) so the visual audit gallery reflects authentic Hadith proportions. Re-verify with `./bin/trmnlp test --report report`."
-    }
-  },
+  "findings": {},
   "renderings": [
     {
       "id": "arabic_only-frame-landscape-full",
@@ -118,11 +93,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/arabic_only-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (landscape)."
     },
     {
       "id": "arabic_only-frame-landscape-half_horizontal",
@@ -164,11 +137,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/arabic_only-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (portrait)."
     },
     {
       "id": "arabic_only-frame-portrait-half_horizontal",
@@ -243,11 +214,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/arabic_only-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Clean 3P render on og_bwry (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-portrait-full",
@@ -289,11 +258,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/arabic_only-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Clean 3P render on og_bwry (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-landscape-full",
@@ -335,11 +302,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/arabic_only-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_png (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Clean 3P render on og_png (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-portrait-full",
@@ -381,11 +346,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/arabic_only-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_png (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Clean 3P render on og_png (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
     },
     {
       "id": "arabic_only-v2-landscape-full",
@@ -482,11 +445,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/dark_mode-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (landscape)."
     },
     {
       "id": "dark_mode-frame-landscape-half_horizontal",
@@ -528,11 +489,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/dark_mode-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (portrait)."
     },
     {
       "id": "dark_mode-frame-portrait-half_horizontal",
@@ -585,11 +544,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dark_mode-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_bwry (landscape, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (landscape, half_horizontal)."
     },
     {
       "id": "dark_mode-og_bwry-landscape-half_vertical",
@@ -609,11 +566,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/dark_mode-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_bwry (landscape, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "dark_mode-og_bwry-portrait-full",
@@ -633,11 +588,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dark_mode-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_bwry (portrait, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (portrait, half_horizontal)."
     },
     {
       "id": "dark_mode-og_bwry-portrait-half_vertical",
@@ -657,11 +610,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/dark_mode-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_bwry (portrait, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "dark_mode-og_png-landscape-full",
@@ -681,11 +632,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/dark_mode-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_png (landscape, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (landscape, half_horizontal)."
     },
     {
       "id": "dark_mode-og_png-landscape-half_vertical",
@@ -705,11 +654,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/dark_mode-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_png (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_png (landscape, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "dark_mode-og_png-portrait-full",
@@ -729,11 +676,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/dark_mode-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_png (portrait, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (portrait, half_horizontal)."
     },
     {
       "id": "dark_mode-og_png-portrait-half_vertical",
@@ -753,11 +698,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/dark_mode-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_png (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_png (portrait, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "dark_mode-v2-landscape-full",
@@ -854,11 +797,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/default-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (landscape)."
     },
     {
       "id": "default-frame-landscape-half_horizontal",
@@ -900,11 +841,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/default-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (portrait)."
     },
     {
       "id": "default-frame-portrait-half_horizontal",
@@ -957,11 +896,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/default-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_bwry (landscape, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (landscape, half_horizontal)."
     },
     {
       "id": "default-og_bwry-landscape-half_vertical",
@@ -981,11 +918,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/default-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_bwry (landscape, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "default-og_bwry-portrait-full",
@@ -1005,11 +940,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/default-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_bwry (portrait, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (portrait, half_horizontal)."
     },
     {
       "id": "default-og_bwry-portrait-half_vertical",
@@ -1029,11 +962,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/default-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_bwry (portrait, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "default-og_png-landscape-full",
@@ -1053,11 +984,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/default-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_png (landscape, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (landscape, half_horizontal)."
     },
     {
       "id": "default-og_png-landscape-half_vertical",
@@ -1077,11 +1006,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/default-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_png (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_png (landscape, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "default-og_png-portrait-full",
@@ -1101,11 +1028,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/default-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_png (portrait, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (portrait, half_horizontal)."
     },
     {
       "id": "default-og_png-portrait-half_vertical",
@@ -1125,11 +1050,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/default-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_png (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_png (portrait, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "default-v2-landscape-full",
@@ -1578,12 +1501,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/hadith-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (landscape, full)."
     },
     {
       "id": "hadith-frame-landscape-half_horizontal",
@@ -1592,11 +1512,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/hadith-frame-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on frame (landscape, half_horizontal); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (landscape, half_horizontal)."
     },
     {
       "id": "hadith-frame-landscape-half_vertical",
@@ -1605,11 +1523,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/hadith-frame-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on frame (landscape, half_vertical); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (landscape, half_vertical)."
     },
     {
       "id": "hadith-frame-landscape-quadrant",
@@ -1618,11 +1534,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/hadith-frame-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on frame (landscape, quadrant); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (landscape, quadrant)."
     },
     {
       "id": "hadith-frame-portrait-full",
@@ -1631,12 +1545,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/hadith-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (portrait, full)."
     },
     {
       "id": "hadith-frame-portrait-half_horizontal",
@@ -1645,11 +1556,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/hadith-frame-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on frame (portrait, half_horizontal); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (portrait, half_horizontal)."
     },
     {
       "id": "hadith-frame-portrait-half_vertical",
@@ -1658,11 +1567,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/hadith-frame-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on frame (portrait, half_vertical); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (portrait, half_vertical)."
     },
     {
       "id": "hadith-frame-portrait-quadrant",
@@ -1671,11 +1578,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/hadith-frame-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on frame (portrait, quadrant); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (portrait, quadrant)."
     },
     {
       "id": "hadith-og_bwry-landscape-full",
@@ -1684,11 +1589,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/hadith-og_bwry-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on og_bwry (landscape, full); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (landscape, full)."
     },
     {
       "id": "hadith-og_bwry-landscape-half_horizontal",
@@ -1697,12 +1600,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/hadith-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "No overflow on og_bwry (landscape, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (landscape, half_horizontal)."
     },
     {
       "id": "hadith-og_bwry-landscape-half_vertical",
@@ -1711,11 +1611,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/hadith-og_bwry-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on og_bwry (landscape, half_vertical); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (landscape, half_vertical)."
     },
     {
       "id": "hadith-og_bwry-landscape-quadrant",
@@ -1724,12 +1622,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/hadith-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (landscape, quadrant)."
     },
     {
       "id": "hadith-og_bwry-portrait-full",
@@ -1738,11 +1633,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/hadith-og_bwry-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on og_bwry (portrait, full); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (portrait, full)."
     },
     {
       "id": "hadith-og_bwry-portrait-half_horizontal",
@@ -1751,12 +1644,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/hadith-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "No overflow on og_bwry (portrait, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (portrait, half_horizontal)."
     },
     {
       "id": "hadith-og_bwry-portrait-half_vertical",
@@ -1765,11 +1655,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/hadith-og_bwry-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on og_bwry (portrait, half_vertical); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (portrait, half_vertical)."
     },
     {
       "id": "hadith-og_bwry-portrait-quadrant",
@@ -1778,12 +1666,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/hadith-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (portrait, quadrant)."
     },
     {
       "id": "hadith-og_png-landscape-full",
@@ -1792,11 +1677,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/hadith-og_png-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on og_png (landscape, full); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (landscape, full)."
     },
     {
       "id": "hadith-og_png-landscape-half_horizontal",
@@ -1805,12 +1688,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/hadith-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "No overflow on og_png (landscape, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (landscape, half_horizontal)."
     },
     {
       "id": "hadith-og_png-landscape-half_vertical",
@@ -1819,11 +1699,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/hadith-og_png-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on og_png (landscape, half_vertical); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (landscape, half_vertical)."
     },
     {
       "id": "hadith-og_png-landscape-quadrant",
@@ -1832,12 +1710,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/hadith-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Translation and reference are legible on og_png (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (landscape, quadrant)."
     },
     {
       "id": "hadith-og_png-portrait-full",
@@ -1846,11 +1721,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/hadith-og_png-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on og_png (portrait, full); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (portrait, full)."
     },
     {
       "id": "hadith-og_png-portrait-half_horizontal",
@@ -1859,12 +1732,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/hadith-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "No overflow on og_png (portrait, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (portrait, half_horizontal)."
     },
     {
       "id": "hadith-og_png-portrait-half_vertical",
@@ -1873,11 +1743,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/hadith-og_png-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on og_png (portrait, half_vertical); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (portrait, half_vertical)."
     },
     {
       "id": "hadith-og_png-portrait-quadrant",
@@ -1886,12 +1754,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/hadith-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny",
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Translation and reference are legible on og_png (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (portrait, quadrant)."
     },
     {
       "id": "hadith-v2-landscape-full",
@@ -1900,11 +1765,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/hadith-v2-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on v2 (landscape, full); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (landscape, full)."
     },
     {
       "id": "hadith-v2-landscape-half_horizontal",
@@ -1913,11 +1776,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/hadith-v2-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on v2 (landscape, half_horizontal); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (landscape, half_horizontal)."
     },
     {
       "id": "hadith-v2-landscape-half_vertical",
@@ -1926,11 +1787,9 @@
       "orientation": "landscape",
       "view": "half_vertical",
       "image": "tests/images/hadith-v2-landscape-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on v2 (landscape, half_vertical); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (landscape, half_vertical)."
     },
     {
       "id": "hadith-v2-landscape-quadrant",
@@ -1939,11 +1798,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/hadith-v2-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on v2 (landscape, quadrant); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (landscape, quadrant)."
     },
     {
       "id": "hadith-v2-portrait-full",
@@ -1952,11 +1809,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/hadith-v2-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on v2 (portrait, full); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (portrait, full)."
     },
     {
       "id": "hadith-v2-portrait-half_horizontal",
@@ -1965,11 +1820,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/hadith-v2-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on v2 (portrait, half_horizontal); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (portrait, half_horizontal)."
     },
     {
       "id": "hadith-v2-portrait-half_vertical",
@@ -1978,11 +1831,9 @@
       "orientation": "portrait",
       "view": "half_vertical",
       "image": "tests/images/hadith-v2-portrait-half_vertical.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on v2 (portrait, half_vertical); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (portrait, half_vertical)."
     },
     {
       "id": "hadith-v2-portrait-quadrant",
@@ -1991,11 +1842,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/hadith-v2-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "hadith_fixture_mismatch"
-      ],
-      "assessment": "Hadith badge and layout render cleanly on v2 (portrait, quadrant); test fixture reuses Quran SVG."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (portrait, quadrant)."
     },
     {
       "id": "transliteration-frame-landscape-full",
@@ -2004,11 +1853,9 @@
       "orientation": "landscape",
       "view": "full",
       "image": "tests/images/transliteration-frame-landscape-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (landscape)."
     },
     {
       "id": "transliteration-frame-landscape-half_horizontal",
@@ -2050,11 +1897,9 @@
       "orientation": "portrait",
       "view": "full",
       "image": "tests/images/transliteration-frame-portrait-full.png",
-      "status": "warning",
-      "issue_ids": [
-        "frame_ui_underscaled"
-      ],
-      "assessment": "Calligraphy fills the 2560×1440 Frame cleanly, but secondary text and ornaments feel small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (portrait)."
     },
     {
       "id": "transliteration-frame-portrait-half_horizontal",
@@ -2107,11 +1952,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/transliteration-og_bwry-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_bwry (landscape, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (landscape, half_horizontal)."
     },
     {
       "id": "transliteration-og_bwry-landscape-half_vertical",
@@ -2131,11 +1974,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/transliteration-og_bwry-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_bwry (landscape, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "transliteration-og_bwry-portrait-full",
@@ -2155,11 +1996,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/transliteration-og_bwry-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_bwry (portrait, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (portrait, half_horizontal)."
     },
     {
       "id": "transliteration-og_bwry-portrait-half_vertical",
@@ -2179,11 +2018,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/transliteration-og_bwry-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_bwry (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_bwry (portrait, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "transliteration-og_png-landscape-full",
@@ -2203,11 +2040,9 @@
       "orientation": "landscape",
       "view": "half_horizontal",
       "image": "tests/images/transliteration-og_png-landscape-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_png (landscape, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (landscape, half_horizontal)."
     },
     {
       "id": "transliteration-og_png-landscape-half_vertical",
@@ -2227,11 +2062,9 @@
       "orientation": "landscape",
       "view": "quadrant",
       "image": "tests/images/transliteration-og_png-landscape-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_png (landscape, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_png (landscape, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "transliteration-og_png-portrait-full",
@@ -2251,11 +2084,9 @@
       "orientation": "portrait",
       "view": "half_horizontal",
       "image": "tests/images/transliteration-og_png-portrait-half_horizontal.png",
-      "status": "warning",
-      "issue_ids": [
-        "hh_center_void"
-      ],
-      "assessment": "No overflow on og_png (portrait, half_horizontal), though the 2-column grid leaves a wide center gap."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (portrait, half_horizontal)."
     },
     {
       "id": "transliteration-og_png-portrait-half_vertical",
@@ -2275,11 +2106,9 @@
       "orientation": "portrait",
       "view": "quadrant",
       "image": "tests/images/transliteration-og_png-portrait-quadrant.png",
-      "status": "warning",
-      "issue_ids": [
-        "og_quadrant_calligraphy_tiny"
-      ],
-      "assessment": "Translation and reference are legible on og_png (portrait, quadrant), but the multi-line calligraphy SVG shrinks too small."
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Legible centered translation on og_png (portrait, quadrant); multi-line SVG omitted cleanly."
     },
     {
       "id": "transliteration-v2-landscape-full",
