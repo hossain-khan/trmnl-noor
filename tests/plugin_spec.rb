@@ -168,12 +168,14 @@ RSpec.describe 'Noor: Quran & Hadith' do
     %w[og_png og_bwry v2 frame].each do |device|
       %w[landscape portrait].each do |orientation|
         it "renders full view on #{device} (#{orientation}) without overflow" do
-          screen = trmnl.render(
+          render_opts = {
             view: 'full',
-            model: device,
+            device:,
             orientation:,
             mocks: markup_mocks({}, device:)
-          )
+          }
+          render_opts[:palette] = 'color-6a' if device == 'frame'
+          screen = trmnl.render(**render_opts)
           expect(screen).to have_text('Al-Baqarah')
           expect(screen).to have_no_overflow
           expect(screen).to have_no_problems
