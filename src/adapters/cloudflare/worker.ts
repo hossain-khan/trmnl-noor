@@ -6,7 +6,6 @@ export interface CloudflareEnv {
   PLUGIN_KV: KVNamespace;
   PLUGIN_NAME?: string;
   PLUGIN_DESCRIPTION?: string;
-  NOOR_API_BASE_URL?: string;
   TRMNL_BASE_URL?: string;
   TRMNL_CLIENT_ID?: string;
   TRMNL_CLIENT_SECRET?: string;
@@ -20,7 +19,6 @@ function buildConfig(env: CloudflareEnv): AppConfig {
   return {
     pluginName: env.PLUGIN_NAME || "Noor: Quran & Hadith",
     pluginDescription: env.PLUGIN_DESCRIPTION || "Daily Quran verses & Sahih Hadith",
-    noorApiBaseUrl: (env.NOOR_API_BASE_URL || "https://api.trmnl.us/noor/v1").replace(/\/+$/, ""),
     trmnlBaseUrl: env.TRMNL_BASE_URL || "https://trmnl.com",
     clientId: env.TRMNL_CLIENT_ID || "",
     sessionSecret: env.SESSION_SECRET || "",

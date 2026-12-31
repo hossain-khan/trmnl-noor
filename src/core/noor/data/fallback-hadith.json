@@ -1,0 +1,112 @@
+[
+  {
+    "collection": "bukhari",
+    "number": 1,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+    "translation": "Actions are judged by intentions, and every person will get what they intended.",
+    "reference": "Sahih al-Bukhari • 1",
+    "arabic_reference": "صحيح البخاري • ١",
+    "grade": "Sahih"
+  },
+  {
+    "collection": "bukhari",
+    "number": 13,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    "translation": "None of you truly believes until he loves for his brother what he loves for himself.",
+    "reference": "Sahih al-Bukhari • 13",
+    "arabic_reference": "صحيح البخاري • ١٣",
+    "grade": "Sahih"
+  },
+  {
+    "collection": "bukhari",
+    "number": 5027,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+    "translation": "The best among you are those who learn the Quran and teach it.",
+    "reference": "Sahih al-Bukhari • 5027",
+    "arabic_reference": "صحيح البخاري • ٥٠٢٧",
+    "grade": "Sahih"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6018,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+    "translation": "Whoever believes in Allah and the Last Day should speak a good word or remain silent.",
+    "reference": "Sahih al-Bukhari • 6018",
+    "arabic_reference": "صحيح البخاري • ٦٠١٨",
+    "grade": "Sahih"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6114,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+    "translation": "The strong person is not the one who can wrestle someone down; the strong person is the one who controls himself when angry.",
+    "reference": "Sahih al-Bukhari • 6114",
+    "arabic_reference": "صحيح البخاري • ٦١١٤",
+    "grade": "Sahih"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6464,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ تَعَالَى أَدْوَمُهَا وَإِنْ قَلَّ",
+    "translation": "The most beloved deeds to Allah are those that are most consistent, even if they are small.",
+    "reference": "Sahih al-Bukhari • 6464",
+    "arabic_reference": "صحيح البخاري • ٦٤٦٤",
+    "grade": "Sahih"
+  },
+  {
+    "collection": "nawawi",
+    "number": 12,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+    "translation": "Part of the perfection of a person's Islam is leaving that which does not concern him.",
+    "reference": "40 Hadith Nawawi • 12",
+    "arabic_reference": "الأربعون النووية • ١٢",
+    "grade": "Hasan Sahih"
+  },
+  {
+    "collection": "nawawi",
+    "number": 18,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ",
+    "translation": "Be conscious of Allah wherever you are, follow a bad deed with a good deed which will erase it, and treat people with good character.",
+    "reference": "40 Hadith Nawawi • 18",
+    "arabic_reference": "الأربعون النووية • ١٨",
+    "grade": "Hasan"
+  },
+  {
+    "collection": "muslim",
+    "number": 2588,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ",
+    "translation": "Charity does not decrease wealth.",
+    "reference": "Sahih Muslim • 2588",
+    "arabic_reference": "صحيح مسلم • ٢٥٨٨",
+    "grade": "Sahih"
+  },
+  {
+    "collection": "muslim",
+    "number": 223,
+    "short": true,
+    "length_tier": "short",
+    "arabic": "الطُّهُورُ شَطْرُ الْإِيمَانِ",
+    "translation": "Purity is half of faith.",
+    "reference": "Sahih Muslim • 223",
+    "arabic_reference": "صحيح مسلم • ٢٢٣",
+    "grade": "Sahih"
+  }
+]

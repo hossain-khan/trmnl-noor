@@ -2,7 +2,7 @@
 # Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
 # TRMNL 3P Docs: https://docs.trmnl.com/go/plugin-marketplace/introduction
 
-name = "trmnl-noor"
+name = "trmnl-noor-plugin"
 main = "src/adapters/cloudflare/worker.ts"
 compatibility_date = "2025-12-01"
 keep_vars = true
@@ -12,6 +12,12 @@ observability = { enabled = true }
 [[rules]]
 type = "Text"
 globs = ["**/*.liquid"]
+fallthrough = true
+
+# Bundle Arabic calligraphy fonts as binary Data modules
+[[rules]]
+type = "Data"
+globs = ["**/*.ttf"]
 fallthrough = true
 
 # TRMNL_NOOR_PLUGIN stores user installations, tokens, preferences, and cached daily passages.
@@ -25,7 +31,6 @@ directory = "./assets/public"
 [vars]
 PLUGIN_NAME = "Noor: Quran & Hadith"
 PLUGIN_DESCRIPTION = "Daily Quran verses & Sahih Hadith"
-NOOR_API_BASE_URL = "https://api.trmnl.us/noor/v1"
 TRMNL_BASE_URL = "https://trmnl.com"
 # Set to "true" ONLY in local dev (.dev.vars) to allow unauthenticated `trmnlp serve` previews
 ALLOW_DEV_PREVIEW = "false"

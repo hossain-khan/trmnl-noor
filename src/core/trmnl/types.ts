@@ -146,7 +146,6 @@ export interface TrmnlMarkupResponse {
 export interface AppConfig {
   pluginName: string;
   pluginDescription: string;
-  noorApiBaseUrl: string;
   trmnlBaseUrl: string;
   clientId: string;
   sessionSecret: string;

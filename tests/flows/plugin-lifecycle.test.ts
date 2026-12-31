@@ -8,7 +8,6 @@ import { SESSION_COOKIE_NAME } from "../../src/core/trmnl/session.js";
 const CONFIG = {
   pluginName: "Noor: Quran & Hadith",
   pluginDescription: "Daily Quran verses & Sahih Hadith",
-  noorApiBaseUrl: "https://api.trmnl.us/noor/v1",
   trmnlBaseUrl: "https://trmnl.com",
   clientId: "test-client-id",
   sessionSecret: "0123456789abcdef0123456789abcdef",
@@ -176,6 +175,19 @@ describe("TRMNL 3P plugin lifecycle", () => {
     expect(markupJson.markup_quadrant).toContain("quadrant_chars");
     expect(markupJson.merge_variables.frame_style).toBe("arch");
     expect(markupJson.merge_variables.content_ready).toBe(true);
+    expect(String(markupJson.merge_variables.calligraphy_url_full)).toMatch(
+      /^https:\/\/noor\.example\/api\/calligraphy\?/,
+    );
+
+    // 6b. GET /api/calligraphy returns real HarfBuzz SVG and validates allowlist
+    const badCal = await app.request("https://noor.example/api/calligraphy?type=quran&ref=999:999");
+    expect(badCal.status).toBe(400);
+    const calRes = await app.request(
+      "https://noor.example/api/calligraphy?type=quran&ref=94:6&script=uthmani&width=720&size=lg&format=svg",
+    );
+    expect(calRes.status).toBe(200);
+    expect(calRes.headers.get("content-type")).toContain("image/svg+xml");
+    expect(await calRes.text()).toContain("<path");
 
     // 7. Uninstall webhook
     const uninstallRes = await app.request("https://noor.example/webhook/uninstalled", {
