@@ -153,6 +153,15 @@ export function createApp(deps: AppDependencies): Hono {
     trustedTrmnlOrigin = null;
   }
 
+  // Override secureHeaders' default same-origin CORP on public /api/* routes
+  // so GitHub Pages and TRMNL can embed SVG calligraphy & QR images cross-origin.
+  app.use("*", async (c, next) => {
+    await next();
+    if (c.req.path.startsWith("/api/")) {
+      c.res.headers.set("Cross-Origin-Resource-Policy", "cross-origin");
+    }
+  });
+
   app.use(
     "*",
     secureHeaders({
@@ -235,6 +244,7 @@ export function createApp(deps: AppDependencies): Hono {
     const isRandom = preferences.selectionMode === "random";
     return c.json(payload, 200, {
       "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
       "Cache-Control": isRandom ? "no-store" : "public, max-age=3600",
     });
   });
@@ -255,6 +265,8 @@ export function createApp(deps: AppDependencies): Hono {
     return c.body(svg, 200, {
       "Content-Type": "image/svg+xml; charset=utf-8",
       "Cache-Control": "public, max-age=2592000, immutable",
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
     });
   });
 
@@ -367,6 +379,8 @@ export function createApp(deps: AppDependencies): Hono {
         if (cached) {
           const hit = new Response(cached.body, cached);
           hit.headers.set("X-Cache", "HIT");
+          hit.headers.set("Access-Control-Allow-Origin", "*");
+          hit.headers.set("Cross-Origin-Resource-Policy", "cross-origin");
           return hit;
         }
       } catch {
@@ -386,6 +400,8 @@ export function createApp(deps: AppDependencies): Hono {
     const response = c.body(svg, 200, {
       "Content-Type": "image/svg+xml; charset=utf-8",
       "Cache-Control": `public, max-age=${CALLIGRAPHY_TTL_SECONDS}, immutable`,
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
       "X-Cache": cfCaches ? "MISS" : "BYPASS",
     });
 
