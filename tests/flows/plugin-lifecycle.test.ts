@@ -197,6 +197,16 @@ describe("TRMNL 3P plugin lifecycle", () => {
     expect(dailyJson.has_data).toBe(true);
     expect(dailyJson.arabic_image_url).toMatch(/^https:\/\/noor\.example\/api\/calligraphy\?/);
 
+    // 6d. GET /api/qr returns real 1-bit SVG QR code for allowlisted hosts only
+    const badQr = await app.request("https://noor.example/api/qr?url=https://evil.example/x");
+    expect(badQr.status).toBe(400);
+    const qrRes = await app.request(
+      "https://noor.example/api/qr?url=https%3A%2F%2Fquran.com%2F2%2F153",
+    );
+    expect(qrRes.status).toBe(200);
+    expect(qrRes.headers.get("content-type")).toContain("image/svg+xml");
+    expect(await qrRes.text()).toContain('shape-rendering="crispEdges"');
+
     // 7. Uninstall webhook
     const uninstallRes = await app.request("https://noor.example/webhook/uninstalled", {
       method: "POST",

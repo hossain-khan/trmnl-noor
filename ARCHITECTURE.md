@@ -103,6 +103,7 @@ trmnl-noor/
 | `/support` | `GET` | Public | Troubleshooting & contact page |
 | `/health` | `GET` | Public | Health check (`{"ok":true}`) |
 | `/api/daily` | `GET` | Public (CORS `*`) | Read-only daily/random scripture JSON for the GitHub Pages interactive studio |
+| `/api/qr` | `GET` | Public (allowlisted) | Real 1-bit SVG QR code strictly for `https://quran.com` / `https://sunnah.com` (30d immutable) |
 | `/api/calligraphy` | `GET` | Public (allowlisted) | HarfBuzz-shaped 1-bit SVG Arabic calligraphy (30d immutable edge cache) |
 | `/install` | `GET` | TRMNL OAuth `code` | Exchanges `code` for `access_token`, stores record, redirects to callback URL |
 | `/webhook/installed` | `POST` | Bearer `access_token` | Binds `user.uuid`, `plugin_setting_id`, and timezone to the installation |

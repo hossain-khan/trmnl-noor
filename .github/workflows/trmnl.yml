@@ -52,6 +52,7 @@ jobs:
           curl -sf http://127.0.0.1:8787/docs | grep -q 'Setup Guide'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/api-docs)" = "404"
           curl -sf "http://127.0.0.1:8787/api/daily?content_type=quran&script=uthmani" | grep -q '"has_data":true'
+          curl -sf "http://127.0.0.1:8787/api/qr?url=https%3A%2F%2Fquran.com%2F2%2F153" | grep -q 'crispEdges'
           curl -sf "http://127.0.0.1:8787/api/calligraphy?type=quran&ref=94:6&script=uthmani&width=720&size=lg&format=svg" | grep -q '<path'
           curl -sf "http://127.0.0.1:8787/api/calligraphy?type=quran&ref=94:6&script=indopak&width=720&size=lg&format=svg" | grep -q '<path'
           echo "Workerd smoke tests passed!"

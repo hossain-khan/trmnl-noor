@@ -108,20 +108,10 @@ const FRAME_SVGS_JSON = JSON.stringify(
   ),
 );
 
-const QR_ICON_SVG = `<svg class="eink-qr-svg" viewBox="0 0 29 29" fill="currentColor" aria-hidden="true">
-  <path d="M0 0h9v9H0zm2 2v5h5V2zm2 2h1v1H4zM20 0h9v9h-9zm2 2v5h5V2zm2 2h1v1h-1zM0 20h9v9H0zm2 2v5h5v-5zm2 2h1v1H4z"/>
-  <rect x="11" y="1" width="2" height="2"/><rect x="15" y="1" width="2" height="4"/>
-  <rect x="11" y="5" width="3" height="2"/><rect x="11" y="9" width="2" height="3"/>
-  <rect x="1" y="11" width="4" height="2"/><rect x="7" y="11" width="2" height="4"/>
-  <rect x="13" y="11" width="4" height="2"/><rect x="19" y="11" width="2" height="3"/>
-  <rect x="23" y="11" width="5" height="2"/><rect x="3" y="15" width="3" height="3"/>
-  <rect x="11" y="15" width="3" height="2"/><rect x="16" y="15" width="3" height="4"/>
-  <rect x="21" y="16" width="3" height="2"/><rect x="26" y="15" width="2" height="4"/>
-  <rect x="11" y="19" width="2" height="4"/><rect x="14" y="21" width="3" height="2"/>
-  <rect x="19" y="20" width="4" height="2"/><rect x="25" y="21" width="3" height="3"/>
-  <rect x="11" y="25" width="3" height="3"/><rect x="16" y="25" width="2" height="3"/>
-  <rect x="20" y="24" width="3" height="4"/><rect x="26" y="26" width="2" height="2"/>
-</svg>`;
+function qrImageUrl(sourceUrl: string | null | undefined): string {
+  if (!sourceUrl) return "";
+  return `/api/qr?url=${encodeURIComponent(sourceUrl)}`;
+}
 
 function withScript(url: string, script: string): string {
   if (!url) return "";
@@ -148,6 +138,7 @@ const SETTINGS_SCRIPT = `
   const refEnEl = document.getElementById("preview-ref-en");
   const refArEl = document.getElementById("preview-ref-ar");
   const qrEl = document.getElementById("preview-qr");
+  const qrImgEl = document.getElementById("preview-qr-img");
   const qrLabelEl = document.getElementById("preview-qr-label");
   const modeLabelEl = document.getElementById("preview-mode-label");
   const frames = JSON.parse(preview.dataset.frames || "{}");
@@ -211,6 +202,12 @@ const SETTINGS_SCRIPT = `
     if (qrLabelEl) {
       qrLabelEl.textContent = modeId === "hadith" ? "Read on Sunnah.com" : "Listen & Tafsir";
     }
+    if (qrImgEl && active && active.source_url) {
+      const nextQr = "/api/qr?url=" + encodeURIComponent(active.source_url);
+      if (qrImgEl.getAttribute("src") !== nextQr) {
+        qrImgEl.setAttribute("src", nextQr);
+      }
+    }
     if (qrEl) qrEl.hidden = !showQr;
   }
 
@@ -266,7 +263,13 @@ export function renderHomePage({
             </div>
             <div class="eink-qr">
               <span>Listen &amp; Tafsir</span>
-              {raw(QR_ICON_SVG)}
+              <img
+                class="eink-qr-svg"
+                src={qrImageUrl(sample.source_url)}
+                alt="QR code to Quran.com"
+                width="48"
+                height="48"
+              />
             </div>
           </div>
           <div class="eink-titlebar">
@@ -404,7 +407,14 @@ export function renderSettingsPage({
             <span id="preview-qr-label">
               {isHadith ? "Read on Sunnah.com" : "Listen & Tafsir"}
             </span>
-            {raw(QR_ICON_SVG)}
+            <img
+              id="preview-qr-img"
+              class="eink-qr-svg"
+              src={qrImageUrl(active.source_url)}
+              alt="Source QR code"
+              width="48"
+              height="48"
+            />
           </div>
         </div>
         <div class="eink-titlebar">

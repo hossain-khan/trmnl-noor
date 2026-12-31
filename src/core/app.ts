@@ -24,6 +24,7 @@ import {
 } from "./noor/calligraphy.js";
 import { resolveDailyPassage } from "./noor/daily.js";
 import { fetchHadithWithFailover, findAllowlistedHadithRef } from "./noor/hadith.js";
+import { generateOneBitQrSvg, isAllowedQrUrl } from "./noor/qr.js";
 import { fetchQuranAyahWithFailover, findAllowlistedAyahRef } from "./noor/quran.js";
 import { buildMarkupResponse } from "./render.js";
 import type { PluginStore } from "./store.js";
@@ -235,6 +236,25 @@ export function createApp(deps: AppDependencies): Hono {
     return c.json(payload, 200, {
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": isRandom ? "no-store" : "public, max-age=3600",
+    });
+  });
+
+  /**
+   * 1-bit SVG QR Code Endpoint (strictly allowlisted to https://quran.com and https://sunnah.com)
+   */
+  app.get("/api/qr", (c) => {
+    const targetUrl = c.req.query("url")?.trim();
+    if (!isAllowedQrUrl(targetUrl)) {
+      return c.json(
+        { error: "invalid_qr_url", message: "URL must use HTTPS and point to quran.com or sunnah.com." },
+        400,
+      );
+    }
+
+    const svg = generateOneBitQrSvg(targetUrl!);
+    return c.body(svg, 200, {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": "public, max-age=2592000, immutable",
     });
   });
 
