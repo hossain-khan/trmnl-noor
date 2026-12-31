@@ -59,7 +59,7 @@ export const SAMPLE_PREVIEW_PAYLOAD: NoorDailyPayload = {
   type: "quran",
   arabic: "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
   arabic_image_url:
-    "https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A153&script=uthmani&width=720&size=lg&format=svg",
+    "/api/calligraphy?type=quran&ref=2%3A153&script=uthmani&width=1440&size=lg&format=svg",
   translation: "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.",
   transliteration: "Yaaa ayyuhal laazeena aamanus ta'eenoo bissabri was Salaah; innal laaha ma'as-saabireen",
   reference: "Al-Baqarah • 2:153",
@@ -67,6 +67,22 @@ export const SAMPLE_PREVIEW_PAYLOAD: NoorDailyPayload = {
   grade: null,
   source_url: "https://quran.com/2/153",
   provider_used: "alquran.cloud",
+  date: "2026-12-30",
+};
+
+export const SAMPLE_HADITH_PREVIEW_PAYLOAD: NoorDailyPayload = {
+  has_data: true,
+  type: "hadith",
+  arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى",
+  arabic_image_url:
+    "/api/calligraphy?type=hadith&ref=bukhari%3A1&script=uthmani&width=1440&size=lg&format=svg",
+  translation: "Actions are judged by intentions, and every person will get what they intended.",
+  transliteration: null,
+  reference: "Sahih al-Bukhari • 1",
+  arabic_reference: "صحيح البخاري • ١",
+  grade: "Sahih",
+  source_url: "https://sunnah.com/bukhari:1",
+  provider_used: "local-fallback",
   date: "2026-12-30",
 };
 

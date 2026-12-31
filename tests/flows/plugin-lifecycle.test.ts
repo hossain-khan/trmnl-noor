@@ -118,6 +118,10 @@ describe("TRMNL 3P plugin lifecycle", () => {
     expect(settingsGet.status).toBe(200);
     const settingsHtml = await settingsGet.text();
     expect(settingsHtml).toContain("Geometric Frame Style");
+    expect(settingsHtml).toContain('id="preview-calligraphy"');
+    expect(settingsHtml).toContain("script=uthmani");
+    expect(settingsHtml).toContain("script=indopak");
+    expect(settingsHtml).toContain("data-samples=");
     expect(settingsHtml).not.toContain("TRMNL 3P Debug Inspector");
 
     // 5. POST /settings (save & force refresh)

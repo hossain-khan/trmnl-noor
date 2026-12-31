@@ -2,6 +2,7 @@ import { raw } from "hono/html";
 import {
   CONTENT_TYPES,
   FRAME_STYLES,
+  SAMPLE_HADITH_PREVIEW_PAYLOAD,
   SAMPLE_PREVIEW_PAYLOAD,
   SCRIPTS,
   SELECTION_MODES,
@@ -107,34 +108,109 @@ const FRAME_SVGS_JSON = JSON.stringify(
   ),
 );
 
+const QR_ICON_SVG = `<svg class="eink-qr-svg" viewBox="0 0 29 29" fill="currentColor" aria-hidden="true">
+  <path d="M0 0h9v9H0zm2 2v5h5V2zm2 2h1v1H4zM20 0h9v9h-9zm2 2v5h5V2zm2 2h1v1h-1zM0 20h9v9H0zm2 2v5h5v-5zm2 2h1v1H4z"/>
+  <rect x="11" y="1" width="2" height="2"/><rect x="15" y="1" width="2" height="4"/>
+  <rect x="11" y="5" width="3" height="2"/><rect x="11" y="9" width="2" height="3"/>
+  <rect x="1" y="11" width="4" height="2"/><rect x="7" y="11" width="2" height="4"/>
+  <rect x="13" y="11" width="4" height="2"/><rect x="19" y="11" width="2" height="3"/>
+  <rect x="23" y="11" width="5" height="2"/><rect x="3" y="15" width="3" height="3"/>
+  <rect x="11" y="15" width="3" height="2"/><rect x="16" y="15" width="3" height="4"/>
+  <rect x="21" y="16" width="3" height="2"/><rect x="26" y="15" width="2" height="4"/>
+  <rect x="11" y="19" width="2" height="4"/><rect x="14" y="21" width="3" height="2"/>
+  <rect x="19" y="20" width="4" height="2"/><rect x="25" y="21" width="3" height="3"/>
+  <rect x="11" y="25" width="3" height="3"/><rect x="16" y="25" width="2" height="3"/>
+  <rect x="20" y="24" width="3" height="4"/><rect x="26" y="26" width="2" height="2"/>
+</svg>`;
+
+function withScript(url: string, script: string): string {
+  if (!url) return "";
+  try {
+    const parsed = new URL(url, "https://noor.local");
+    parsed.searchParams.set("script", script);
+    return parsed.origin === "https://noor.local"
+      ? `${parsed.pathname}${parsed.search}`
+      : parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 const SETTINGS_SCRIPT = `
   const form = document.getElementById("noor-settings-form");
   const preview = document.getElementById("noor-live-preview");
   const topSlot = document.getElementById("preview-frame-top");
   const dividerSlot = document.getElementById("preview-frame-divider");
+  const gradeBadgeEl = document.getElementById("preview-grade-badge");
+  const calligraphyEl = document.getElementById("preview-calligraphy");
   const translitEl = document.getElementById("preview-translit");
   const translationEl = document.getElementById("preview-translation");
+  const refEnEl = document.getElementById("preview-ref-en");
+  const refArEl = document.getElementById("preview-ref-ar");
   const qrEl = document.getElementById("preview-qr");
+  const qrLabelEl = document.getElementById("preview-qr-label");
   const modeLabelEl = document.getElementById("preview-mode-label");
   const frames = JSON.parse(preview.dataset.frames || "{}");
+  const samples = JSON.parse(preview.dataset.samples || "{}");
+
+  function setScriptUrl(rawUrl, script) {
+    if (!rawUrl) return "";
+    try {
+      const u = new URL(rawUrl, window.location.origin);
+      u.searchParams.set("script", script);
+      return u.pathname + u.search;
+    } catch {
+      return rawUrl;
+    }
+  }
 
   function syncPreview() {
     const frameInput = form.querySelector('[name="frame_style"]:checked');
     const modeInput = form.querySelector('[name="content_type"]:checked');
+    const scriptInput = form.querySelector('[name="script"]:checked');
     const translationSelect = form.elements.translation;
     const showTranslit = form.elements.show_transliteration.checked;
     const showQr = form.elements.show_qr.checked;
 
     const frameId = frameInput ? frameInput.value : "andalusian";
     const modeId = modeInput ? modeInput.value : "quran";
+    const scriptId = scriptInput ? scriptInput.value : "uthmani";
+    const active = modeId === "hadith" ? samples.hadith : samples.quran;
     const badge = modeId === "hadith" ? "DAILY HADITH" : "DAILY AYAH";
+
     if (frames[frameId]) {
       topSlot.innerHTML = frames[frameId].top.replace("DAILY AYAH", badge);
       dividerSlot.innerHTML = frames[frameId].divider;
     }
+    if (gradeBadgeEl) {
+      if (active && active.grade) {
+        gradeBadgeEl.textContent = active.grade.toUpperCase();
+        gradeBadgeEl.hidden = false;
+      } else {
+        gradeBadgeEl.hidden = true;
+      }
+    }
+    if (calligraphyEl && active) {
+      const nextSrc = setScriptUrl(active.arabic_image_url, scriptId);
+      if (calligraphyEl.getAttribute("src") !== nextSrc) {
+        calligraphyEl.setAttribute("src", nextSrc);
+      }
+      calligraphyEl.setAttribute("alt", active.reference || "Arabic calligraphy");
+    }
     if (modeLabelEl) modeLabelEl.textContent = badge;
-    if (translitEl) translitEl.hidden = !showTranslit || modeId === "hadith";
-    if (translationEl) translationEl.hidden = translationSelect && translationSelect.value === "none";
+    if (translitEl && active) {
+      translitEl.textContent = active.transliteration || "";
+      translitEl.hidden = !showTranslit || modeId === "hadith" || !active.transliteration;
+    }
+    if (translationEl && active) {
+      translationEl.textContent = active.translation || "";
+      translationEl.hidden = translationSelect && translationSelect.value === "none";
+    }
+    if (refEnEl && active) refEnEl.textContent = active.reference || "";
+    if (refArEl && active) refArEl.textContent = active.arabic_reference || "";
+    if (qrLabelEl) {
+      qrLabelEl.textContent = modeId === "hadith" ? "Read on Sunnah.com" : "Listen & Tafsir";
+    }
     if (qrEl) qrEl.hidden = !showQr;
   }
 
@@ -175,7 +251,11 @@ export function renderHomePage({
         <div class="eink-bezel" aria-label="Sample TRMNL preview">
           <div>{raw(frameTopSvg("andalusian", "DAILY AYAH"))}</div>
           <div class="eink-body">
-            <p class="eink-arabic" lang="ar">{sample.arabic}</p>
+            <img
+              class="eink-calligraphy"
+              src={sample.arabic_image_url ?? ""}
+              alt={sample.reference ?? "Arabic calligraphy"}
+            />
             <p class="eink-translation">{sample.translation}</p>
           </div>
           <div>{raw(dividerSvg("andalusian"))}</div>
@@ -186,12 +266,12 @@ export function renderHomePage({
             </div>
             <div class="eink-qr">
               <span>Listen &amp; Tafsir</span>
-              <span class="eink-qr-box" aria-hidden="true" />
+              {raw(QR_ICON_SVG)}
             </div>
           </div>
           <div class="eink-titlebar">
             <span class="eink-titlebar-left">{pluginName}</span>
-            <span>Dec 17, 2026</span>
+            <span>Dec 30, 2026</span>
           </div>
         </div>
       </section>
@@ -233,6 +313,7 @@ export function renderSettingsPage({
   trmnlBaseUrl,
   preferences,
   preview,
+  hadithPreview = SAMPLE_HADITH_PREVIEW_PAYLOAD,
   pluginSettingId,
   saved,
   debug,
@@ -242,13 +323,20 @@ export function renderSettingsPage({
   trmnlBaseUrl: string;
   preferences: UserPreferences;
   preview: NoorDailyPayload;
+  hadithPreview?: NoorDailyPayload;
   pluginSettingId: number | null;
   saved?: boolean;
   debug?: SettingsDebugContext;
   nonce?: string;
   updatedAt?: number;
 }) {
-  const modeBadge = preferences.contentType === "hadith" ? "DAILY HADITH" : "DAILY AYAH";
+  const isHadith = preferences.contentType === "hadith";
+  const active = isHadith ? hadithPreview : preview;
+  const modeBadge = isHadith ? "DAILY HADITH" : "DAILY AYAH";
+  const previewSamplesJson = JSON.stringify({
+    quran: preview,
+    hadith: hadithPreview,
+  });
   return (
     <Layout title={`Configure — ${pluginName}`} pluginName={pluginName}>
       <p class="eyebrow">Plugin Settings</p>
@@ -270,41 +358,60 @@ export function renderSettingsPage({
         class="eink-bezel"
         aria-label="Live display preview"
         data-frames={FRAME_SVGS_JSON}
+        data-samples={previewSamplesJson}
       >
-        <div id="preview-frame-top">{raw(frameTopSvg(preferences.frameStyle, modeBadge))}</div>
+        <div class="eink-frame-row">
+          <div id="preview-frame-top" style="width:100%;">
+            {raw(frameTopSvg(preferences.frameStyle, modeBadge))}
+          </div>
+          <span
+            id="preview-grade-badge"
+            class="eink-badge"
+            hidden={!active.grade}
+          >
+            {(active.grade ?? "").toUpperCase()}
+          </span>
+        </div>
         <div class="eink-body">
-          <p class="eink-arabic" lang="ar">{preview.arabic}</p>
+          <img
+            id="preview-calligraphy"
+            class="eink-calligraphy"
+            src={withScript(active.arabic_image_url ?? "", preferences.script)}
+            alt={active.reference ?? "Arabic calligraphy"}
+          />
           <p
             id="preview-translit"
             class="eink-translit"
-            hidden={!preferences.showTransliteration || preferences.contentType === "hadith"}
+            hidden={!preferences.showTransliteration || isHadith || !active.transliteration}
           >
-            {preview.transliteration}
+            {active.transliteration ?? ""}
           </p>
           <p
             id="preview-translation"
             class="eink-translation"
             hidden={preferences.translation === "none"}
           >
-            {preview.translation}
+            {active.translation ?? ""}
           </p>
         </div>
         <div id="preview-frame-divider">{raw(dividerSvg(preferences.frameStyle))}</div>
         <div class="eink-footer">
           <div class="eink-ref">
-            <strong>{preview.reference}</strong>
-            <span lang="ar">{preview.arabic_reference}</span>
+            <strong id="preview-ref-en">{active.reference}</strong>
+            <span id="preview-ref-ar" lang="ar">{active.arabic_reference}</span>
           </div>
           <div id="preview-qr" class="eink-qr" hidden={!preferences.showQr}>
-            <span>Listen &amp; Tafsir</span>
-            <span class="eink-qr-box" aria-hidden="true" />
+            <span id="preview-qr-label">
+              {isHadith ? "Read on Sunnah.com" : "Listen & Tafsir"}
+            </span>
+            {raw(QR_ICON_SVG)}
           </div>
         </div>
         <div class="eink-titlebar">
           <span class="eink-titlebar-left">
             {pluginName} · <span id="preview-mode-label">{modeBadge}</span>
           </span>
-          <span>Preview</span>
+          <span>Live Preview</span>
         </div>
       </section>
 
@@ -357,6 +464,12 @@ export function renderSettingsPage({
                   value={id}
                   checked={preferences.script === id}
                 />
+                <div class="script-sample">
+                  <img
+                    src={`/api/calligraphy?type=quran&ref=94%3A6&script=${id}&width=720&size=lg&format=svg`}
+                    alt={`${label} calligraphy sample`}
+                  />
+                </div>
                 <span class="option-title">{label}</span>
                 <span class="option-desc">{description}</span>
               </label>

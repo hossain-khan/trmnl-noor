@@ -12,6 +12,7 @@ import {
   isVerseLength,
   preferencesFor,
   resolveDeviceProfile,
+  SAMPLE_HADITH_PREVIEW_PAYLOAD,
   SAMPLE_PREVIEW_PAYLOAD,
 } from "./data.js";
 import { buildCacheKey, cachedJsonValue } from "./noor/cache.js";
@@ -569,14 +570,33 @@ export function createApp(deps: AppDependencies): Hono {
     }
 
     const now = nowMs();
+    const origin = new URL(c.req.url).origin;
     const preferences = preferencesFor(installation);
+    const [liveQuran, liveHadith] = await Promise.all([
+      resolveDailyPassage({
+        origin,
+        preferences: { ...preferences, contentType: "quran" },
+        deviceWidth: 800,
+        utcOffsetSeconds: installation.utcOffset || 0,
+        store,
+        nowMs: now,
+      }).catch(() => SAMPLE_PREVIEW_PAYLOAD),
+      resolveDailyPassage({
+        origin,
+        preferences: { ...preferences, contentType: "hadith" },
+        deviceWidth: 800,
+        utcOffsetSeconds: installation.utcOffset || 0,
+        store,
+        nowMs: now,
+      }).catch(() => SAMPLE_HADITH_PREVIEW_PAYLOAD),
+    ]);
     const debug = config.showDebugInspector
       ? {
           lastMarkup: await store.getLastMarkup(installation.userUuid ?? installation.accessToken),
           mergeVariablesPreview: buildMarkupResponse({
             pluginName: config.pluginName,
             installation,
-            payload: SAMPLE_PREVIEW_PAYLOAD,
+            payload: preferences.contentType === "hadith" ? liveHadith : liveQuran,
           }).merge_variables,
         }
       : undefined;
@@ -586,7 +606,8 @@ export function createApp(deps: AppDependencies): Hono {
         pluginName: config.pluginName,
         trmnlBaseUrl: config.trmnlBaseUrl,
         preferences,
-        preview: SAMPLE_PREVIEW_PAYLOAD,
+        preview: liveQuran,
+        hadithPreview: liveHadith,
         pluginSettingId: installation.pluginSettingId,
         debug,
         nonce: c.get("secureHeadersNonce"),
@@ -685,13 +706,32 @@ export function createApp(deps: AppDependencies): Hono {
       return c.redirect(returnUrl, 302);
     }
 
+    const origin = new URL(c.req.url).origin;
+    const [liveQuran, liveHadith] = await Promise.all([
+      resolveDailyPassage({
+        origin,
+        preferences: { ...updatedPrefs, contentType: "quran" },
+        deviceWidth: 800,
+        utcOffsetSeconds: updated.utcOffset || 0,
+        store,
+        nowMs: now,
+      }).catch(() => SAMPLE_PREVIEW_PAYLOAD),
+      resolveDailyPassage({
+        origin,
+        preferences: { ...updatedPrefs, contentType: "hadith" },
+        deviceWidth: 800,
+        utcOffsetSeconds: updated.utcOffset || 0,
+        store,
+        nowMs: now,
+      }).catch(() => SAMPLE_HADITH_PREVIEW_PAYLOAD),
+    ]);
     const debug = config.showDebugInspector
       ? {
           lastMarkup: await store.getLastMarkup(updated.userUuid ?? updated.accessToken),
           mergeVariablesPreview: buildMarkupResponse({
             pluginName: config.pluginName,
             installation: updated,
-            payload: SAMPLE_PREVIEW_PAYLOAD,
+            payload: updatedPrefs.contentType === "hadith" ? liveHadith : liveQuran,
           }).merge_variables,
         }
       : undefined;
@@ -701,7 +741,8 @@ export function createApp(deps: AppDependencies): Hono {
         pluginName: config.pluginName,
         trmnlBaseUrl: config.trmnlBaseUrl,
         preferences: updatedPrefs,
-        preview: SAMPLE_PREVIEW_PAYLOAD,
+        preview: liveQuran,
+        hadithPreview: liveHadith,
         pluginSettingId: updated.pluginSettingId,
         saved: true,
         debug,
