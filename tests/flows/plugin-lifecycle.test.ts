@@ -185,6 +185,7 @@ describe("TRMNL 3P plugin lifecycle", () => {
     );
     expect(calRes.status).toBe(200);
     expect(calRes.headers.get("content-type")).toContain("image/svg+xml");
+    expect(calRes.headers.get("cross-origin-resource-policy")).toBe("cross-origin");
     expect(await calRes.text()).toContain("<path");
 
     // 6c. GET /api/daily returns CORS-enabled public JSON with same-origin calligraphy URL
@@ -193,6 +194,7 @@ describe("TRMNL 3P plugin lifecycle", () => {
     );
     expect(dailyRes.status).toBe(200);
     expect(dailyRes.headers.get("access-control-allow-origin")).toBe("*");
+    expect(dailyRes.headers.get("cross-origin-resource-policy")).toBe("cross-origin");
     const dailyJson = (await dailyRes.json()) as { has_data: boolean; arabic_image_url: string };
     expect(dailyJson.has_data).toBe(true);
     expect(dailyJson.arabic_image_url).toMatch(/^https:\/\/noor\.example\/api\/calligraphy\?/);
@@ -205,6 +207,7 @@ describe("TRMNL 3P plugin lifecycle", () => {
     );
     expect(qrRes.status).toBe(200);
     expect(qrRes.headers.get("content-type")).toContain("image/svg+xml");
+    expect(qrRes.headers.get("cross-origin-resource-policy")).toBe("cross-origin");
     expect(await qrRes.text()).toContain('shape-rendering="crispEdges"');
 
     // 7. Uninstall webhook
