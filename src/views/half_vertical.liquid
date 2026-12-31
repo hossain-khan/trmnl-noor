@@ -1,17 +1,3 @@
-{% comment %}
-  ============================================================================
-  HALF_VERTICAL.LIQUID — Noor: Quran & Hadith (400x480 OG)
-  ============================================================================
-  Spatial plan:
-  - Narrow (400px), tall (~368px content height).
-  - Top: Compact geometric ornament + mode badge.
-  - Center (stretch): Stacked Arabic (RTL) + divider + Translation.
-    Uses `data-content-limiter="true"` + character-length font step-downs
-    with zero `data-clamp` ellipsis truncation on scripture.
-  - Bottom: English & Arabic reference (cuts QR code to preserve readability).
-  ============================================================================
-{% endcomment %}
-
 <div class="layout layout--col gap--xsmall lg:gap--small">
   {% if content_ready %}
 
@@ -59,8 +45,4 @@
   {% endif %}
 </div>
 
-{% assign hv_instance_class = "" %}
-{% if resolved_instance.size > 10 %}
-  {% assign hv_instance_class = "portrait:hidden lg:portrait:block" %}
-{% endif %}
 {% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: resolved_instance, instance_class: hv_instance_class %}

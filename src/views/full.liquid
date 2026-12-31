@@ -1,22 +1,8 @@
-{% comment %}
-  ============================================================================
-  FULL.LIQUID — Noor: Quran & Hadith (800x480 OG / 1040x780 X / 2560x1440 Frame)
-  ============================================================================
-  Spatial plan:
-  - Top: Configurable 1-bit geometric ornament + mode/grade badge
-  - Center (stretch): Arabic text (RTL) + optional transliteration + translation
-    Dynamically scales typography by total character length + Framework 3.4
-    `data-content-limiter="true"` so scripture is never truncated with `...`.
-  - Bottom: Geometric divider + Reference (English & Arabic) + optional QR code
-  ============================================================================
-{% endcomment %}
-
 <div class="layout layout--col {% if total_chars > 500 %}gap--xsmall lg:gap--small{% else %}gap--small lg:gap--medium{% endif %}">
   {% if content_ready %}
 
   {% render "noor_frame_top", style: frame_style, badge_label: full_mode_badge, grade_label: grade_text, is_frame: is_frame, compact: false %}
 
-  {% comment %} Center Reflection Block — never clamps scripture with `...` {% endcomment %}
   <div class="content flex flex--col flex--center {% if total_chars > 500 %}gap--xsmall lg:gap--small{% elsif total_chars > 260 %}gap--small lg:gap--medium{% else %}gap--medium lg:gap--large{% endif %} stretch text--center w--full w--max-full w--min-0 px--2 lg:px--4">
     {% if calligraphy_url_full != "" %}
     <img class="image image--adaptive {% if is_frame %}w--full{% else %}w--auto{% endif %} w--max-full h--auto {% if is_frame %}h--max-[68cqh]{% else %}h--max-[44cqh]{% endif %} object--contain mx--auto" src="{{ calligraphy_url_full }}" alt="{{ ref_text | default: 'Arabic calligraphy' }}">
@@ -41,7 +27,6 @@
 
   {% render "noor_divider", style: frame_style, is_frame: is_frame %}
 
-  {% comment %} Footer: Source Reference + Optional Built-in QR Code {% endcomment %}
   <div class="flex flex--row flex--center-y gap--medium w--full w--max-full w--min-0 pb--1 lg:pb--2">
     <div class="flex flex--col flex--left gap--xsmall stretch w--min-0 text--left">
       {% if ref_text != "" %}

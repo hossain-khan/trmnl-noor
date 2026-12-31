@@ -1,0 +1,41 @@
+# Cloudflare Workers configuration for TRMNL Third Party Plugin
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+# TRMNL 3P Docs: https://docs.trmnl.com/go/plugin-marketplace/introduction
+
+name = "trmnl-noor"
+main = "src/adapters/cloudflare/worker.ts"
+compatibility_date = "2025-12-01"
+keep_vars = true
+observability = { enabled = true }
+
+# Bundle .liquid views as plain text modules (matching vitest.config.ts)
+[[rules]]
+type = "Text"
+globs = ["**/*.liquid"]
+fallthrough = true
+
+# Workers KV namespace for storing user installations, tokens, preferences, and cached daily passages.
+# Before first deploy, create your KV namespace with:
+#   npx wrangler kv namespace create PLUGIN_KV
+# and replace the placeholder `id` below with the returned 32-char Namespace ID.
+[[kv_namespaces]]
+binding = "PLUGIN_KV"
+id = "REPLACE_WITH_PLUGIN_KV_NAMESPACE_ID"
+
+[assets]
+directory = "./assets/public"
+
+[vars]
+PLUGIN_NAME = "Noor: Quran & Hadith"
+PLUGIN_DESCRIPTION = "Daily Quran verses & Sahih Hadith"
+NOOR_API_BASE_URL = "https://api.trmnl.us/noor/v1"
+TRMNL_BASE_URL = "https://trmnl.com"
+# Set to "true" ONLY in local dev (.dev.vars) to allow unauthenticated `trmnlp serve` previews
+ALLOW_DEV_PREVIEW = "false"
+# Keep debug inspector disabled in production
+SHOW_DEBUG_INSPECTOR = "false"
+
+# Secrets (set with `npx wrangler secret put <NAME>`, never commit values here):
+# - TRMNL_CLIENT_ID     : Client ID from https://trmnl.com/plugins/my (used as JWT `aud`)
+# - TRMNL_CLIENT_SECRET : Client Secret from https://trmnl.com/plugins/my (reserved)
+# - SESSION_SECRET      : Random 32+ char secret for signing Management UI session cookies

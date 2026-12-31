@@ -1,20 +1,6 @@
-{% comment %}
-  ============================================================================
-  HALF_HORIZONTAL.LIQUID — Noor: Quran & Hadith (800x240 OG)
-  ============================================================================
-  Spatial plan:
-  - Wide & shallow (~144px height on OG).
-  - Top: Minimal header bar with mode badge + reference.
-  - Main: 2-column horizontal Grid in landscape (Translation left, Arabic right)
-    using `data-content-limiter="true"` + character-length font step-downs
-    with zero `data-clamp` ellipsis truncation on scripture.
-  ============================================================================
-{% endcomment %}
-
 <div class="layout layout--col gap--xsmall lg:gap--small">
   {% if content_ready %}
 
-  {% comment %} Compact Header Row {% endcomment %}
   <div class="flex flex--row flex--center-y gap--small w--full w--min-0">
     <span class="label {% if is_frame %}label--large{% else %}label--small lg:label--base{% endif %} label--outline">{{ mode_badge }}</span>
     {% if grade_text != "" %}
@@ -72,9 +58,4 @@
   {% endif %}
 </div>
 
-{% if content_ready %}
-  {% assign hh_instance = ar_ref_text %}
-{% else %}
-  {% assign hh_instance = "" %}
-{% endif %}
 {% render "title_bar", icon: plugin_icon_data_uri, title: resolved_title, instance: hh_instance %}

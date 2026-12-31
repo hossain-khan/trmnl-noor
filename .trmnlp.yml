@@ -1,33 +1,22 @@
-# TRMNL Local Preview Configuration (.trmnlp.yml)
-# Local-only dev-server config — not uploaded to TRMNL.
+# TRMNL Local Preview Configuration (.trmnlp.yml) — Third Party Plugin Mode
+# Docs: https://github.com/usetrmnl/trmnlp#third-party-plugins
 ---
 watch:
   - .trmnlp.yml
-  - src
+  - src/views
 
-custom_fields:
-  content_type: "quran"
-  translation: "en.sahih"
-  show_transliteration: "false"
-  script: "uthmani"
-  frame_style: "andalusian"
-  selection_mode: "curated"
-  verse_length: "auto"
-  show_qr: "true"
-
-variables:
-  has_data: true
-  type: "quran"
-  arabic: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا"
-  arabic_image_url: "https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg"
-  translation: "Allah does not charge a soul except with that within its capacity."
-  transliteration: "La yukallifullahu nafsan illa wus'aha"
-  reference: "Al-Baqarah • 2:286"
-  arabic_reference: "سورة البقرة • ٢٨٦"
-  grade: null
-  source_url: "https://quran.com/2/286"
-  provider_used: "alquran.cloud"
-  date: "2026-12-17"
-  trmnl:
-    plugin_settings:
-      instance_name: "Noor: Quran & Hadith"
+# Points `trmnlp serve`, `build`, and `test` at your Third Party plugin's /markup endpoint.
+#
+# Local preview workflow:
+#   1. Copy `.dev.vars.example` to `.dev.vars` (enables ALLOW_DEV_PREVIEW=true)
+#   2. Start Wrangler in terminal 1: `npm run dev` (listens on port 8787)
+#   3. Start trmnlp in terminal 2:   `npm run serve`
+#
+# Note: If running `trmnlp` via Docker (bin/trmnlp without the local Ruby gem),
+# replace `localhost` with `host.docker.internal` while running `serve` or `build`.
+# Automated visual tests (`npm run test:visual`) mock this URL in-process and do
+# not require Wrangler to be running.
+third_party:
+  plugin_markup_url: http://localhost:8787/markup
+  access_token: dev-local-token
+  user_uuid: 00000000-0000-4000-8000-000000000000
