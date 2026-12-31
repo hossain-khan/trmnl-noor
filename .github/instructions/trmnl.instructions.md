@@ -31,7 +31,7 @@ This repository includes TRMNL's official local preview and testing CLI wrapper 
    ```bash
    ./bin/trmnlp lint --format json
    ```
-   Runs all 36 TRMNL lint checks validating `src/settings.yml`, custom fields, Liquid filters/syntax, Framework 3.4 classes/prefixes, and 100 KB upload limits.
+   Runs `tsc --noEmit`, `scripts/check-markup.ts` (3P Framework 3.4 rules), and `vitest run` (`npm run validate`).
 2. **Headless Browser Verification & Publishable Recipe Suite**:
    ```bash
    ./bin/trmnlp test --report report
@@ -61,4 +61,4 @@ This repository includes TRMNL's official local preview and testing CLI wrapper 
 - **Step Down `value--*` for Long Text**: `data-fit-value` / `data-value-fit-max-height` constrains height, not single-word width; step down initial `value--*` sizes in Liquid when strings are long.
 - **Portrait Breakpoint Cascade**: Override `md:*` / `lg:*` with `md:portrait:*` and `lg:portrait:*` (and `portrait:grid--cols-1` for OG portrait), plus `data-clamp` on secondary cards.
 - **Color, Lists, Images & Charts**: Test color panels (`palette: 'color-4bwry'` / `npm run build:color`), use `smart_list` (`data-overflow-max-cols` with one `.column`), add `image-dither` to content `<img>` tags (`image--adaptive` on 24×24 icons), use `border--h-10`–`75` and `data-table-overflow-counter`, and wrap charts in `TRMNLCharts.watch()` using `TRMNLPaint.px()` and `TRMNLCharts.series()`.
-- **Approved `author_bio` Categories**: Check `https://trmnl.com/api/categories` before setting `category:` in `src/settings.yml` (unapproved entries fail `trmnlp push` with HTTP 422).
+- **Approved `author_bio` Categories**: Check `https://trmnl.com/api/categories` when configuring the plugin's marketplace listing at `https://trmnl.com/plugins/my`.

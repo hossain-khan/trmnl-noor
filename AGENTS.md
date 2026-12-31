@@ -28,25 +28,22 @@ This repository also integrates **[`usetrmnl/trmnl-agent-skills`](https://github
 ## 2. Project Layout (`trmnlp` Standard)
 
 ```text
-trmnl-plugin-template/
-├── .trmnlp.yml                   # Local dev config, mock custom_fields & sample merge variables
+trmnl-noor/  (see ARCHITECTURE.md for the full 3P Cloudflare Worker layout)
+├── .trmnlp.yml                   # Local preview config (third_party mode -> localhost:8787/markup)
 ├── bin/trmnlp                    # Official CLI wrapper (local `trmnl_preview` gem or `trmnl/trmnlp` Docker image)
-├── src/
-│   ├── settings.yml              # Plugin configuration, framework_version, polling/webhook settings & custom_fields
-│   ├── shared.liquid             # Shared Liquid variables, inline SVG icon, and reusable `{% template %}` partials
-│   ├── full.liquid               # Full screen view (800×480 OG / 1040×780 X)
+├── src/views/                    # 3P Framework 3.4 Liquid templates (no settings.yml or trmnl.* globals)
+│   ├── shared.liquid             # Inline SVG icon, 4 Islamic geometric frame templates, divider, error & title bar
+│   ├── full.liquid               # Full screen view (800×480 OG / 1040×780 X / 2560×1440 Frame)
 │   ├── half_horizontal.liquid    # Half horizontal view (800×240)
 │   ├── half_vertical.liquid      # Half vertical view (400×480)
-│   ├── quadrant.liquid           # Quadrant view (400×240)
-│   ├── transform.js.example      # Optional JavaScript serverless transform template
-│   └── transform.py.example      # Optional Python serverless transform template
+│   └── quadrant.liquid           # Quadrant view (400×240)
 ├── docs/
 │   └── layout-audit/
 │       ├── layout-render-assessments.json  # JSON source of truth for per-screenshot visual audit & findings
 │       ├── layout-audit-report.html        # Generated self-contained HTML audit report (do not hand-edit)
 │       └── README.md                       # Audit rubric, workflow, schema & copy-paste AI reviewer prompt
 ├── scripts/
-│   ├── generate-layout-tests-md.js         # Builds tests/LAYOUT_TESTS.md & tests/images/ from report/report.json
+│   ├── generate-layout-tests-md.cjs        # Builds tests/LAYOUT_TESTS.md & tests/images/ from report/report.json
 │   ├── generate-layout-audit-report.py     # Validates layout-render-assessments.json & generates HTML report
 │   └── generate-contact-sheets.py          # Optional Pillow helper to tile 4 views into _build/contact-sheets/
 ├── tests/
@@ -67,7 +64,7 @@ Whenever you create or modify files in `src/` or `.trmnlp.yml`, **always** run t
 ```bash
 ./bin/trmnlp lint --format json
 ```
-Runs all 36 official TRMNL lint checks against `src/settings.yml`, custom field definitions, Liquid filters/syntax, Framework 3.4 classes/prefixes, and upload size limits (`<= 100 KB`). Fix all reported issues before proceeding.
+Runs 3P markup checks via `npm run check:markup` (`scripts/check-markup.ts`) verifying Framework 3.4 rules, no `<style>`, no inline styles, no emojis, and no `trmnl.*` / `custom_fields_values` globals.
 
 ### Step 2: Headless Browser & Publishable Recipe Tests (`trmnlp test`)
 ```bash
@@ -104,7 +101,7 @@ npm run layout:audit     # Validate 100% coverage in layout-render-assessments.j
 - **Horizontal Blowout Prevention**: Add `w--full w--max-full w--min-0` on flex/grid containers (`.item`, `.content`, `.flex`) and `data-fit-value="true"` spans so long unbreakable words or dense metrics never push past container bounds.
 - **`data-fit-value` Height vs. Width**: `data-fit-value` / `data-value-fit-max-height` constrains height, not single-word width — step down initial `value--*` sizes in Liquid (e.g. based on string length) when long words or multi-digit values appear.
 - **Portrait Breakpoint Cascade**: Stack multi-column grids across both OG and TRMNL X portrait using `portrait:grid--cols-1 md:portrait:grid--cols-1 lg:portrait:grid--cols-1`, use `md:portrait:*` / `lg:portrait:*` when overriding `md:*` / `lg:*`, and add `data-clamp` + responsive `value--*` sizes on secondary cards.
-- **Data-Variation Matrix & Visual Gallery**: Keep `tests/plugin_spec.rb` testing empty, minimal, long-text/unbreakable-word, dense, and toggled-field scenarios across `og_png`, `og_bwry` (`color-4bwry`), `v2`, and `frame` (`2560×1440`, `color-6a`) (`landscape` + `portrait`, all 4 views) alongside `amazon_kindle_2024` baseline checks. Use `now:` when recording pixel snapshots (`match_snapshot`). After `./bin/trmnlp test --report report`, run `npm run layout:report` (`node scripts/generate-layout-tests-md.js`) to regenerate `tests/LAYOUT_TESTS.md` and `tests/images/` for PR visual diffs.
+- **Data-Variation Matrix & Visual Gallery**: Keep `tests/plugin_spec.rb` testing empty, minimal, long-text/unbreakable-word, dense, and toggled-field scenarios across `og_png`, `og_bwry` (`color-4bwry`), `v2`, and `frame` (`2560×1440`, `color-6a`) (`landscape` + `portrait`, all 4 views) alongside `amazon_kindle_2024` baseline checks. Use `now:` when recording pixel snapshots (`match_snapshot`). After `./bin/trmnlp test --report report`, run `npm run layout:report` (`node scripts/generate-layout-tests-md.cjs`) to regenerate `tests/LAYOUT_TESTS.md` and `tests/images/` for PR visual diffs.
 - **Framework 3.4 Components & Media**: Use `smart_list` (`.columns` with a single `.column` and `data-overflow-max-cols`), `dithered_image` (`image-dither` on content images; `image--adaptive` on 24×24 icons), `border--h-10`–`border--h-75`, `data-table-overflow-counter`, and `TRMNLCharts.watch()` + `TRMNLCharts.options()`/`series()` + `TRMNLPaint.px()` for charts (no hex colors or fixed pixel heights).
 - **Marketplace Assets & Bio**: Ensure `512×512` `assets/icon.svg` + `assets/icon.png` are present, `author_bio.description` in `src/settings.yml` includes clear usage and scheduling/refresh tips, and `author_bio.category` uses only approved values from `https://trmnl.com/api/categories` (unapproved entries fail `trmnlp push` with HTTP 422).
 

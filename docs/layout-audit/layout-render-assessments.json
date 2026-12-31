@@ -81,7 +81,7 @@
     },
     "arabic_only": {
       "label": "Arabic Only Short Ayah (Ad-Dhuhaa 93:3, Manuscript Cartouche)",
-      "description": "Live payload from api.trmnl.us/noor/v1/daily in Arabic-only mode with Manuscript Cartouche ornament."
+      "description": "Arabic-only mode using the live Ad-Dhuhaa 93:3 payload with Manuscript Cartouche ornament."
     },
     "empty": {
       "label": "Empty / Unavailable Error State",

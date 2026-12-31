@@ -7,7 +7,7 @@ Thank you for your interest in contributing to **Noor: Quran & Hadith** for TRMN
 ### Code Style & TRMNL Framework 3.4 Rules
 
 - **Liquid templates (`src/*.liquid`)**: 2-space indentation
-- **YAML configs (`src/settings.yml`, `.trmnlp.yml`)**: 2-space indentation; follow the official [TRMNL Form Builder](https://help.trmnl.com/en/articles/10513740-custom-plugin-form-builder), [Import/Export](https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins), and [Recipe Best Practices](https://help.trmnl.com/en/articles/11395668-recipe-best-practices) guidelines (`keyname`, `field_type`, `name`, `optional`, unquoted `- Label: value` select mappings)
+- **YAML configs (`.trmnlp.yml`, workflows)**: 2-space indentation; see [ARCHITECTURE.md](ARCHITECTURE.md) for the TRMNL 3P plugin structure (note: `src/settings.yml` was removed when migrating from a polling Recipe to a Cloudflare Worker 3P plugin)
 - **Framework 3.4 first**: Always use [TRMNL Framework 3.4](https://trmnl.com/framework/docs/3.4) utilities and valid [Element Sizes](https://trmnl.com/framework/docs/3.4/element_sizes) over custom CSS
 - **No `<style>` blocks or inline styles (`style="..."`)**: Use framework classes (`stretch`, `grid`, `col--span-*`, `flex`, `gap--*`). The only standard exception is `style="width: X%"` on `.fill` inside `.progress-bar`
 - **No emojis in markup**: ePaper displays lack emoji fonts and render empty boxes (`□`). Use text labels, semantic badges (`label--success`, `label--warning`, `label--error`), or inline SVGs with `image--adaptive`

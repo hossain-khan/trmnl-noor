@@ -244,7 +244,7 @@ export interface CalligraphyUrls {
 }
 
 /**
- * Rewrites the base calligraphy SVG URL from `api.trmnl.us/noor/v1/daily` with
+ * Rewrites the base calligraphy SVG URL (e.g. `https://noor.trmnl.us/api/calligraphy`) with
  * view-, device-tier-, orientation-, and short-verse-specific `width` and `size`
  * query parameters so trimmed HarfBuzz SVGs fill each TRMNL slot cleanly.
  */

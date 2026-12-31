@@ -18,7 +18,7 @@ export interface UpstreamFetchOptions {
 }
 
 const DEFAULT_TIMEOUT_MS = 4500;
-const DEFAULT_USER_AGENT = 'trmnl-proxy-gateway/1.0 (+https://api.trmnl.us)';
+const DEFAULT_USER_AGENT = 'trmnl-noor/2.0 (+https://noor.trmnl.us)';
 
 /**
  * Standardized upstream JSON fetch with timeout, User-Agent, and optional 5xx retry.

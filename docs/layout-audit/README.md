@@ -15,7 +15,7 @@ A persistent, repeatable visual quality audit for every rendered layout screensh
 
 ## Current Coverage
 
-- **Matrix**: `10 variations × 4 devices × 2 orientations × 4 views = 320 renderings` including `dark_mode` (non-empty scenarios render the production HTTPS `api.trmnl.us` calligraphy SVG path, not the Arabic text fallback)
+- **Matrix**: `8 matching real-data variations × 4 devices × 2 orientations × 4 views = 256 renderings` including `dark_mode` (non-empty scenarios render the localized `https://noor.trmnl.us/api/calligraphy` HarfBuzz SVG path)
 - **Source**: [`tests/LAYOUT_TESTS.md`](../../tests/LAYOUT_TESTS.md) & [`tests/images/`](../../tests/images/)
 - **Guarantee**: `scripts/generate-layout-audit-report.py` scans every `tests/images/*.png` on disk and exits non-zero if any screenshot is missing an assessment, has an invalid status, or references an unknown finding.
 
