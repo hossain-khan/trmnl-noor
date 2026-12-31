@@ -134,7 +134,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'merge_variables' => vars
         }
       },
-      %r{\Ahttps://api\.trmnl\.us/noor/v1/calligraphy} => {
+      %r{\Ahttps://noor\.trmnl\.us/api/calligraphy} => {
         body: calligraphy_svg,
         headers: { 'content-type' => 'image/svg+xml' }
       }
@@ -176,7 +176,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'quadrant_title' => 'Ash-Sharh • 94:6',
           'hh_instance' => 'سورة الشرح • ٦',
           'link_url' => 'https://quran.com/94/6',
-          'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=94%3A6&script=uthmani&width=720&size=lg&format=svg'
+          'base_calligraphy_url' => 'https://noor.trmnl.us/api/calligraphy?type=quran&ref=94%3A6&script=uthmani&width=720&size=lg&format=svg'
         },
         expected_text: 'Indeed, with hardship'
       },
@@ -199,7 +199,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'quadrant_title' => 'Al-Baqarah • 2:286',
           'hh_instance' => 'سورة البقرة • ٢٨٦',
           'link_url' => 'https://quran.com/2/286',
-          'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg'
+          'base_calligraphy_url' => 'https://noor.trmnl.us/api/calligraphy?type=quran&ref=2%3A286&script=uthmani&width=720&size=lg&format=svg'
         },
         expected_text: 'Allah does not charge'
       },
@@ -224,7 +224,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'hh_instance' => 'الأربعون النووية • ٣٣',
           'link_url' => 'https://sunnah.com/nawawi40:33',
           'arabic_text' => 'عَنْ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ صلى الله عليه و سلم قَالَ: "لَوْ يُعْطَى النَّاسُ بِدَعْوَاهُمْ لَادَّعَى رِجَالٌ أَمْوَالَ قَوْمٍ وَدِمَاءَهُمْ، لَكِنَّ الْبَيِّنَةَ عَلَى الْمُدَّعِي، وَالْيَمِينَ عَلَى مَنْ أَنْكَرَ" . حَدِيثٌ حَسَنٌ، رَوَاهُ الْبَيْهَقِيّ [في"السنن" 10/252]، وَغَيْرُهُ هَكَذَا، وَبَعْضُهُ فِي "الصَّحِيحَيْنِ',
-          'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=lg&format=svg',
+          'base_calligraphy_url' => 'https://noor.trmnl.us/api/calligraphy?type=hadith&ref=nawawi%3A33&script=uthmani&width=720&size=lg&format=svg',
           'translation_text' => 'On the authority of Ibn Abbas (may Allah be pleased with him), that the Messenger of Allah (peace and blessings of Allah be upon him) said: Were people to be given everything that they claimed, men would [unjustly] claim the wealth and lives of [other] people. But, the onus of proof is upon the claimant, and the taking of an oath is upon him who denies. A hasan hadeeth narrated by al-Baihaqee and others in this form, and part of it is in the two Saheehs'
         },
         expected_text: 'onus of proof'
@@ -242,7 +242,7 @@ RSpec.describe 'Noor: Quran & Hadith' do
           'quadrant_title' => 'Ad-Dhuhaa • 93:3',
           'hh_instance' => 'سُورَةُ الضُّحَىٰ • ٣',
           'link_url' => 'https://quran.com/93/3',
-          'base_calligraphy_url' => 'https://api.trmnl.us/noor/v1/calligraphy?type=quran&ref=93%3A3&script=uthmani&width=740&size=lg&format=svg'
+          'base_calligraphy_url' => 'https://noor.trmnl.us/api/calligraphy?type=quran&ref=93%3A3&script=uthmani&width=740&size=lg&format=svg'
         },
         expected_text: 'Ad-Dhuhaa'
       },

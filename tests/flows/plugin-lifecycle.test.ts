@@ -39,12 +39,6 @@ describe("TRMNL 3P plugin lifecycle", () => {
           headers: { "content-type": "application/json" },
         });
       }
-      if (url.startsWith("https://api.trmnl.us/noor/v1/daily")) {
-        return new Response(JSON.stringify(SAMPLE_PREVIEW_PAYLOAD), {
-          status: 200,
-          headers: { "content-type": "application/json" },
-        });
-      }
       return new Response("Not Found", { status: 404 });
     });
 
