@@ -4,7 +4,6 @@ import { csrf } from "hono/csrf";
 import { HTTPException } from "hono/http-exception";
 import { NONCE, secureHeaders } from "hono/secure-headers";
 import {
-  fetchDailyPassage,
   isContentType,
   isFrameStyle,
   isScriptStyle,
@@ -15,6 +14,16 @@ import {
   resolveDeviceProfile,
   SAMPLE_PREVIEW_PAYLOAD,
 } from "./data.js";
+import { buildCacheKey, cachedJsonValue } from "./noor/cache.js";
+import {
+  clampCalligraphyWidth,
+  parseTrimFlag,
+  renderArabicCalligraphySvg,
+  resolveCalligraphyFontSize,
+} from "./noor/calligraphy.js";
+import { resolveDailyPassage } from "./noor/daily.js";
+import { fetchHadithWithFailover, findAllowlistedHadithRef } from "./noor/hadith.js";
+import { fetchQuranAyahWithFailover, findAllowlistedAyahRef } from "./noor/quran.js";
 import { buildMarkupResponse } from "./render.js";
 import type { PluginStore } from "./store.js";
 import { parseMarkupRequest } from "./trmnl/form.js";
@@ -142,13 +151,6 @@ export function createApp(deps: AppDependencies): Hono {
     trustedTrmnlOrigin = null;
   }
 
-  let apiOrigin: string | null = null;
-  try {
-    apiOrigin = new URL(config.noorApiBaseUrl).origin;
-  } catch {
-    apiOrigin = null;
-  }
-
   app.use(
     "*",
     secureHeaders({
@@ -158,7 +160,7 @@ export function createApp(deps: AppDependencies): Hono {
         defaultSrc: ["'self'"],
         styleSrc: ["'self'", "'unsafe-inline'"],
         scriptSrc: ["'self'", NONCE],
-        imgSrc: apiOrigin ? ["'self'", "data:", apiOrigin] : ["'self'", "data:"],
+        imgSrc: ["'self'", "data:"],
         objectSrc: ["'none'"],
         baseUri: ["'self'"],
         // Include TRMNL origin because Chromium/Safari enforce form-action on 302 redirects after POST /settings
@@ -193,6 +195,148 @@ export function createApp(deps: AppDependencies): Hono {
   );
 
   app.get("/health", (c) => c.json({ ok: true }));
+
+  /**
+   * Localized HarfBuzz 1-bit SVG Arabic Calligraphy Endpoint
+   */
+  app.get("/api/calligraphy", async (c) => {
+    const type = (c.req.query("type") ?? "").trim().toLowerCase();
+    const format = (c.req.query("format") ?? "svg").trim().toLowerCase();
+    const rawRef = c.req.query("ref");
+
+    if (type !== "quran" && type !== "hadith") {
+      return c.json(
+        { error: "invalid_type", message: 'Query parameter "type" must be "quran" or "hadith".' },
+        400,
+      );
+    }
+
+    if (format !== "svg") {
+      return c.json(
+        { error: "unsupported_format", message: "Only format=svg is supported." },
+        400,
+      );
+    }
+
+    const script = (c.req.query("script") ?? "").trim().toLowerCase() === "indopak"
+      ? "indopak"
+      : "uthmani";
+    const width = clampCalligraphyWidth(c.req.query("width"));
+    const { fontSizePx, sizeKey } = resolveCalligraphyFontSize(c.req.query("size"));
+    const trim = parseTrimFlag(c.req.query("trim"));
+    const CALLIGRAPHY_TTL_SECONDS = 2_592_000; // 30 days
+    const USER_AGENT = "trmnl-noor/2.0 (+https://noor.trmnl.us)";
+
+    let normalizedRef = "";
+    let arabicText = "";
+    let ariaLabel = "";
+
+    if (type === "quran") {
+      const ayahRef = findAllowlistedAyahRef(rawRef);
+      if (!ayahRef) {
+        return c.json(
+          { error: "invalid_ref", message: 'Reference must match an allowlisted curated Quran verse (e.g. "2:153").' },
+          400,
+        );
+      }
+      normalizedRef = `${ayahRef.surah}:${ayahRef.ayah}`;
+      const fetched = await cachedJsonValue(
+        c,
+        "noor",
+        `arabic/quran/${normalizedRef}`,
+        CALLIGRAPHY_TTL_SECONDS,
+        () =>
+          fetchQuranAyahWithFailover({
+            ref: ayahRef,
+            dayIndex: 0,
+            translation: "none",
+            showTransliteration: false,
+            allowedTiers: ["short", "medium", "long"],
+            userAgent: USER_AGENT,
+          }),
+      );
+      arabicText = fetched.arabic;
+      ariaLabel = fetched.reference;
+    } else {
+      const hadithRef = findAllowlistedHadithRef(rawRef);
+      if (!hadithRef) {
+        return c.json(
+          { error: "invalid_ref", message: 'Reference must match an allowlisted curated Hadith (e.g. "nawawi:33").' },
+          400,
+        );
+      }
+      normalizedRef = `${hadithRef.collection}:${hadithRef.number}`;
+      const fetched = await cachedJsonValue(
+        c,
+        "noor",
+        `arabic/hadith/${normalizedRef}`,
+        CALLIGRAPHY_TTL_SECONDS,
+        () =>
+          fetchHadithWithFailover({
+            ref: hadithRef,
+            dayIndex: 0,
+            allowedTiers: ["short", "medium", "long"],
+            userAgent: USER_AGENT,
+          }),
+      );
+      arabicText = fetched.arabic;
+      ariaLabel = fetched.reference;
+    }
+
+    if (!arabicText) {
+      return c.json(
+        { error: "no_arabic_text", message: "Arabic text is unavailable for this reference." },
+        400,
+      );
+    }
+
+    const cfCaches =
+      typeof caches !== "undefined"
+        ? (caches as CacheStorage & { default?: Cache }).default ?? null
+        : null;
+    const cacheKey = buildCacheKey(
+      "noor",
+      `v1.1/calligraphy/${type}/${normalizedRef}/${script}/${width}/${sizeKey}/${trim ? "trim" : "full"}/${format}`,
+    );
+
+    if (cfCaches) {
+      try {
+        const cached = await cfCaches.match(cacheKey);
+        if (cached) {
+          const hit = new Response(cached.body, cached);
+          hit.headers.set("X-Cache", "HIT");
+          return hit;
+        }
+      } catch {
+        // Proceed to render on cache read error
+      }
+    }
+
+    const svg = await renderArabicCalligraphySvg({
+      text: arabicText,
+      script,
+      width,
+      fontSizePx,
+      trim,
+      ariaLabel,
+    });
+
+    const response = c.body(svg, 200, {
+      "Content-Type": "image/svg+xml; charset=utf-8",
+      "Cache-Control": `public, max-age=${CALLIGRAPHY_TTL_SECONDS}, immutable`,
+      "X-Cache": cfCaches ? "MISS" : "BYPASS",
+    });
+
+    if (cfCaches) {
+      try {
+        c.executionCtx.waitUntil(cfCaches.put(cacheKey, response.clone()).catch(() => {}));
+      } catch {
+        // executionCtx unavailable in unit tests
+      }
+    }
+
+    return response;
+  });
 
   app.get("/docs", (c) =>
     c.html(
@@ -610,13 +754,13 @@ export function createApp(deps: AppDependencies): Hono {
       });
     }
 
-    const payload = await fetchDailyPassage({
-      apiBaseUrl: config.noorApiBaseUrl,
+    const origin = new URL(c.req.url).origin;
+    const payload = await resolveDailyPassage({
+      origin,
       preferences: prefs,
       deviceWidth: profile.width,
       utcOffsetSeconds: utcOffset,
       store,
-      fetchImpl,
       nowMs: now,
     });
 
