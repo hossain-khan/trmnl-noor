@@ -233,7 +233,7 @@ async function fetchFromFawazQuran(options: {
           ).catch(() => null)
         : Promise.resolve(null),
       showTransliteration
-        ? upstreamFetchJson<FawazAyahResponse>(`${base}/ara-quranla1/${surah}/${ayah}.min.json`, {
+        ? upstreamFetchJson<FawazAyahResponse>(`${base}/ara-quran-la1/${surah}/${ayah}.min.json`, {
             timeoutMs: 3500,
             userAgent,
           }).catch(() => null)
