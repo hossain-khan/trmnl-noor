@@ -461,11 +461,9 @@ export function renderSettingsPage({
 export function renderDocsPage({
   pluginName,
   pluginDescription,
-  origin,
 }: {
   pluginName: string;
   pluginDescription: string;
-  origin: string;
 }) {
   return (
     <Layout title={`Setup Guide — ${pluginName}`} pluginName={pluginName}>
@@ -496,58 +494,6 @@ export function renderDocsPage({
           For daily rotation aligned to your local midnight, set the refresh interval to{" "}
           <strong>6 hours</strong> or <strong>12 hours</strong>. If you choose{" "}
           <em>Random on Every Refresh</em>, any interval works.
-        </p>
-      </section>
-
-      <section class="card">
-        <h2>Endpoints</h2>
-        <pre class="api-code">{`Home:       ${origin}/
-Install:    ${origin}/install
-Installed:  ${origin}/webhook/installed
-Manage:     ${origin}/manage
-Markup:     ${origin}/markup
-Uninstall:  ${origin}/webhook/uninstalled
-Health:     ${origin}/health`}</pre>
-      </section>
-    </Layout>
-  );
-}
-
-export function renderApiDocsPage({
-  pluginName,
-  pluginDescription,
-  noorApiBaseUrl,
-}: {
-  pluginName: string;
-  pluginDescription: string;
-  noorApiBaseUrl: string;
-}) {
-  return (
-    <Layout title={`API — ${pluginName}`} pluginName={pluginName}>
-      <p class="eyebrow">Architecture</p>
-      <h1 style="font-size: clamp(1.9rem, 4vw, 2.75rem);">API Overview</h1>
-      <p class="lead">{pluginDescription}.</p>
-
-      <section class="card">
-        <h2>Upstream Data &amp; Calligraphy Backend</h2>
-        <p>
-          This Cloudflare Worker retrieves daily passages and server-shaped HarfBuzz 1-bit SVG
-          calligraphy from:
-        </p>
-        <pre class="api-code">{`Daily Passage:   GET ${noorApiBaseUrl}/daily
-Calligraphy SVG: GET ${noorApiBaseUrl}/calligraphy`}</pre>
-        <p class="hint">
-          Daily passages for <code>curated</code> and <code>sequential</code> modes are cached in
-          Cloudflare Workers KV for 3 hours per local date, preference combination, and display width tier.
-        </p>
-      </section>
-
-      <section class="card">
-        <h2>TRMNL 3P Lifecycle Contract</h2>
-        <p>
-          TRMNL calls <code>POST /markup</code> with device metadata (width, height, model, orientation)
-          and the installation Bearer token. This Worker resolves all preferences, device tiers, and SVG
-          URLs server-side and returns all four required Framework 3.4 layouts plus <code>merge_variables</code>.
         </p>
       </section>
     </Layout>
