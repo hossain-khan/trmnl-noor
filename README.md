@@ -5,14 +5,14 @@
 <h1 align="center">Noor: Quran &amp; Hadith</h1>
 
 <p align="center">
-  Daily Quran Ayah &amp; Sahih Hadith plugin for <a href="https://trmnl.com">TRMNL</a> e-ink displays — featuring server-shaped HarfBuzz 1-bit SVG calligraphy, 7 translation languages, selectable Islamic geometric frames, and built-in QR links to Quran.com &amp; Sunnah.com.
+  Daily Quran Ayah &amp; Sahih Hadith <strong>TRMNL Third Party (OAuth2) plugin</strong> on Cloudflare Workers (<a href="https://noor.trmnl.us">noor.trmnl.us</a>) — featuring a live visual configurator, server-shaped HarfBuzz 1-bit Arabic SVG calligraphy, 7 translation languages, 4 Islamic geometric frames, and built-in QR links to Quran.com &amp; Sunnah.com.
 </p>
 
 ---
 
 ## Previews
 
-| Full (`800×480` OG / `1872×1404` X) | Half Vertical (`400×480`) |
+| Full (`800×480` OG / `1040×780` X) | Half Vertical (`400×480`) |
 | :---: | :---: |
 | ![Full View](assets/demo/preview-full.png) | ![Half Vertical View](assets/demo/preview-half-vertical.png) |
 
@@ -20,104 +20,64 @@
 | :---: | :---: |
 | ![Half Horizontal View](assets/demo/preview-half-horizontal.png) | ![Quadrant View](assets/demo/preview-quadrant.png) |
 
-See the complete cross-device visual test matrix (10 scenarios × 4 devices × 2 orientations × 4 views = **320 renderings**) in [`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md) and the interactive audit report in [`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html).
+See the full cross-device visual test matrix (8 matching real-data variations × 4 devices × 2 orientations × 4 views = **256 renderings**) in [`tests/LAYOUT_TESTS.md`](tests/LAYOUT_TESTS.md) and the interactive audit report in [`docs/layout-audit/layout-audit-report.html`](docs/layout-audit/layout-audit-report.html).
 
 ---
 
 ## Features
 
-- **Quran & Sahih Hadith Modes:** Display a daily Quran Ayah, a daily Sahih Hadith (*40 Hadith Nawawi*, *Sahih al-Bukhari*, *Sahih Muslim*), or alternate automatically.
-- **HarfBuzz 1-Bit Vector Calligraphy (SVG):** Crisp, deterministic Arabic script rendered server-side via HarfBuzz WASM with full RTL contextual joining, ligatures, and *tashkeel* anchoring — zero external web fonts, zero `<style>` blocks, and automatic dark-mode inversion (`image--adaptive`).
-- **Uthmani & IndoPak Scripts:** Choose classical **Uthmani (Amiri)** or South Asian **IndoPak (Noto Naskh)** calligraphy.
-- **7 Translation Languages + Arabic-Only Mode:** English (*Saheeh International*, *The Clear Quran*), Bangla (*Taisirul Quran*), Urdu (*Jalandhry*), French (*Hamidullah*), Indonesian (*Kemenag*), Turkish (*Diyanet*), or pure **Arabic Only**.
-- **Optional Latin Transliteration:** Helpful pronunciation guide beneath Quran verses.
-- **4 Selectable 1-Bit Islamic Geometric Frames:**
-  - `andalusian` — 8-point Rub el Hizb corner medallions + hairline rule
-  - `arch` — Minimalist pointed *Mihrab* arch header
-  - `geometric_band` — Moroccan *Zellij* diamond-lattice border strip
-  - `minimal` — Clean typographic rule for maximum reading space
-- **Flexible Rotation & Length Adaptation:** Choose **Curated Collection (Daily)**, **Sequential Journey (Daily)**, or **Random on Every Refresh**, plus **Auto (Fit Screen)** / **Concise Only** / **All Lengths** passage sizing so scripture is never truncated with `...`.
-- **Built-In QR Code:** Scannable QR code on the Full view linking directly to `quran.com` (audio & tafsir) or `sunnah.com`.
-- **Pure TRMNL Framework 3.4:** Zero `<style>` blocks, zero inline styles, zero emojis; scales across TRMNL OG (1-bit/2-bit/BWRY), TRMNL X, Kindle, and TRMNL Frame (`2560×1440`, `color-6a`) in both landscape and portrait orientations.
+- **Quran & Sahih Hadith Modes:** Daily Quran Ayah, daily Sahih Hadith (*40 Hadith Nawawi*, *Sahih al-Bukhari*, *Sahih Muslim*), or alternate daily aligned to your local timezone.
+- **Visual Configurator (`/settings`):** Live preview of frames, Quran/Hadith switching, grade badges, and real **Uthmani (Amiri)** vs. **IndoPak (Noto Naskh)** HarfBuzz SVG calligraphy with sample thumbnails.
+- **7 Translation Languages + Arabic-Only Mode:** English (*Saheeh International*, *The Clear Quran*), Bangla (*Taisirul Quran*), Urdu (*Jalandhry*), French (*Hamidullah*), Indonesian (*Kemenag*), Turkish (*Diyanet*), or pure **Arabic Only**, plus optional Latin transliteration for Quran verses.
+- **4 Islamic Geometric Frames:** *Andalusian Rub el Hizb*, *Mihrab & Fanoos Lantern*, *Square Kufic Fretwork*, and *Manuscript Cartouche*.
+- **Flexible Rotation & Sizing:** Choose *Curated Collection (Daily)*, *Sequential Journey (Daily)*, or *Random on Every Refresh*, and *Auto (Fit Screen)* / *Concise Only* / *All Lengths*.
+- **Built-In QR Code:** Scannable QR link on Full view to `quran.com` or `sunnah.com`.
+- **Cross-Device TRMNL Support:** Pure Framework 3.4 views scaling across TRMNL OG (1-bit/2-bit/BWRY), TRMNL X, Kindle, and TRMNL Frame (`2560×1440`, `color-6a`) in both landscape and portrait.
 
 ---
 
-## Plugin Settings
+## Configuration Options
 
-Configured in [`src/settings.yml`](src/settings.yml) (TRMNL Plugin ID: `573675`, recommended refresh interval: **6h / 360 min** or **12h / 720 min** for daily rotation aligned to your local midnight):
+Configured visually after installing on TRMNL (recommended refresh interval: **6 hours** or **12 hours** for local-midnight daily rotation):
 
-| Field (`keyname`) | Type | Default | Options |
-| :--- | :--- | :--- | :--- |
-| `content_type` | `select` | `quran` | `quran` (Daily Quran Ayah), `hadith` (Daily Sahih Hadith), `both` (Alternate Daily) |
-| `translation` | `select` | `en.sahih` | `en.sahih`, `en.clearquran`, `bn.bengali`, `ur.jalandhry`, `fr.hamidullah`, `id.indonesian`, `tr.diyanet`, `none` (Arabic Only) |
-| `show_transliteration` | `boolean` | `false` | Display Latin transliteration beneath the Arabic verse (Quran mode) |
-| `script` | `select` | `uthmani` | `uthmani` (Amiri), `indopak` (Noto Naskh) |
-| `frame_style` | `select` | `andalusian` | `andalusian`, `arch`, `geometric_band`, `minimal` |
-| `selection_mode` | `select` | `curated` | `curated` (Daily), `sequential` (Daily), `random` (Every Refresh) |
-| `verse_length` | `select` | `auto` | `auto` (Fit Screen), `concise` (Concise Only), `any` (All Lengths) |
-| `show_qr` | `boolean` | `true` | Display scannable QR code to Quran.com or Sunnah.com on Full view |
+- **Content Mode:** `quran`, `hadith`, or `both` (alternate daily)
+- **Arabic Script Style:** `uthmani` (*Amiri Bold*) or `indopak` (*Noto Naskh Arabic*)
+- **Geometric Frame Style:** `andalusian`, `arch`, `geometric_band`, or `minimal`
+- **Translation Language:** `en.sahih`, `en.clearquran`, `bn.bengali`, `ur.jalandhry`, `fr.hamidullah`, `id.indonesian`, `tr.diyanet`, or `none`
+- **Rotation Mode:** `curated`, `sequential`, or `random`
+- **Passage Length:** `auto`, `concise`, or `any`
+- **Display Elements:** Show Transliteration (Quran mode), Show Source QR Code
 
 ---
 
-## Backend API & Data Sources
+## Architecture & Technical Details
 
-Powered by Cloudflare Workers at `https://api.trmnl.us`:
-
-- **Daily / Random Passage:** `GET https://api.trmnl.us/noor/v1/daily` (3-tier failover: *AlQuran Cloud* → *fawazahmed0/quran-api* → local fallback for Quran; *fawazahmed0/hadith-api* jsDelivr → raw GitHub → local fallback for Hadith).
-- **1-Bit Vector Calligraphy:** `GET https://api.trmnl.us/noor/v1/calligraphy` (HarfBuzz WASM glyph shaping with 30-day immutable edge caching, dynamically sized per view and orientation).
-- **OpenAPI Docs:** [`https://api.trmnl.us/docs`](https://api.trmnl.us/docs)
+See **[`ARCHITECTURE.md`](ARCHITECTURE.md)** for the full system diagram, directory layout, HTTP routes, localized Noor engine (`src/core/noor/`), 3-tier upstream failover, HarfBuzz WASM SVG calligraphy pipeline, KV/Edge caching, security controls, and CI workflow.
 
 ---
 
-## Local Development & Verification
-
-This repository uses [`trmnlp`](https://github.com/usetrmnl/trmnlp) via [`./bin/trmnlp`](bin/trmnlp) (local Ruby gem or Docker):
+## Local Development
 
 ```bash
-# Live preview server (http://localhost:4567)
-npm run serve
+# Install dependencies
+npm install
 
-# Static linter (36 official TRMNL checks)
-npm run lint
+# Run local Cloudflare Worker (copy .dev.vars.example -> .dev.vars first)
+npm run dev
 
-# Headless Firefox RSpec suite (409 examples across OG, BWRY, X, Kindle, Frame)
-npm test
+# Validate TypeScript, 3P Liquid markup & Vitest suite
+npm run validate
 
-# Build local PNG previews into _build/
-npm run build
+# Verify Worker bundle without deploying
+npx wrangler deploy --dry-run
 
-# Regenerate visual gallery & validate 320-render layout audit
+# Verify src/core/noor/data/*.json verbatim against official APIs
+python3 scripts/verify-noor-data.py
+
+# Run headless Firefox visual test matrix & audit report
+npm run test:visual
 npm run layout:report
-npm run layout:sheets
 npm run layout:audit
-
-# Push to TRMNL
-npm run push
-```
-
----
-
-## Project Structure
-
-```text
-trmnl-noor/
-├── .trmnlp.yml                   # Local dev config & mock variables
-├── bin/trmnlp                    # TRMNL CLI wrapper
-├── src/
-│   ├── settings.yml              # TRMNL plugin config & custom fields
-│   ├── shared.liquid             # Shared helpers, 1-bit SVG ornaments, per-view calligraphy URLs
-│   ├── full.liquid               # Full view (800×480 OG / 1872×1404 X / 2560×1440 Frame)
-│   ├── half_horizontal.liquid    # Half horizontal view (800×240)
-│   ├── half_vertical.liquid      # Half vertical view (400×480)
-│   └── quadrant.liquid           # Quadrant view (400×240)
-├── assets/
-│   ├── icon.svg / icon.png       # 512×512 marketplace icon
-│   └── demo/                     # Sample payload & preview screenshots
-├── tests/
-│   ├── plugin_spec.rb            # RSpec publishable recipe & 6-scenario variation tests
-│   ├── LAYOUT_TESTS.md           # Generated screenshot gallery
-│   └── images/                   # 320 rendered scenario PNGs
-└── docs/layout-audit/            # Visual audit JSON & generated HTML report
 ```
 
 ---
