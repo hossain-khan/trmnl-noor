@@ -17,7 +17,7 @@ env:
 
 jobs:
   server:
-    name: Typecheck, Markup Check & Vitest
+    name: Typecheck, Markup Check, Vitest & Workerd Smoke
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,8 +27,33 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run validate
+      - name: Verify layout audit consistency
+        run: python3 scripts/generate-layout-audit-report.py
       - name: Verify Cloudflare Worker bundle
         run: npx wrangler deploy --dry-run
+      - name: Smoke test Worker runtime (workerd)
+        run: |
+          npx wrangler dev --port 8787 --local \
+            --var ALLOW_DEV_PREVIEW:true \
+            --var SESSION_SECRET:ci-smoke-secret-0123456789abcdef \
+            > /tmp/wrangler-dev.log 2>&1 &
+          WRANGLER_PID=$!
+          trap 'kill $WRANGLER_PID 2>/dev/null || true' EXIT
+
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8787/health >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          curl -sf http://127.0.0.1:8787/health | grep -q '"ok":true'
+          curl -sf http://127.0.0.1:8787/ | grep -q 'Noor: Quran'
+          curl -sf http://127.0.0.1:8787/docs | grep -q 'Setup Guide'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/api-docs)" = "404"
+          curl -sf "http://127.0.0.1:8787/api/calligraphy?type=quran&ref=94:6&script=uthmani&width=720&size=lg&format=svg" | grep -q '<path'
+          curl -sf "http://127.0.0.1:8787/api/calligraphy?type=quran&ref=94:6&script=indopak&width=720&size=lg&format=svg" | grep -q '<path'
+          echo "Workerd smoke tests passed!"
 
   visual:
     name: Visual Tests (trmnlp)
