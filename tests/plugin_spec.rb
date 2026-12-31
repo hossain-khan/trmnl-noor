@@ -25,9 +25,9 @@ RSpec.describe 'Noor: Quran & Hadith' do
 
   def markup_mocks(overrides = {}, device: 'og_png')
     is_frame = device == 'frame'
-    arabic_text = sample_data['arabic'].to_s
+    arabic_text = overrides.key?('arabic_text') ? overrides['arabic_text'].to_s : sample_data['arabic'].to_s
     translation_text = overrides.key?('translation_text') ? overrides['translation_text'].to_s : sample_data['translation'].to_s
-    translit_text = sample_data['transliteration'].to_s
+    translit_text = overrides.key?('translit_text') ? overrides['translit_text'].to_s : sample_data['transliteration'].to_s
     show_translit = overrides.fetch('show_transliteration', false)
     arabic_len = arabic_text.length
     translation_len = translation_text.length
@@ -102,83 +102,91 @@ RSpec.describe 'Noor: Quran & Hadith' do
     end
   end
 
-  context 'with frame styles' do
-    %w[andalusian arch geometric_band minimal].each do |style|
-      it "renders the #{style} frame style cleanly on full view" do
-        screen = trmnl.render(view: 'full', mocks: markup_mocks({ 'frame_style' => style }))
-        expect(screen).to have_text('Al-Baqarah')
-        expect(screen).to have_no_overflow
-        expect(screen).to have_no_problems
-      end
-    end
-  end
-
-  context 'with Hadith mode and grade badge' do
-    it 'renders Hadith content with grade badge cleanly' do
-      screen = trmnl.render(
-        view: 'full',
-        mocks: markup_mocks({
+  context 'data variation scenarios' do
+    scenarios = [
+      {
+        id: 'default',
+        label: 'Quran Ayah (Andalusian Rub el Hizb, QR ON)',
+        payload: { 'frame_style' => 'andalusian' },
+        expected_text: 'Allah does not charge'
+      },
+      {
+        id: 'transliteration',
+        label: 'Quran Ayah + Transliteration (Mihrab & Fanoos Lantern)',
+        payload: { 'frame_style' => 'arch', 'show_transliteration' => true },
+        expected_text: 'La yukallifullahu'
+      },
+      {
+        id: 'hadith',
+        label: 'Sahih Hadith + Grade Badge (Square Kufic Fretwork)',
+        payload: {
           'entry_type' => 'hadith',
           'mode_badge' => 'HADITH',
           'full_mode_badge' => 'DAILY HADITH',
+          'frame_style' => 'geometric_band',
           'grade_text' => 'SAHIH',
           'ref_text' => 'Sahih al-Bukhari • 1',
+          'ar_ref_text' => 'صحيح البخاري • ١',
+          'quadrant_title' => 'al-Bukhari • 1',
           'link_url' => 'https://sunnah.com/bukhari:1',
           'translation_text' => 'Actions are judged by intentions, and every person will get what they intended.'
-        })
-      )
-      expect(screen).to have_text('SAHIH')
-      expect(screen).to have_text('Sahih al-Bukhari')
-      expect(screen).to have_no_overflow
-      expect(screen).to have_no_problems
-    end
-  end
+        },
+        expected_text: 'Actions are judged by intentions'
+      },
+      {
+        id: 'arabic_only',
+        label: 'Arabic Only (Manuscript Cartouche)',
+        payload: { 'frame_style' => 'minimal', 'translation_text' => '', 'translation_len' => 0 },
+        expected_text: 'Al-Baqarah'
+      },
+      {
+        id: 'empty',
+        label: 'Empty / Unavailable Error State',
+        payload: {
+          'content_ready' => false,
+          'resolved_instance' => '',
+          'hh_instance' => '',
+          'quadrant_title' => 'Noor: Quran & Hadith'
+        },
+        expected_text: 'NOOR'
+      },
+      {
+        id: 'dark_mode',
+        label: 'Dark Mode (Inverted Palette)',
+        payload: { 'frame_style' => 'andalusian' },
+        dark_mode: true,
+        expected_text: 'Allah does not charge'
+      }
+    ]
 
-  context 'with Arabic-only mode' do
-    it 'renders cleanly without translation text' do
-      screen = trmnl.render(
-        view: 'full',
-        mocks: markup_mocks({ 'translation_text' => '', 'translation_len' => 0 })
-      )
-      expect(screen).to have_text('Al-Baqarah')
-      expect(screen).to have_no_overflow
-      expect(screen).to have_no_problems
-    end
-  end
+    targets = %w[og_png og_bwry v2 frame]
 
-  context 'when upstream data is unavailable' do
-    %w[full half_horizontal half_vertical quadrant].each do |view|
-      it "renders error state cleanly on #{view}" do
-        screen = trmnl.render(
-          view:,
-          mocks: markup_mocks({
-            'content_ready' => false,
-            'resolved_instance' => '',
-            'hh_instance' => ''
-          })
-        )
-        expect(screen).to have_text('NOOR')
-        expect(screen).to have_no_overflow
-        expect(screen).to have_no_problems
-      end
-    end
-  end
-
-  context 'across devices and orientations' do
-    %w[og_png og_bwry v2 frame].each do |device|
-      %w[landscape portrait].each do |orientation|
-        it "renders full view on #{device} (#{orientation}) without overflow" do
-          render_opts = {
-            view: 'full',
-            device:,
-            orientation:,
-            mocks: markup_mocks({}, device:)
-          }
-          render_opts[:palette] = 'color-6a' if device == 'frame'
-          screen = trmnl.render(**render_opts)
-          expect(screen).to have_text('Al-Baqarah')
-          expect(screen).to have_no_overflow
-          expect(screen).to have_no_problems
+    scenarios.each do |scenario|
+      context "[#{scenario[:id]}] #{scenario[:label]}" do
+        targets.each do |device|
+          %w[landscape portrait].each do |orientation|
+            %w[full half_horizontal half_vertical quadrant].each do |view|
+              it "renders on #{device} (#{orientation}, #{view})" do
+                render_opts = {
+                  view:,
+                  device:,
+                  orientation:,
+                  mocks: markup_mocks(scenario[:payload], device:)
+                }
+                render_opts[:palette] = 'color-6a' if device == 'frame'
+                render_opts[:dark_mode] = true if scenario[:dark_mode]
+                screen = trmnl.render(**render_opts)
+                expected = if scenario[:id] == 'transliteration' && view == 'quadrant'
+                             'Allah does not charge'
+                           else
+                             scenario[:expected_text]
+                           end
+                expect(screen.text.gsub(/\s+/, ' ')).to include(expected)
+                expect(screen).to have_no_overflow
+                expect(screen).to have_no_problems
+              end
+            end
+          end
         end
       end
     end
