@@ -14,13 +14,10 @@ type = "Text"
 globs = ["**/*.liquid"]
 fallthrough = true
 
-# Workers KV namespace for storing user installations, tokens, preferences, and cached daily passages.
-# Before first deploy, create your KV namespace with:
-#   npx wrangler kv namespace create PLUGIN_KV
-# and replace the placeholder `id` below with the returned 32-char Namespace ID.
+# TRMNL_NOOR_PLUGIN stores user installations, tokens, preferences, and cached daily passages.
 [[kv_namespaces]]
 binding = "PLUGIN_KV"
-id = "REPLACE_WITH_PLUGIN_KV_NAMESPACE_ID"
+id = "a66d5c38ec5f43a1a6444ea829b83c5b"
 
 [assets]
 directory = "./assets/public"
