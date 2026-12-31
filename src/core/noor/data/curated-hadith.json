@@ -1,42 +1,236 @@
 [
-  { "collection": "nawawi", "number": 1, "short": false, "length_tier": "long" },
-  { "collection": "nawawi", "number": 5, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 7, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 9, "short": false, "length_tier": "medium" },
-  { "collection": "nawawi", "number": 11, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 12, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 13, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 15, "short": false, "length_tier": "medium" },
-  { "collection": "nawawi", "number": 16, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 17, "short": false, "length_tier": "medium" },
-  { "collection": "nawawi", "number": 18, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 20, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 21, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 23, "short": false, "length_tier": "long" },
-  { "collection": "nawawi", "number": 26, "short": false, "length_tier": "long" },
-  { "collection": "nawawi", "number": 27, "short": false, "length_tier": "long" },
-  { "collection": "nawawi", "number": 31, "short": false, "length_tier": "medium" },
-  { "collection": "nawawi", "number": 32, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 33, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 34, "short": false, "length_tier": "medium" },
-  { "collection": "nawawi", "number": 35, "short": false, "length_tier": "long" },
-  { "collection": "nawawi", "number": 39, "short": true, "length_tier": "short" },
-  { "collection": "nawawi", "number": 40, "short": false, "length_tier": "medium" },
-  { "collection": "nawawi", "number": 41, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 1, "short": false, "length_tier": "long" },
-  { "collection": "bukhari", "number": 10, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 13, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 5027, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 6018, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 6114, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 6116, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 6412, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 6464, "short": true, "length_tier": "short" },
-  { "collection": "bukhari", "number": 6465, "short": false, "length_tier": "medium" },
-  { "collection": "muslim", "number": 55, "short": true, "length_tier": "short" },
-  { "collection": "muslim", "number": 223, "short": false, "length_tier": "long" },
-  { "collection": "muslim", "number": 2564, "short": false, "length_tier": "long" },
-  { "collection": "muslim", "number": 2588, "short": true, "length_tier": "short" },
-  { "collection": "muslim", "number": 2699, "short": false, "length_tier": "long" },
-  { "collection": "muslim", "number": 2999, "short": false, "length_tier": "medium" }
+  {
+    "collection": "nawawi",
+    "number": 1,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "nawawi",
+    "number": 5,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 7,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 9,
+    "short": false,
+    "length_tier": "medium"
+  },
+  {
+    "collection": "nawawi",
+    "number": 11,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 12,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 13,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 15,
+    "short": false,
+    "length_tier": "medium"
+  },
+  {
+    "collection": "nawawi",
+    "number": 16,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 17,
+    "short": false,
+    "length_tier": "medium"
+  },
+  {
+    "collection": "nawawi",
+    "number": 18,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 20,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 21,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 23,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "nawawi",
+    "number": 26,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "nawawi",
+    "number": 27,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "nawawi",
+    "number": 31,
+    "short": false,
+    "length_tier": "medium"
+  },
+  {
+    "collection": "nawawi",
+    "number": 32,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 33,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 34,
+    "short": false,
+    "length_tier": "medium"
+  },
+  {
+    "collection": "nawawi",
+    "number": 35,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "nawawi",
+    "number": 39,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "nawawi",
+    "number": 40,
+    "short": false,
+    "length_tier": "medium"
+  },
+  {
+    "collection": "nawawi",
+    "number": 41,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 1,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "bukhari",
+    "number": 10,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 13,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 5027,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6018,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6114,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6116,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6412,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6464,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "bukhari",
+    "number": 6465,
+    "short": false,
+    "length_tier": "medium"
+  },
+  {
+    "collection": "muslim",
+    "number": 223,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "muslim",
+    "number": 2564,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "muslim",
+    "number": 2588,
+    "short": true,
+    "length_tier": "short"
+  },
+  {
+    "collection": "muslim",
+    "number": 2699,
+    "short": false,
+    "length_tier": "long"
+  },
+  {
+    "collection": "muslim",
+    "number": 2999,
+    "short": false,
+    "length_tier": "medium"
+  }
 ]
