@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "title": "Noor: Quran & Hadith (3P Plugin) — Layout Render Audit",
-  "subtitle": "6 variations × 4 devices × 2 orientations × 4 views = 192 renderings (adaptive production HTTPS calligraphy SVGs)",
+  "subtitle": "8 matching real-data variations × 4 devices × 2 orientations × 4 views = 256 renderings",
   "updated_at": "2026-12-30",
-  "audited_commit": "0d75cb5",
+  "audited_commit": "5564211",
   "source_gallery": "tests/LAYOUT_TESTS.md / tests/images/",
   "status_legend": {
     "pass": {
@@ -14,7 +14,7 @@
     "warning": {
       "icon": "⚠️",
       "label": "Warning",
-      "description": "Functional and free of hard overflow/clipping, but exhibits visible polish or test-fixture issues."
+      "description": "Functional and free of hard overflow/clipping, but exhibits visible polish issues."
     },
     "broken": {
       "icon": "❌",
@@ -59,29 +59,37 @@
     }
   },
   "variations": {
-    "default": {
-      "label": "Quran Ayah (Andalusian Rub el Hizb, QR ON)",
-      "description": "Default 3P payload (Al-Baqarah 2:286) with Andalusian Rub el Hizb ornament, English translation, and Quran.com QR link."
+    "small": {
+      "label": "Small Quran Ayah + Short Translation (Ash-Sharh 94:6)",
+      "description": "1:1 matching short verse with Manuscript Cartouche ornament and enlarged short-verse calligraphy preset."
+    },
+    "medium": {
+      "label": "Medium Quran Ayah + Medium Translation (Al-Baqarah 2:153)",
+      "description": "1:1 matching medium verse with Andalusian Rub el Hizb ornament, English translation, and Quran.com QR link."
+    },
+    "large": {
+      "label": "Large Quran Ayah + Full Translation (Al-Baqarah 2:286)",
+      "description": "1:1 matching full-length verse (~580-char translation) with Andalusian Rub el Hizb ornament and auto-scaled typography."
     },
     "transliteration": {
-      "label": "Quran Ayah + Transliteration (Mihrab & Fanoos Lantern)",
-      "description": "Al-Baqarah 2:286 with Mihrab & Fanoos Lantern arch header and Latin transliteration enabled (intentionally hidden on quadrant)."
+      "label": "Medium Quran Ayah + Transliteration (Mihrab & Fanoos Lantern)",
+      "description": "1:1 matching Al-Baqarah 2:153 with Mihrab & Fanoos Lantern arch header and Latin transliteration ON (hidden on quadrant)."
     },
     "hadith": {
-      "label": "Sahih Hadith + Grade Badge (Square Kufic Fretwork)",
-      "description": "Sahih al-Bukhari 1 with Square Kufic Fretwork border, SAHIH inverted grade badge, and Sunnah.com QR link."
+      "label": "Full Hadith + Translation (40 Hadith Nawawi 33, Square Kufic)",
+      "description": "1:1 matching full Arabic & English 40 Hadith Nawawi 33 with Square Kufic Fretwork border, HASAN badge, and Sunnah.com QR link."
     },
     "arabic_only": {
-      "label": "Arabic Only (Manuscript Cartouche)",
-      "description": "Arabic-only mode (translation_text omitted) framed with the Manuscript Cartouche ornament."
+      "label": "Arabic Only Short Ayah (Ad-Dhuhaa 93:3, Manuscript Cartouche)",
+      "description": "Live payload from api.trmnl.us/noor/v1/daily in Arabic-only mode with Manuscript Cartouche ornament."
     },
     "empty": {
       "label": "Empty / Unavailable Error State",
       "description": "Fallback error_state rendered when content_ready is false, with no stale references or dates."
     },
     "dark_mode": {
-      "label": "Dark Mode (Inverted Palette)",
-      "description": "Inverted black-background rendering verifying image--adaptive calligraphy SVG, white-on-black text, and QR white quiet zone."
+      "label": "Dark Mode (Medium Quran Ayah, Inverted Palette)",
+      "description": "Inverted black-background rendering of Al-Baqarah 2:153 verifying image--adaptive calligraphy and QR quiet zone."
     }
   },
   "findings": {},
@@ -95,7 +103,7 @@
       "image": "tests/images/arabic_only-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (landscape)."
+      "assessment": "Matching real-data arabic_only render on frame (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-frame-landscape-half_horizontal",
@@ -106,7 +114,7 @@
       "image": "tests/images/arabic_only-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on frame (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-frame-landscape-half_vertical",
@@ -117,7 +125,7 @@
       "image": "tests/images/arabic_only-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on frame (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-frame-landscape-quadrant",
@@ -128,7 +136,7 @@
       "image": "tests/images/arabic_only-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on frame (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-frame-portrait-full",
@@ -139,7 +147,7 @@
       "image": "tests/images/arabic_only-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (portrait)."
+      "assessment": "Matching real-data arabic_only render on frame (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-frame-portrait-half_horizontal",
@@ -150,7 +158,7 @@
       "image": "tests/images/arabic_only-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on frame (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-frame-portrait-half_vertical",
@@ -161,7 +169,7 @@
       "image": "tests/images/arabic_only-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on frame (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-frame-portrait-quadrant",
@@ -172,7 +180,7 @@
       "image": "tests/images/arabic_only-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on frame (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-landscape-full",
@@ -183,7 +191,7 @@
       "image": "tests/images/arabic_only-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_bwry (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-landscape-half_horizontal",
@@ -194,7 +202,7 @@
       "image": "tests/images/arabic_only-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_bwry (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-landscape-half_vertical",
@@ -205,7 +213,7 @@
       "image": "tests/images/arabic_only-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_bwry (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-landscape-quadrant",
@@ -216,7 +224,7 @@
       "image": "tests/images/arabic_only-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_bwry (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-portrait-full",
@@ -227,7 +235,7 @@
       "image": "tests/images/arabic_only-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_bwry (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-portrait-half_horizontal",
@@ -238,7 +246,7 @@
       "image": "tests/images/arabic_only-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_bwry (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-portrait-half_vertical",
@@ -249,7 +257,7 @@
       "image": "tests/images/arabic_only-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_bwry (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_bwry-portrait-quadrant",
@@ -260,7 +268,7 @@
       "image": "tests/images/arabic_only-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_bwry (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-landscape-full",
@@ -271,7 +279,7 @@
       "image": "tests/images/arabic_only-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_png (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-landscape-half_horizontal",
@@ -282,7 +290,7 @@
       "image": "tests/images/arabic_only-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_png (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-landscape-half_vertical",
@@ -293,7 +301,7 @@
       "image": "tests/images/arabic_only-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_png (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-landscape-quadrant",
@@ -304,7 +312,7 @@
       "image": "tests/images/arabic_only-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_png (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-portrait-full",
@@ -315,7 +323,7 @@
       "image": "tests/images/arabic_only-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_png (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-portrait-half_horizontal",
@@ -326,7 +334,7 @@
       "image": "tests/images/arabic_only-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_png (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-portrait-half_vertical",
@@ -337,7 +345,7 @@
       "image": "tests/images/arabic_only-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_png (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-og_png-portrait-quadrant",
@@ -348,7 +356,7 @@
       "image": "tests/images/arabic_only-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on og_png (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-v2-landscape-full",
@@ -359,7 +367,7 @@
       "image": "tests/images/arabic_only-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on v2 (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-v2-landscape-half_horizontal",
@@ -370,7 +378,7 @@
       "image": "tests/images/arabic_only-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on v2 (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-v2-landscape-half_vertical",
@@ -381,7 +389,7 @@
       "image": "tests/images/arabic_only-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on v2 (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-v2-landscape-quadrant",
@@ -392,7 +400,7 @@
       "image": "tests/images/arabic_only-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on v2 (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-v2-portrait-full",
@@ -403,7 +411,7 @@
       "image": "tests/images/arabic_only-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on v2 (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-v2-portrait-half_horizontal",
@@ -414,7 +422,7 @@
       "image": "tests/images/arabic_only-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on v2 (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-v2-portrait-half_vertical",
@@ -425,7 +433,7 @@
       "image": "tests/images/arabic_only-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on v2 (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "arabic_only-v2-portrait-quadrant",
@@ -436,7 +444,7 @@
       "image": "tests/images/arabic_only-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data arabic_only render on v2 (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-frame-landscape-full",
@@ -447,7 +455,7 @@
       "image": "tests/images/dark_mode-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (landscape)."
+      "assessment": "Matching real-data dark_mode render on frame (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-frame-landscape-half_horizontal",
@@ -458,7 +466,7 @@
       "image": "tests/images/dark_mode-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on frame (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-frame-landscape-half_vertical",
@@ -469,7 +477,7 @@
       "image": "tests/images/dark_mode-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on frame (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-frame-landscape-quadrant",
@@ -480,7 +488,7 @@
       "image": "tests/images/dark_mode-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on frame (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-frame-portrait-full",
@@ -491,7 +499,7 @@
       "image": "tests/images/dark_mode-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (portrait)."
+      "assessment": "Matching real-data dark_mode render on frame (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-frame-portrait-half_horizontal",
@@ -502,7 +510,7 @@
       "image": "tests/images/dark_mode-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on frame (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-frame-portrait-half_vertical",
@@ -513,7 +521,7 @@
       "image": "tests/images/dark_mode-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on frame (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-frame-portrait-quadrant",
@@ -524,7 +532,7 @@
       "image": "tests/images/dark_mode-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on frame (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_bwry-landscape-full",
@@ -535,7 +543,7 @@
       "image": "tests/images/dark_mode-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on og_bwry (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_bwry-landscape-half_horizontal",
@@ -546,7 +554,7 @@
       "image": "tests/images/dark_mode-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (landscape, half_horizontal)."
+      "assessment": "Matching real-data dark_mode render on og_bwry (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_bwry-landscape-half_vertical",
@@ -557,7 +565,7 @@
       "image": "tests/images/dark_mode-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on og_bwry (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_bwry-landscape-quadrant",
@@ -568,7 +576,7 @@
       "image": "tests/images/dark_mode-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Legible centered translation on og_bwry (landscape, quadrant); multi-line SVG omitted cleanly."
+      "assessment": "Matching real-data dark_mode render on og_bwry (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_bwry-portrait-full",
@@ -579,7 +587,7 @@
       "image": "tests/images/dark_mode-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on og_bwry (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_bwry-portrait-half_horizontal",
@@ -590,7 +598,7 @@
       "image": "tests/images/dark_mode-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (portrait, half_horizontal)."
+      "assessment": "Matching real-data dark_mode render on og_bwry (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_bwry-portrait-half_vertical",
@@ -601,7 +609,7 @@
       "image": "tests/images/dark_mode-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on og_bwry (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_bwry-portrait-quadrant",
@@ -612,7 +620,7 @@
       "image": "tests/images/dark_mode-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Legible centered translation on og_bwry (portrait, quadrant); multi-line SVG omitted cleanly."
+      "assessment": "Matching real-data dark_mode render on og_bwry (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_png-landscape-full",
@@ -623,7 +631,7 @@
       "image": "tests/images/dark_mode-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on og_png (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_png-landscape-half_horizontal",
@@ -634,7 +642,7 @@
       "image": "tests/images/dark_mode-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (landscape, half_horizontal)."
+      "assessment": "Matching real-data dark_mode render on og_png (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_png-landscape-half_vertical",
@@ -645,7 +653,7 @@
       "image": "tests/images/dark_mode-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on og_png (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_png-landscape-quadrant",
@@ -656,7 +664,7 @@
       "image": "tests/images/dark_mode-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Legible centered translation on og_png (landscape, quadrant); multi-line SVG omitted cleanly."
+      "assessment": "Matching real-data dark_mode render on og_png (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_png-portrait-full",
@@ -667,7 +675,7 @@
       "image": "tests/images/dark_mode-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on og_png (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_png-portrait-half_horizontal",
@@ -678,7 +686,7 @@
       "image": "tests/images/dark_mode-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (portrait, half_horizontal)."
+      "assessment": "Matching real-data dark_mode render on og_png (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_png-portrait-half_vertical",
@@ -689,7 +697,7 @@
       "image": "tests/images/dark_mode-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on og_png (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-og_png-portrait-quadrant",
@@ -700,7 +708,7 @@
       "image": "tests/images/dark_mode-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Legible centered translation on og_png (portrait, quadrant); multi-line SVG omitted cleanly."
+      "assessment": "Matching real-data dark_mode render on og_png (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-v2-landscape-full",
@@ -711,7 +719,7 @@
       "image": "tests/images/dark_mode-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on v2 (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-v2-landscape-half_horizontal",
@@ -722,7 +730,7 @@
       "image": "tests/images/dark_mode-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on v2 (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-v2-landscape-half_vertical",
@@ -733,7 +741,7 @@
       "image": "tests/images/dark_mode-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on v2 (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-v2-landscape-quadrant",
@@ -744,7 +752,7 @@
       "image": "tests/images/dark_mode-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on v2 (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-v2-portrait-full",
@@ -755,7 +763,7 @@
       "image": "tests/images/dark_mode-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on v2 (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-v2-portrait-half_horizontal",
@@ -766,7 +774,7 @@
       "image": "tests/images/dark_mode-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on v2 (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-v2-portrait-half_vertical",
@@ -777,7 +785,7 @@
       "image": "tests/images/dark_mode-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on v2 (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "dark_mode-v2-portrait-quadrant",
@@ -788,359 +796,7 @@
       "image": "tests/images/dark_mode-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-frame-landscape-full",
-      "variation": "default",
-      "device": "frame",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/default-frame-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (landscape)."
-    },
-    {
-      "id": "default-frame-landscape-half_horizontal",
-      "variation": "default",
-      "device": "frame",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/default-frame-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-frame-landscape-half_vertical",
-      "variation": "default",
-      "device": "frame",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/default-frame-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-frame-landscape-quadrant",
-      "variation": "default",
-      "device": "frame",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/default-frame-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-frame-portrait-full",
-      "variation": "default",
-      "device": "frame",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/default-frame-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (portrait)."
-    },
-    {
-      "id": "default-frame-portrait-half_horizontal",
-      "variation": "default",
-      "device": "frame",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/default-frame-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-frame-portrait-half_vertical",
-      "variation": "default",
-      "device": "frame",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/default-frame-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-frame-portrait-quadrant",
-      "variation": "default",
-      "device": "frame",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/default-frame-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_bwry-landscape-full",
-      "variation": "default",
-      "device": "og_bwry",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/default-og_bwry-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, full) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_bwry-landscape-half_horizontal",
-      "variation": "default",
-      "device": "og_bwry",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/default-og_bwry-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (landscape, half_horizontal)."
-    },
-    {
-      "id": "default-og_bwry-landscape-half_vertical",
-      "variation": "default",
-      "device": "og_bwry",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/default-og_bwry-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_bwry-landscape-quadrant",
-      "variation": "default",
-      "device": "og_bwry",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/default-og_bwry-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Legible centered translation on og_bwry (landscape, quadrant); multi-line SVG omitted cleanly."
-    },
-    {
-      "id": "default-og_bwry-portrait-full",
-      "variation": "default",
-      "device": "og_bwry",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/default-og_bwry-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, full) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_bwry-portrait-half_horizontal",
-      "variation": "default",
-      "device": "og_bwry",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/default-og_bwry-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (portrait, half_horizontal)."
-    },
-    {
-      "id": "default-og_bwry-portrait-half_vertical",
-      "variation": "default",
-      "device": "og_bwry",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/default-og_bwry-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_bwry-portrait-quadrant",
-      "variation": "default",
-      "device": "og_bwry",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/default-og_bwry-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Legible centered translation on og_bwry (portrait, quadrant); multi-line SVG omitted cleanly."
-    },
-    {
-      "id": "default-og_png-landscape-full",
-      "variation": "default",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/default-og_png-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, full) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_png-landscape-half_horizontal",
-      "variation": "default",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/default-og_png-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (landscape, half_horizontal)."
-    },
-    {
-      "id": "default-og_png-landscape-half_vertical",
-      "variation": "default",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/default-og_png-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_png-landscape-quadrant",
-      "variation": "default",
-      "device": "og_png",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/default-og_png-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Legible centered translation on og_png (landscape, quadrant); multi-line SVG omitted cleanly."
-    },
-    {
-      "id": "default-og_png-portrait-full",
-      "variation": "default",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/default-og_png-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, full) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_png-portrait-half_horizontal",
-      "variation": "default",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/default-og_png-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (portrait, half_horizontal)."
-    },
-    {
-      "id": "default-og_png-portrait-half_vertical",
-      "variation": "default",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/default-og_png-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-og_png-portrait-quadrant",
-      "variation": "default",
-      "device": "og_png",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/default-og_png-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Legible centered translation on og_png (portrait, quadrant); multi-line SVG omitted cleanly."
-    },
-    {
-      "id": "default-v2-landscape-full",
-      "variation": "default",
-      "device": "v2",
-      "orientation": "landscape",
-      "view": "full",
-      "image": "tests/images/default-v2-landscape-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, full) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-v2-landscape-half_horizontal",
-      "variation": "default",
-      "device": "v2",
-      "orientation": "landscape",
-      "view": "half_horizontal",
-      "image": "tests/images/default-v2-landscape-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-v2-landscape-half_vertical",
-      "variation": "default",
-      "device": "v2",
-      "orientation": "landscape",
-      "view": "half_vertical",
-      "image": "tests/images/default-v2-landscape-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-v2-landscape-quadrant",
-      "variation": "default",
-      "device": "v2",
-      "orientation": "landscape",
-      "view": "quadrant",
-      "image": "tests/images/default-v2-landscape-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-v2-portrait-full",
-      "variation": "default",
-      "device": "v2",
-      "orientation": "portrait",
-      "view": "full",
-      "image": "tests/images/default-v2-portrait-full.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, full) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-v2-portrait-half_horizontal",
-      "variation": "default",
-      "device": "v2",
-      "orientation": "portrait",
-      "view": "half_horizontal",
-      "image": "tests/images/default-v2-portrait-half_horizontal.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-v2-portrait-half_vertical",
-      "variation": "default",
-      "device": "v2",
-      "orientation": "portrait",
-      "view": "half_vertical",
-      "image": "tests/images/default-v2-portrait-half_vertical.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
-    },
-    {
-      "id": "default-v2-portrait-quadrant",
-      "variation": "default",
-      "device": "v2",
-      "orientation": "portrait",
-      "view": "quadrant",
-      "image": "tests/images/default-v2-portrait-quadrant.png",
-      "status": "pass",
-      "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data dark_mode render on v2 (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-frame-landscape-full",
@@ -1151,7 +807,7 @@
       "image": "tests/images/empty-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on frame (landscape, full) with no stale metadata."
+      "assessment": "Matching real-data empty render on frame (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-frame-landscape-half_horizontal",
@@ -1162,7 +818,7 @@
       "image": "tests/images/empty-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on frame (landscape, half_horizontal) with no stale metadata."
+      "assessment": "Matching real-data empty render on frame (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-frame-landscape-half_vertical",
@@ -1173,7 +829,7 @@
       "image": "tests/images/empty-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on frame (landscape, half_vertical) with no stale metadata."
+      "assessment": "Matching real-data empty render on frame (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-frame-landscape-quadrant",
@@ -1184,7 +840,7 @@
       "image": "tests/images/empty-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on frame (landscape, quadrant) with no stale metadata."
+      "assessment": "Matching real-data empty render on frame (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-frame-portrait-full",
@@ -1195,7 +851,7 @@
       "image": "tests/images/empty-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on frame (portrait, full) with no stale metadata."
+      "assessment": "Matching real-data empty render on frame (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-frame-portrait-half_horizontal",
@@ -1206,7 +862,7 @@
       "image": "tests/images/empty-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on frame (portrait, half_horizontal) with no stale metadata."
+      "assessment": "Matching real-data empty render on frame (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-frame-portrait-half_vertical",
@@ -1217,7 +873,7 @@
       "image": "tests/images/empty-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on frame (portrait, half_vertical) with no stale metadata."
+      "assessment": "Matching real-data empty render on frame (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-frame-portrait-quadrant",
@@ -1228,7 +884,7 @@
       "image": "tests/images/empty-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on frame (portrait, quadrant) with no stale metadata."
+      "assessment": "Matching real-data empty render on frame (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_bwry-landscape-full",
@@ -1239,7 +895,7 @@
       "image": "tests/images/empty-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_bwry (landscape, full) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_bwry (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_bwry-landscape-half_horizontal",
@@ -1250,7 +906,7 @@
       "image": "tests/images/empty-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_bwry (landscape, half_horizontal) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_bwry (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_bwry-landscape-half_vertical",
@@ -1261,7 +917,7 @@
       "image": "tests/images/empty-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_bwry (landscape, half_vertical) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_bwry (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_bwry-landscape-quadrant",
@@ -1272,7 +928,7 @@
       "image": "tests/images/empty-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_bwry (landscape, quadrant) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_bwry (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_bwry-portrait-full",
@@ -1283,7 +939,7 @@
       "image": "tests/images/empty-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_bwry (portrait, full) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_bwry (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_bwry-portrait-half_horizontal",
@@ -1294,7 +950,7 @@
       "image": "tests/images/empty-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_bwry (portrait, half_horizontal) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_bwry (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_bwry-portrait-half_vertical",
@@ -1305,7 +961,7 @@
       "image": "tests/images/empty-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_bwry (portrait, half_vertical) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_bwry (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_bwry-portrait-quadrant",
@@ -1316,7 +972,7 @@
       "image": "tests/images/empty-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_bwry (portrait, quadrant) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_bwry (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_png-landscape-full",
@@ -1327,7 +983,7 @@
       "image": "tests/images/empty-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_png (landscape, full) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_png (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_png-landscape-half_horizontal",
@@ -1338,7 +994,7 @@
       "image": "tests/images/empty-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_png (landscape, half_horizontal) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_png (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_png-landscape-half_vertical",
@@ -1349,7 +1005,7 @@
       "image": "tests/images/empty-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_png (landscape, half_vertical) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_png (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_png-landscape-quadrant",
@@ -1360,7 +1016,7 @@
       "image": "tests/images/empty-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_png (landscape, quadrant) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_png (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_png-portrait-full",
@@ -1371,7 +1027,7 @@
       "image": "tests/images/empty-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_png (portrait, full) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_png (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_png-portrait-half_horizontal",
@@ -1382,7 +1038,7 @@
       "image": "tests/images/empty-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_png (portrait, half_horizontal) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_png (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_png-portrait-half_vertical",
@@ -1393,7 +1049,7 @@
       "image": "tests/images/empty-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_png (portrait, half_vertical) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_png (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-og_png-portrait-quadrant",
@@ -1404,7 +1060,7 @@
       "image": "tests/images/empty-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on og_png (portrait, quadrant) with no stale metadata."
+      "assessment": "Matching real-data empty render on og_png (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-v2-landscape-full",
@@ -1415,7 +1071,7 @@
       "image": "tests/images/empty-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on v2 (landscape, full) with no stale metadata."
+      "assessment": "Matching real-data empty render on v2 (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-v2-landscape-half_horizontal",
@@ -1426,7 +1082,7 @@
       "image": "tests/images/empty-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on v2 (landscape, half_horizontal) with no stale metadata."
+      "assessment": "Matching real-data empty render on v2 (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-v2-landscape-half_vertical",
@@ -1437,7 +1093,7 @@
       "image": "tests/images/empty-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on v2 (landscape, half_vertical) with no stale metadata."
+      "assessment": "Matching real-data empty render on v2 (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-v2-landscape-quadrant",
@@ -1448,7 +1104,7 @@
       "image": "tests/images/empty-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on v2 (landscape, quadrant) with no stale metadata."
+      "assessment": "Matching real-data empty render on v2 (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-v2-portrait-full",
@@ -1459,7 +1115,7 @@
       "image": "tests/images/empty-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on v2 (portrait, full) with no stale metadata."
+      "assessment": "Matching real-data empty render on v2 (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-v2-portrait-half_horizontal",
@@ -1470,7 +1126,7 @@
       "image": "tests/images/empty-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on v2 (portrait, half_horizontal) with no stale metadata."
+      "assessment": "Matching real-data empty render on v2 (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-v2-portrait-half_vertical",
@@ -1481,7 +1137,7 @@
       "image": "tests/images/empty-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on v2 (portrait, half_vertical) with no stale metadata."
+      "assessment": "Matching real-data empty render on v2 (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "empty-v2-portrait-quadrant",
@@ -1492,7 +1148,7 @@
       "image": "tests/images/empty-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean NOOR UNAVAILABLE fallback on v2 (portrait, quadrant) with no stale metadata."
+      "assessment": "Matching real-data empty render on v2 (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-frame-landscape-full",
@@ -1503,7 +1159,7 @@
       "image": "tests/images/hadith-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (landscape, full)."
+      "assessment": "Matching real-data hadith render on frame (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-frame-landscape-half_horizontal",
@@ -1514,7 +1170,7 @@
       "image": "tests/images/hadith-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (landscape, half_horizontal)."
+      "assessment": "Matching real-data hadith render on frame (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-frame-landscape-half_vertical",
@@ -1525,7 +1181,7 @@
       "image": "tests/images/hadith-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (landscape, half_vertical)."
+      "assessment": "Matching real-data hadith render on frame (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-frame-landscape-quadrant",
@@ -1536,7 +1192,7 @@
       "image": "tests/images/hadith-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (landscape, quadrant)."
+      "assessment": "Matching real-data hadith render on frame (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-frame-portrait-full",
@@ -1547,7 +1203,7 @@
       "image": "tests/images/hadith-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (portrait, full)."
+      "assessment": "Matching real-data hadith render on frame (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-frame-portrait-half_horizontal",
@@ -1558,7 +1214,7 @@
       "image": "tests/images/hadith-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (portrait, half_horizontal)."
+      "assessment": "Matching real-data hadith render on frame (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-frame-portrait-half_vertical",
@@ -1569,7 +1225,7 @@
       "image": "tests/images/hadith-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (portrait, half_vertical)."
+      "assessment": "Matching real-data hadith render on frame (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-frame-portrait-quadrant",
@@ -1580,7 +1236,7 @@
       "image": "tests/images/hadith-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on frame (portrait, quadrant)."
+      "assessment": "Matching real-data hadith render on frame (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_bwry-landscape-full",
@@ -1591,7 +1247,7 @@
       "image": "tests/images/hadith-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (landscape, full)."
+      "assessment": "Matching real-data hadith render on og_bwry (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_bwry-landscape-half_horizontal",
@@ -1602,7 +1258,7 @@
       "image": "tests/images/hadith-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (landscape, half_horizontal)."
+      "assessment": "Matching real-data hadith render on og_bwry (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_bwry-landscape-half_vertical",
@@ -1613,7 +1269,7 @@
       "image": "tests/images/hadith-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (landscape, half_vertical)."
+      "assessment": "Matching real-data hadith render on og_bwry (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_bwry-landscape-quadrant",
@@ -1624,7 +1280,7 @@
       "image": "tests/images/hadith-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (landscape, quadrant)."
+      "assessment": "Matching real-data hadith render on og_bwry (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_bwry-portrait-full",
@@ -1635,7 +1291,7 @@
       "image": "tests/images/hadith-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (portrait, full)."
+      "assessment": "Matching real-data hadith render on og_bwry (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_bwry-portrait-half_horizontal",
@@ -1646,7 +1302,7 @@
       "image": "tests/images/hadith-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (portrait, half_horizontal)."
+      "assessment": "Matching real-data hadith render on og_bwry (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_bwry-portrait-half_vertical",
@@ -1657,7 +1313,7 @@
       "image": "tests/images/hadith-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (portrait, half_vertical)."
+      "assessment": "Matching real-data hadith render on og_bwry (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_bwry-portrait-quadrant",
@@ -1668,7 +1324,7 @@
       "image": "tests/images/hadith-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_bwry (portrait, quadrant)."
+      "assessment": "Matching real-data hadith render on og_bwry (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_png-landscape-full",
@@ -1679,7 +1335,7 @@
       "image": "tests/images/hadith-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (landscape, full)."
+      "assessment": "Matching real-data hadith render on og_png (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_png-landscape-half_horizontal",
@@ -1690,7 +1346,7 @@
       "image": "tests/images/hadith-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (landscape, half_horizontal)."
+      "assessment": "Matching real-data hadith render on og_png (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_png-landscape-half_vertical",
@@ -1701,7 +1357,7 @@
       "image": "tests/images/hadith-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (landscape, half_vertical)."
+      "assessment": "Matching real-data hadith render on og_png (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_png-landscape-quadrant",
@@ -1712,7 +1368,7 @@
       "image": "tests/images/hadith-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (landscape, quadrant)."
+      "assessment": "Matching real-data hadith render on og_png (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_png-portrait-full",
@@ -1723,7 +1379,7 @@
       "image": "tests/images/hadith-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (portrait, full)."
+      "assessment": "Matching real-data hadith render on og_png (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_png-portrait-half_horizontal",
@@ -1734,7 +1390,7 @@
       "image": "tests/images/hadith-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (portrait, half_horizontal)."
+      "assessment": "Matching real-data hadith render on og_png (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_png-portrait-half_vertical",
@@ -1745,7 +1401,7 @@
       "image": "tests/images/hadith-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (portrait, half_vertical)."
+      "assessment": "Matching real-data hadith render on og_png (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-og_png-portrait-quadrant",
@@ -1756,7 +1412,7 @@
       "image": "tests/images/hadith-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on og_png (portrait, quadrant)."
+      "assessment": "Matching real-data hadith render on og_png (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-v2-landscape-full",
@@ -1767,7 +1423,7 @@
       "image": "tests/images/hadith-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (landscape, full)."
+      "assessment": "Matching real-data hadith render on v2 (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-v2-landscape-half_horizontal",
@@ -1778,7 +1434,7 @@
       "image": "tests/images/hadith-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (landscape, half_horizontal)."
+      "assessment": "Matching real-data hadith render on v2 (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-v2-landscape-half_vertical",
@@ -1789,7 +1445,7 @@
       "image": "tests/images/hadith-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (landscape, half_vertical)."
+      "assessment": "Matching real-data hadith render on v2 (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-v2-landscape-quadrant",
@@ -1800,7 +1456,7 @@
       "image": "tests/images/hadith-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (landscape, quadrant)."
+      "assessment": "Matching real-data hadith render on v2 (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-v2-portrait-full",
@@ -1811,7 +1467,7 @@
       "image": "tests/images/hadith-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (portrait, full)."
+      "assessment": "Matching real-data hadith render on v2 (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-v2-portrait-half_horizontal",
@@ -1822,7 +1478,7 @@
       "image": "tests/images/hadith-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (portrait, half_horizontal)."
+      "assessment": "Matching real-data hadith render on v2 (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-v2-portrait-half_vertical",
@@ -1833,7 +1489,7 @@
       "image": "tests/images/hadith-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (portrait, half_vertical)."
+      "assessment": "Matching real-data hadith render on v2 (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "hadith-v2-portrait-quadrant",
@@ -1844,7 +1500,1063 @@
       "image": "tests/images/hadith-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Authentic 40 Hadith Nawawi 33 calligraphy, SAHIH badge, and layout render cleanly on v2 (portrait, quadrant)."
+      "assessment": "Matching real-data hadith render on v2 (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-frame-landscape-full",
+      "variation": "large",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/large-frame-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on frame (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-frame-landscape-half_horizontal",
+      "variation": "large",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/large-frame-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on frame (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-frame-landscape-half_vertical",
+      "variation": "large",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/large-frame-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on frame (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-frame-landscape-quadrant",
+      "variation": "large",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/large-frame-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on frame (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-frame-portrait-full",
+      "variation": "large",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/large-frame-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on frame (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-frame-portrait-half_horizontal",
+      "variation": "large",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/large-frame-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on frame (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-frame-portrait-half_vertical",
+      "variation": "large",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/large-frame-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on frame (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-frame-portrait-quadrant",
+      "variation": "large",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/large-frame-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on frame (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_bwry-landscape-full",
+      "variation": "large",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/large-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_bwry (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_bwry-landscape-half_horizontal",
+      "variation": "large",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/large-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_bwry (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_bwry-landscape-half_vertical",
+      "variation": "large",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/large-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_bwry (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_bwry-landscape-quadrant",
+      "variation": "large",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/large-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_bwry (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_bwry-portrait-full",
+      "variation": "large",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/large-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_bwry (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_bwry-portrait-half_horizontal",
+      "variation": "large",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/large-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_bwry (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_bwry-portrait-half_vertical",
+      "variation": "large",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/large-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_bwry (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_bwry-portrait-quadrant",
+      "variation": "large",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/large-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_bwry (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_png-landscape-full",
+      "variation": "large",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/large-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_png (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_png-landscape-half_horizontal",
+      "variation": "large",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/large-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_png (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_png-landscape-half_vertical",
+      "variation": "large",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/large-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_png (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_png-landscape-quadrant",
+      "variation": "large",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/large-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_png (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_png-portrait-full",
+      "variation": "large",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/large-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_png (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_png-portrait-half_horizontal",
+      "variation": "large",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/large-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_png (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_png-portrait-half_vertical",
+      "variation": "large",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/large-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_png (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-og_png-portrait-quadrant",
+      "variation": "large",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/large-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on og_png (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-v2-landscape-full",
+      "variation": "large",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/large-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on v2 (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-v2-landscape-half_horizontal",
+      "variation": "large",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/large-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on v2 (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-v2-landscape-half_vertical",
+      "variation": "large",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/large-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on v2 (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-v2-landscape-quadrant",
+      "variation": "large",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/large-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on v2 (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-v2-portrait-full",
+      "variation": "large",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/large-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on v2 (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-v2-portrait-half_horizontal",
+      "variation": "large",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/large-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on v2 (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-v2-portrait-half_vertical",
+      "variation": "large",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/large-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on v2 (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "large-v2-portrait-quadrant",
+      "variation": "large",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/large-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data large render on v2 (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-frame-landscape-full",
+      "variation": "medium",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/medium-frame-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on frame (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-frame-landscape-half_horizontal",
+      "variation": "medium",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/medium-frame-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on frame (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-frame-landscape-half_vertical",
+      "variation": "medium",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/medium-frame-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on frame (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-frame-landscape-quadrant",
+      "variation": "medium",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/medium-frame-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on frame (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-frame-portrait-full",
+      "variation": "medium",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/medium-frame-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on frame (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-frame-portrait-half_horizontal",
+      "variation": "medium",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/medium-frame-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on frame (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-frame-portrait-half_vertical",
+      "variation": "medium",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/medium-frame-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on frame (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-frame-portrait-quadrant",
+      "variation": "medium",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/medium-frame-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on frame (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_bwry-landscape-full",
+      "variation": "medium",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/medium-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_bwry (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_bwry-landscape-half_horizontal",
+      "variation": "medium",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/medium-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_bwry (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_bwry-landscape-half_vertical",
+      "variation": "medium",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/medium-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_bwry (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_bwry-landscape-quadrant",
+      "variation": "medium",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/medium-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_bwry (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_bwry-portrait-full",
+      "variation": "medium",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/medium-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_bwry (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_bwry-portrait-half_horizontal",
+      "variation": "medium",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/medium-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_bwry (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_bwry-portrait-half_vertical",
+      "variation": "medium",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/medium-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_bwry (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_bwry-portrait-quadrant",
+      "variation": "medium",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/medium-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_bwry (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_png-landscape-full",
+      "variation": "medium",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/medium-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_png (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_png-landscape-half_horizontal",
+      "variation": "medium",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/medium-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_png (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_png-landscape-half_vertical",
+      "variation": "medium",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/medium-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_png (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_png-landscape-quadrant",
+      "variation": "medium",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/medium-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_png (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_png-portrait-full",
+      "variation": "medium",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/medium-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_png (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_png-portrait-half_horizontal",
+      "variation": "medium",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/medium-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_png (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_png-portrait-half_vertical",
+      "variation": "medium",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/medium-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_png (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-og_png-portrait-quadrant",
+      "variation": "medium",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/medium-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on og_png (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-v2-landscape-full",
+      "variation": "medium",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/medium-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on v2 (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-v2-landscape-half_horizontal",
+      "variation": "medium",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/medium-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on v2 (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-v2-landscape-half_vertical",
+      "variation": "medium",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/medium-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on v2 (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-v2-landscape-quadrant",
+      "variation": "medium",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/medium-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on v2 (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-v2-portrait-full",
+      "variation": "medium",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/medium-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on v2 (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-v2-portrait-half_horizontal",
+      "variation": "medium",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/medium-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on v2 (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-v2-portrait-half_vertical",
+      "variation": "medium",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/medium-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on v2 (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "medium-v2-portrait-quadrant",
+      "variation": "medium",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/medium-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data medium render on v2 (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-frame-landscape-full",
+      "variation": "small",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/small-frame-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on frame (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-frame-landscape-half_horizontal",
+      "variation": "small",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/small-frame-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on frame (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-frame-landscape-half_vertical",
+      "variation": "small",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/small-frame-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on frame (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-frame-landscape-quadrant",
+      "variation": "small",
+      "device": "frame",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/small-frame-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on frame (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-frame-portrait-full",
+      "variation": "small",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/small-frame-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on frame (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-frame-portrait-half_horizontal",
+      "variation": "small",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/small-frame-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on frame (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-frame-portrait-half_vertical",
+      "variation": "small",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/small-frame-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on frame (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-frame-portrait-quadrant",
+      "variation": "small",
+      "device": "frame",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/small-frame-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on frame (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_bwry-landscape-full",
+      "variation": "small",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/small-og_bwry-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_bwry (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_bwry-landscape-half_horizontal",
+      "variation": "small",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/small-og_bwry-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_bwry (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_bwry-landscape-half_vertical",
+      "variation": "small",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/small-og_bwry-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_bwry (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_bwry-landscape-quadrant",
+      "variation": "small",
+      "device": "og_bwry",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/small-og_bwry-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_bwry (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_bwry-portrait-full",
+      "variation": "small",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/small-og_bwry-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_bwry (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_bwry-portrait-half_horizontal",
+      "variation": "small",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/small-og_bwry-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_bwry (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_bwry-portrait-half_vertical",
+      "variation": "small",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/small-og_bwry-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_bwry (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_bwry-portrait-quadrant",
+      "variation": "small",
+      "device": "og_bwry",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/small-og_bwry-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_bwry (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_png-landscape-full",
+      "variation": "small",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/small-og_png-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_png (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_png-landscape-half_horizontal",
+      "variation": "small",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/small-og_png-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_png (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_png-landscape-half_vertical",
+      "variation": "small",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/small-og_png-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_png (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_png-landscape-quadrant",
+      "variation": "small",
+      "device": "og_png",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/small-og_png-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_png (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_png-portrait-full",
+      "variation": "small",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/small-og_png-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_png (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_png-portrait-half_horizontal",
+      "variation": "small",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/small-og_png-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_png (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_png-portrait-half_vertical",
+      "variation": "small",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/small-og_png-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_png (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-og_png-portrait-quadrant",
+      "variation": "small",
+      "device": "og_png",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/small-og_png-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on og_png (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-v2-landscape-full",
+      "variation": "small",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "full",
+      "image": "tests/images/small-v2-landscape-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on v2 (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-v2-landscape-half_horizontal",
+      "variation": "small",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_horizontal",
+      "image": "tests/images/small-v2-landscape-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on v2 (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-v2-landscape-half_vertical",
+      "variation": "small",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "half_vertical",
+      "image": "tests/images/small-v2-landscape-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on v2 (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-v2-landscape-quadrant",
+      "variation": "small",
+      "device": "v2",
+      "orientation": "landscape",
+      "view": "quadrant",
+      "image": "tests/images/small-v2-landscape-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on v2 (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-v2-portrait-full",
+      "variation": "small",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "full",
+      "image": "tests/images/small-v2-portrait-full.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on v2 (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-v2-portrait-half_horizontal",
+      "variation": "small",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_horizontal",
+      "image": "tests/images/small-v2-portrait-half_horizontal.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on v2 (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-v2-portrait-half_vertical",
+      "variation": "small",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "half_vertical",
+      "image": "tests/images/small-v2-portrait-half_vertical.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on v2 (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
+    },
+    {
+      "id": "small-v2-portrait-quadrant",
+      "variation": "small",
+      "device": "v2",
+      "orientation": "portrait",
+      "view": "quadrant",
+      "image": "tests/images/small-v2-portrait-quadrant.png",
+      "status": "pass",
+      "issue_ids": [],
+      "assessment": "Matching real-data small render on v2 (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-frame-landscape-full",
@@ -1855,7 +2567,7 @@
       "image": "tests/images/transliteration-frame-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (landscape)."
+      "assessment": "Matching real-data transliteration render on frame (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-frame-landscape-half_horizontal",
@@ -1866,7 +2578,7 @@
       "image": "tests/images/transliteration-frame-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on frame (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-frame-landscape-half_vertical",
@@ -1877,7 +2589,7 @@
       "image": "tests/images/transliteration-frame-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on frame (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-frame-landscape-quadrant",
@@ -1888,7 +2600,7 @@
       "image": "tests/images/transliteration-frame-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on frame (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-frame-portrait-full",
@@ -1899,7 +2611,7 @@
       "image": "tests/images/transliteration-frame-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced 2560×1440 Frame full view with scaled ornament, divider, QR code, and typography (portrait)."
+      "assessment": "Matching real-data transliteration render on frame (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-frame-portrait-half_horizontal",
@@ -1910,7 +2622,7 @@
       "image": "tests/images/transliteration-frame-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on frame (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-frame-portrait-half_vertical",
@@ -1921,7 +2633,7 @@
       "image": "tests/images/transliteration-frame-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on frame (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-frame-portrait-quadrant",
@@ -1932,7 +2644,7 @@
       "image": "tests/images/transliteration-frame-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on frame (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on frame (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_bwry-landscape-full",
@@ -1943,7 +2655,7 @@
       "image": "tests/images/transliteration-og_bwry-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on og_bwry (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_bwry-landscape-half_horizontal",
@@ -1954,7 +2666,7 @@
       "image": "tests/images/transliteration-og_bwry-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (landscape, half_horizontal)."
+      "assessment": "Matching real-data transliteration render on og_bwry (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_bwry-landscape-half_vertical",
@@ -1965,7 +2677,7 @@
       "image": "tests/images/transliteration-og_bwry-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on og_bwry (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_bwry-landscape-quadrant",
@@ -1976,7 +2688,7 @@
       "image": "tests/images/transliteration-og_bwry-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Legible centered translation on og_bwry (landscape, quadrant); multi-line SVG omitted cleanly."
+      "assessment": "Matching real-data transliteration render on og_bwry (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_bwry-portrait-full",
@@ -1987,7 +2699,7 @@
       "image": "tests/images/transliteration-og_bwry-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on og_bwry (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_bwry-portrait-half_horizontal",
@@ -1998,7 +2710,7 @@
       "image": "tests/images/transliteration-og_bwry-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_bwry (portrait, half_horizontal)."
+      "assessment": "Matching real-data transliteration render on og_bwry (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_bwry-portrait-half_vertical",
@@ -2009,7 +2721,7 @@
       "image": "tests/images/transliteration-og_bwry-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_bwry (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on og_bwry (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_bwry-portrait-quadrant",
@@ -2020,7 +2732,7 @@
       "image": "tests/images/transliteration-og_bwry-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Legible centered translation on og_bwry (portrait, quadrant); multi-line SVG omitted cleanly."
+      "assessment": "Matching real-data transliteration render on og_bwry (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_png-landscape-full",
@@ -2031,7 +2743,7 @@
       "image": "tests/images/transliteration-og_png-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on og_png (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_png-landscape-half_horizontal",
@@ -2042,7 +2754,7 @@
       "image": "tests/images/transliteration-og_png-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (landscape, half_horizontal)."
+      "assessment": "Matching real-data transliteration render on og_png (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_png-landscape-half_vertical",
@@ -2053,7 +2765,7 @@
       "image": "tests/images/transliteration-og_png-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on og_png (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_png-landscape-quadrant",
@@ -2064,7 +2776,7 @@
       "image": "tests/images/transliteration-og_png-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Legible centered translation on og_png (landscape, quadrant); multi-line SVG omitted cleanly."
+      "assessment": "Matching real-data transliteration render on og_png (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_png-portrait-full",
@@ -2075,7 +2787,7 @@
       "image": "tests/images/transliteration-og_png-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on og_png (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_png-portrait-half_horizontal",
@@ -2086,7 +2798,7 @@
       "image": "tests/images/transliteration-og_png-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Balanced centered 2-column grid with larger calligraphy on og_png (portrait, half_horizontal)."
+      "assessment": "Matching real-data transliteration render on og_png (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_png-portrait-half_vertical",
@@ -2097,7 +2809,7 @@
       "image": "tests/images/transliteration-og_png-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on og_png (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on og_png (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-og_png-portrait-quadrant",
@@ -2108,7 +2820,7 @@
       "image": "tests/images/transliteration-og_png-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Legible centered translation on og_png (portrait, quadrant); multi-line SVG omitted cleanly."
+      "assessment": "Matching real-data transliteration render on og_png (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-v2-landscape-full",
@@ -2119,7 +2831,7 @@
       "image": "tests/images/transliteration-v2-landscape-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on v2 (landscape, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-v2-landscape-half_horizontal",
@@ -2130,7 +2842,7 @@
       "image": "tests/images/transliteration-v2-landscape-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on v2 (landscape, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-v2-landscape-half_vertical",
@@ -2141,7 +2853,7 @@
       "image": "tests/images/transliteration-v2-landscape-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on v2 (landscape, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-v2-landscape-quadrant",
@@ -2152,7 +2864,7 @@
       "image": "tests/images/transliteration-v2-landscape-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (landscape, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on v2 (landscape, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-v2-portrait-full",
@@ -2163,7 +2875,7 @@
       "image": "tests/images/transliteration-v2-portrait-full.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, full) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on v2 (portrait, full) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-v2-portrait-half_horizontal",
@@ -2174,7 +2886,7 @@
       "image": "tests/images/transliteration-v2-portrait-half_horizontal.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, half_horizontal) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on v2 (portrait, half_horizontal) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-v2-portrait-half_vertical",
@@ -2185,7 +2897,7 @@
       "image": "tests/images/transliteration-v2-portrait-half_vertical.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, half_vertical) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on v2 (portrait, half_vertical) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     },
     {
       "id": "transliteration-v2-portrait-quadrant",
@@ -2196,7 +2908,7 @@
       "image": "tests/images/transliteration-v2-portrait-quadrant.png",
       "status": "pass",
       "issue_ids": [],
-      "assessment": "Clean 3P render on v2 (portrait, quadrant) with crisp hierarchy, contrast, and zero overflow."
+      "assessment": "Matching real-data transliteration render on v2 (portrait, quadrant) with adaptive HarfBuzz SVG, crisp hierarchy, and zero overflow."
     }
   ]
 }

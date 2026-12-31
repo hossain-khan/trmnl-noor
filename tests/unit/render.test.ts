@@ -40,7 +40,7 @@ describe("buildMarkupResponse", () => {
     expect(mv.show_transliteration).toBe(true);
     expect(mv.show_qr).toBe(true);
     expect(mv.resolved_title).toBe("Morning Noor");
-    expect(mv.resolved_instance).toBe("Dec 17, 2026");
+    expect(mv.resolved_instance).toBe("Dec 30, 2026");
     expect(mv.full_mode_badge).toBe("DAILY AYAH");
     expect(mv.is_frame).toBe(false);
     expect(typeof mv.calligraphy_url_full).toBe("string");
