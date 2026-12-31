@@ -1,10 +1,21 @@
-# TRMNL Agent Skills & Autonomous Local Workflow
+# Noor: Quran & Hadith — Agent Guide & TRMNL Workflow
 
-This repository integrates **[`usetrmnl/trmnl-agent-skills`](https://github.com/usetrmnl/trmnl-agent-skills)** and **[`usetrmnl/trmnlp`](https://github.com/usetrmnl/trmnlp)** (`v0.35+`) so AI coding agents (Claude Code, GitHub Copilot, OpenAI Codex, Gemini CLI, Cursor, OpenCode, Antigravity) can build, lint, render, screenshot, and test TRMNL plugins autonomously.
+> **Start here — Plugin Architecture:** Read [`ARCHITECTURE.md`](ARCHITECTURE.md) before modifying server routes, data sources, calligraphy rendering, or UI pages. This repository is a **TRMNL Third Party (OAuth2) plugin** deployed on **Cloudflare Workers** (`https://noor.trmnl.us`, Worker `trmnl-noor-plugin`) — **not** a polling Recipe (`src/settings.yml` has been removed).
+>
+> - **Liquid views live in `src/views/*.liquid`** (no `trmnl.*` or `custom_fields_values` globals — only `merge_variables`).
+> - **Localized Noor engine lives in `src/core/noor/`** (3-tier failover for Quran & Hadith, bundled `Amiri-Bold.ttf` & `NotoNaskhArabic-VF.ttf`, HarfBuzz WASM SVG calligraphy served at `GET /api/calligraphy`).
+> - **Data verification:** Whenever touching `src/core/noor/data/*.json`, run `python3 scripts/verify-noor-data.py` to confirm 100% verbatim match against official upstream APIs.
+> - **3P validation commands:** Run `npm run validate` (`tsc --noEmit` + `scripts/check-markup.ts` + `vitest run`), `npx wrangler deploy --dry-run`, `./bin/trmnlp test --report report`, and `python3 scripts/generate-layout-audit-report.py` (`npm run layout:audit`).
+
+This repository also integrates **[`usetrmnl/trmnl-agent-skills`](https://github.com/usetrmnl/trmnl-agent-skills)** and **[`usetrmnl/trmnlp`](https://github.com/usetrmnl/trmnlp)** (`v0.35+`) so AI coding agents (Claude Code, GitHub Copilot, OpenAI Codex, Gemini CLI, Cursor, OpenCode, Antigravity) can lint, render, screenshot, and test TRMNL Framework 3.4 views autonomously.
 
 ## 1. Read First — Official TRMNL Production References
 
 **Always read these references before writing or modifying markup, proposing layout fixes, or auditing screenshots.** The bundled references in `.claude/skills/trmnl/references/` are **verbatim copies** of the prompts TRMNL's own production AI assistant and MCP server use:
+
+| # | Reference | What it covers |
+|---|---|---|
+| 0 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | **Noor 3P plugin architecture** — routes, localized Noor engine, HarfBuzz WASM calligraphy, KV/Edge caching, `src/core/noor/data/*.json` roles, security, and CI |
 
 | # | Reference | What it covers |
 |---|---|---|
