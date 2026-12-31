@@ -62,8 +62,10 @@ describe("TRMNL 3P plugin lifecycle", () => {
     expect(home.status).toBe(200);
     expect(await home.text()).toContain("Noor: Quran &amp; Hadith");
     expect((await app.request("https://noor.example/health")).status).toBe(200);
-    expect((await app.request("https://noor.example/docs")).status).toBe(200);
-    expect((await app.request("https://noor.example/api-docs")).status).toBe(200);
+    const docsRes = await app.request("https://noor.example/docs");
+    expect(docsRes.status).toBe(200);
+    expect(await docsRes.text()).not.toContain("/webhook/installed");
+    expect((await app.request("https://noor.example/api-docs")).status).toBe(404);
     expect((await app.request("https://noor.example/support")).status).toBe(200);
 
     // 1. Install

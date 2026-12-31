@@ -515,7 +515,6 @@ export function Layout({
               <nav class="nav-links" aria-label="Primary">
                 <a href="/">Overview</a>
                 <a href="/docs">Setup Guide</a>
-                <a href="/api-docs">API</a>
                 <a href="/support">Support</a>
               </nav>
             </header>
